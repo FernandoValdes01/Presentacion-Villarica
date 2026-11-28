@@ -1,0 +1,8 @@
+/Respaldo/pn villarrica-*.zip
+/informe/*.aux
+/informe/*.fdb_latexmk
+/informe/*.fls
+/informe/*.log
+/informe/*.out
+/informe/*.toc
+.DS_Store

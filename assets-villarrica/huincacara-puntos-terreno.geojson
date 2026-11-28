@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.0086111,
+          -39.4319444
+        ]
+      },
+      "properties": {
+        "nombre": "Registro de terreno a 1060 m",
+        "altitud_indicada_m": 1060,
+        "fuente": "WhatsApp Image 2026-11-27 at 10.40.14 PM (2).jpeg",
+        "sector": "Huincacara"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.9961111,
+          -39.4352778
+        ]
+      },
+      "properties": {
+        "nombre": "Registro de terreno a 1240 m",
+        "altitud_indicada_m": 1240,
+        "fuente": "WhatsApp Image 2026-11-27 at 10.40.19 PM (2).jpeg",
+        "sector": "Huincacara"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.9777778,
+          -39.4322222
+        ]
+      },
+      "properties": {
+        "nombre": "Registro de terreno a 1510 m",
+        "altitud_indicada_m": 1510,
+        "fuente": "WhatsApp Image 2026-11-27 at 10.40.13 PM.jpeg",
+        "sector": "Huincacara"
+      }
+    }
+  ]
+}

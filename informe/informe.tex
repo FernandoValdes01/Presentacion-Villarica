@@ -1,0 +1,622 @@
+% =====================================================================
+% INFORME FINAL DE INTEGRACIÓN · DDO1126 TREKKING Y CONCIENCIA AMBIENTAL
+% Parque Nacional Villarrica, sector Huincacara
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do\&}
+
+\onehalfspacing
+\addto\captionsspanish{\renewcommand{\refname}{Bibliografía}}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---------- Datos del informe (editar aquí) ----------
+\newcommand{\TituloInforme}{Caracterización biocultural y potencial ecoturístico del Parque Nacional Villarrica:\\[0.3cm] trekking en Huincacara al Mirador del Glaciar Voipir}
+\newcommand{\ProfesorInforme}{Héctor Eduardo Iturra}
+\newcommand{\AutorInforme}{Joaquín Cantero, Juan Sepúlveda, Juan Muñoz,\\ Vicente Rivera y Fernando Valdés}
+\newcommand{\AsignaturaInforme}{DDO1126-1-2026-2 · Trekking y Conciencia Ambiental}
+
+\begin{document}
+
+% =====================================================================
+% PORTADA
+% =====================================================================
+\begin{titlepage}
+    \centering
+
+    \includegraphics[width=0.45\textwidth]{UCT_logo_BN.pdf}\\[1.5cm]
+
+    {\Large\bfseries \TituloInforme\par}
+    \vspace{1.2cm}
+
+    {\large Profesor: \ProfesorInforme\par}
+    \vspace{0.6cm}
+
+    {\large Desarrollado por: \AutorInforme\par}
+    \vspace{0.6cm}
+
+    {\large Asignatura: \AsignaturaInforme\par}
+    \vspace{0.6cm}
+
+    {\large Fecha: \today\par}
+
+    \vfill
+\end{titlepage}
+
+% =====================================================================
+% ÍNDICE
+% =====================================================================
+\tableofcontents
+\newpage
+
+% =====================================================================
+% INTRODUCCIÓN
+% =====================================================================
+\section{Introducción}
+
+Este informe caracteriza el Parque Nacional Villarrica y examina, en
+particular, el recorrido que hicimos el 7 de noviembre de 2026 desde el
+estacionamiento de Huincacara hasta el Mirador del Glaciar Voipir. El
+objetivo es relacionar lo que vimos y escuchamos durante la caminata con
+las características del bosque andino, el paisaje volcánico y los usos del
+territorio. También evaluamos cómo la infraestructura y la presencia de
+personal inciden en la experiencia de quienes visitan el sector.
+
+Trabajamos con las fotografías del grupo, tres capturas de coordenadas y
+altitud, la señalética de terreno y fuentes de CONAF, MINVU/SIMBIO,
+SERNAGEOMIN, Memoria Chilena y publicaciones sobre el sendero. Las
+observaciones de la salida corresponden al sector y al momento de nuestra
+visita. La información sobre especies, historia y patrimonio del conjunto
+del parque tiene un alcance más amplio.
+
+\subsection{Objetivos}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Caracterizar el patrimonio natural y cultural del Parque Nacional
+          Villarrica, con énfasis en el sector Huincacara.
+    \item Documentar la ruta recorrida por el grupo con mapas, coordenadas
+          y registros fotográficos propios.
+    \item Identificar el potencial ecoturístico del sendero y las amenazas a
+          su conservación, con propuestas concretas.
+    \item Reflexionar sobre la experiencia en terreno desde la conciencia
+          ambiental.
+\end{enumerate}
+
+% =====================================================================
+% HITO 1
+% =====================================================================
+\section{Identificación de la localidad}
+
+El Parque Nacional Villarrica se extiende por la cordillera andina entre
+las regiones de La Araucanía y Los Ríos. CONAF registra
+\textbf{53.460 hectáreas} y sitúa su creación el
+\textbf{28 de noviembre de 1940}, mediante el Decreto Supremo 2236. En el
+parque se distinguen paisajes de bosque templado, volcanes, quebradas,
+lagunas, campos de roca volcánica y ambientes de nieve y hielo. Huincacara
+se encuentra en el extremo occidental de la unidad, en los faldeos del
+volcán Villarrica o Rukapillán \cite{conaf}.
+
+Desde Villarrica, CONAF describe el acceso por la ruta S-95-T hacia Licán
+Ray o Coñaripe. El desvío se toma a 7,6~km de Villarrica y desde allí la
+ficha indica otros 22~km hasta el control. Esas distancias corresponden al
+acceso vehicular. El punto de partida de nuestra caminata fue el
+estacionamiento del sector \cite{conaf}.
+
+Elegimos Huincacara porque permite observar en una misma caminata la
+transición entre el bosque y el terreno abierto de la ladera volcánica. El
+contraste se hizo evidente al salir del bosque y ver, desde el mirador, el
+volcán y varios lagos del entorno. El sector también permite evaluar cómo
+se orienta y atiende a los visitantes en un acceso distinto del más
+conocido por Pucón.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/ubicacion-parque.png}
+    \caption{Límite del Parque Nacional Villarrica y ubicación aproximada de
+    Huincacara, Pucón y el volcán. Elaboración propia a partir de la capa
+    de áreas protegidas de MINVU/SIMBIO \cite{minvu}. La superficie del
+    polígono es de 53.232~ha; para la superficie oficial se usa la cifra de
+    CONAF.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/mapa-3d-lagos.png}
+    \caption{Vista tridimensional del parque (límite en rojo) y de los lagos
+    visibles desde el mirador, con distancias aproximadas desde el punto
+    más alto registrado. Elaboración propia sobre Esri World Topo Map y
+    relieve Mapzen/AWS.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/acceso.jpg}
+    \caption{Letrero de bienvenida al Parque Nacional Villarrica en el
+    acceso de Huincacara. Fotografía del grupo, 7 de noviembre de 2026.}
+\end{figure}
+
+% =====================================================================
+% HITO 2
+% =====================================================================
+\section{Caracterización biocultural}
+
+\subsection{Flora, fauna y ecosistemas}
+
+Durante la subida pasamos por un bosque donde fotografiamos araucarias y
+escuchamos canto de aves. El registro del grupo permite reconocer las
+araucarias y documentar la presencia audible de aves, aunque las
+vocalizaciones no se identificaron por especie. Al aumentar la altitud, el
+bosque perdió continuidad y aparecieron sectores abiertos con roca,
+vegetación baja y parches de nieve.
+
+CONAF describe para el conjunto del parque araucaria, lenga, ñirre, coigüe,
+raulí y otras especies nativas. Visit Villarrica menciona araucarias,
+lengas y coigües en los faldeos de Huincacara y Pino Huacho. La ficha del
+parque y el plan de manejo incluyen fauna de bosque y montaña como puma,
+güiña, carpintero negro y ranita de Darwin. Son ejemplos documentados para
+la unidad y su entorno; en nuestra salida anotamos el canto de aves como
+observación directa \cite{conaf,plan,trekking}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{img/img2179.jpg}
+        \caption{Araucaria}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{img/img2174.jpg}
+        \caption{Interior del bosque}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{img/img2162.jpg}
+        \caption{Musgos del sotobosque}
+    \end{subfigure}
+    \caption{Tramo boscoso del sendero. Fotografías del grupo, 7 de
+    noviembre de 2026.}
+\end{figure}
+
+\subsection{Atractivos naturales}
+
+El volcán modela las laderas, quebradas y depósitos que atraviesa el
+visitante. El glaciar Voipir forma parte de la cara occidental del macizo.
+Los drenajes de Voipir y Challupén permiten explicar cómo el agua y el
+material volcánico pueden desplazarse ladera abajo durante una erupción.
+El mirador ofrece un punto para interpretar esos procesos a partir de lo
+que se ve en el paisaje \cite{voipir,sernageomin}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/img2207.jpg}
+        \caption{Quebrada con roca volcánica}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/img2104.jpg}
+        \caption{Fragmento de roca volcánica}
+    \end{subfigure}
+    \caption{Sustrato volcánico observado en el recorrido. Fotografías del
+    grupo.}
+\end{figure}
+
+\subsection{Patrimonio e historia}
+
+El parque se inserta en un territorio con presencia histórica y
+contemporánea del pueblo mapuche. El plan de manejo identifica usos
+tradicionales mapuche-pewenche en el sector de Puesco. El pewen, o
+araucaria, tiene también una dimensión cultural como fuente de piñones. La
+relación entre árbol, alimento y territorio explica por qué una especie
+puede ser relevante al mismo tiempo para la biodiversidad y para el
+patrimonio. El caso de Puesco da contexto al conjunto del parque; las
+prácticas y organizaciones propias de Huincacara requerirían testimonios o
+fuentes específicas del sector \cite{plan}.
+
+La documentación histórica de Villarrica sitúa la refundación de la ciudad
+en 1883, durante la ocupación militar de la Araucanía. En el presente, la
+Asociación de Comunidades Mapuche Winkulmapu de Curarrehue participa en
+una experiencia de cogobernanza en Puesco--Lanín. Un registro de Bienes
+Nacionales consigna la constitución de un comité consultivo en agosto de
+2025 y la Universidad Católica da cuenta del convenio entre la asociación
+y el Estado para liderar un plan de gobernanza del sector. Es un ejemplo
+de participación indígena contemporánea en un área protegida
+\cite{territorio,lobby,uc}.
+
+Memoria Chilena documenta episodios eruptivos del Villarrica en 1949 y
+1971, y una nueva erupción en 2015. Esta historia
+ayuda a interpretar las huellas visibles en las laderas y explica por qué
+son necesarios el monitoreo volcánico y la información oportuna para las
+comunidades y los visitantes \cite{historia,sernageomin}.
+
+\subsection{Infraestructura}
+
+En Huincacara encontramos un letrero de ingreso al parque, señalética en
+un cruce del bosque y un letrero que marca el fin del sendero al mirador.
+En el horario de nuestra visita no vimos personal de CONAF en el acceso y
+los baños no se veían habilitados. La señalética nos permitió reconocer
+los ramales. La ausencia de atención visible y el estado aparente de los
+baños son observaciones de esa jornada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/cruce.jpg}
+    \caption{Señalética de CONAF en el cruce del bosque: 2~km al mirador,
+    3~km al glaciar y 2,7~km a los Laguitos de Challupén. Fotografía del
+    grupo.}
+\end{figure}
+
+% =====================================================================
+% HITO 3
+% =====================================================================
+\section{Rasgos icónicos}
+
+\begin{itemize}
+    \item \textbf{Volcán Villarrica o Rukapillán.} Su cono nevado domina el
+          paisaje y permite relacionar los depósitos de roca, las quebradas
+          y la nieve con la actividad volcánica.
+    \item \textbf{Glaciar Voipir.} El mirador ofrece una vista de la
+          vertiente occidental del volcán, donde el hielo, la nieve y los
+          depósitos oscuros forman parte del paisaje de montaña.
+    \item \textbf{Araucarias y bosque andino.} Los ejemplares fotografiados
+          identifican el tramo boscoso y relacionan la conservación de
+          especies con el patrimonio cultural mapuche.
+    \item \textbf{Vista hacia los lagos.} El horizonte se abre al salir del
+          bosque. Andeshandbook menciona vistas hacia Villarrica, Colico,
+          Calafquén y Panguipulli. Las fotos del grupo no permiten asignar
+          con certeza el nombre a cada cuerpo de agua \cite{ahb}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/img2213.jpg}
+        \caption{Volcán Villarrica desde el sendero}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/vista-lagos.jpg}
+        \caption{Vista hacia los lagos}
+    \end{subfigure}
+    \caption{Paisajes emblemáticos del sector. Fotografías del grupo, 7 de
+    noviembre de 2026.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/lago-volcan-villarrica-1939.jpg}
+    \caption{Lago y volcán Villarrica, 1939. \emph{Guía del Veraneante},
+    Empresa de los Ferrocarriles del Estado. Biblioteca Nacional de Chile,
+    MC0074655. La imagen muestra el paisaje lacustre y volcánico un año
+    antes de la creación del parque \cite{foto1939}.}
+\end{figure}
+
+% =====================================================================
+% HITO 4
+% =====================================================================
+\section{Rutas de trekking}
+
+\subsection{Recorrido del grupo}
+
+El recorrido fue \textbf{estacionamiento de Huincacara $\rightarrow$
+bosque y cruce señalizado $\rightarrow$ Mirador del Glaciar Voipir}. En el
+trayecto registramos el bosque, araucarias, canto de aves, la transición a
+terreno abierto con roca y nieve, y la vista al volcán y a los lagos.
+
+\begin{table}[H]
+    \centering
+    \caption{Parámetros técnicos de la ruta.}
+    \begin{tabularx}{\textwidth}{@{}lL@{}}
+        \toprule
+        \textbf{Dato} & \textbf{Valor} \\
+        \midrule
+        Distancia de referencia & 3,59~km de ida según Andeshandbook \cite{ahb} \\
+        Duración de referencia & 2 horas de ida según Andeshandbook \\
+        Dificultad publicada & Fácil. Los parches de nieve y el terreno de
+        ladera pueden aumentar la dificultad práctica. \\
+        Distancia en terreno & El letrero del cruce indica 2~km hasta el
+        mirador, medidos desde el cruce. \\
+        Altitud & De 1.060~m (registro 1) a 1.510~m (registro 3) \\
+        Registro propio & Tres puntos con coordenadas, fotografías y
+        señalética. No hay registro GPS continuo de distancia ni desnivel. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Puntos registrados por el grupo (capturas de brújula del
+    teléfono).}
+    \begin{tabular}{@{}crrr@{}}
+        \toprule
+        \textbf{Registro} & \textbf{Latitud} & \textbf{Longitud} & \textbf{Altitud} \\
+        \midrule
+        1 & $-39{,}4319444$ & $-72{,}0086111$ & 1.060~m \\
+        2 & $-39{,}4352778$ & $-71{,}9961111$ & 1.240~m \\
+        3 & $-39{,}4322222$ & $-71{,}9777778$ & 1.510~m \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \includegraphics[width=\textwidth]{img/gps1.jpg}
+        \caption{Llegada al estacionamiento (1.060~m)}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \includegraphics[width=\textwidth]{img/gps2.jpg}
+        \caption{Cerca de la garita CONAF (1.240~m)}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \includegraphics[width=\textwidth]{img/gps3.jpg}
+        \caption{Mirador del Glaciar Voipir (1.510~m)}
+    \end{subfigure}
+    \caption{Capturas de coordenadas y altitud desde la llegada al sector hasta el mirador.}
+\end{figure}
+
+El primer registro (1.060~m) corresponde a la llegada del grupo al
+estacionamiento de Huincacara. El segundo (1.240~m) se tomó en el tramo
+cercano a la garita de CONAF, según el grupo. Una descripción publicada
+distingue las casetas y el cruce posterior, por lo que este punto representa
+la parada del grupo y no la ubicación exacta de la garita \cite{barrales}.
+El tercero (1.510~m) se tomó en el Mirador del Glaciar Voipir, unos 33~m
+en línea recta de una coordenada publicada para el mirador \cite{barrales}.
+El primer punto queda unos 500~m fuera del polígono MINVU/SIMBIO y los
+otros dos quedan dentro.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/track-andeshandbook.png}
+        \caption{Trazado de referencia publicado}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/huincacara-puntos.png}
+        \caption{Puntos del grupo y límite del parque}
+    \end{subfigure}
+    \caption{Mapa de la ruta. (a) Itinerario estacionamiento--mirador
+    publicado por Andeshandbook \cite{track}. (b) Elaboración propia con
+    los tres registros del grupo sobre el límite MINVU/SIMBIO.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/mapa-3d-huincacara.png}
+    \caption{Vista tridimensional de los tres puntos registrados en la
+    ladera occidental del volcán. Elaboración propia sobre Esri World Topo
+    Map y relieve Mapzen/AWS.}
+\end{figure}
+
+\subsection{Atractivos durante el recorrido}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/parada-1240.png}
+        \caption{Parada cerca de la garita CONAF (1.240~m)}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/img2158.jpg}
+        \caption{Tramo con nieve}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{img/img2085.jpg}
+        \caption{Letrero de fin del sendero}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.38\textwidth}
+        \includegraphics[width=\textwidth]{img/grupo-mirador.png}
+        \caption{El grupo en el mirador}
+    \end{subfigure}
+    \caption{Secuencia del recorrido: transición a terreno abierto, nieve y
+    llegada al Mirador del Glaciar Voipir. Fotografías del grupo.}
+\end{figure}
+
+\subsection{Cruce con CONAF y rutas alternativas}
+
+\begin{table}[H]
+    \centering
+    \caption{Senderos del sector y su relación con la salida.}
+    \begin{tabularx}{\textwidth}{@{}p{3.6cm}L@{}}
+        \toprule
+        \textbf{Sendero} & \textbf{Fuentes y relación con la salida} \\
+        \midrule
+        Mirador del Glaciar Voipir & Confirmado por fotos y señalética.
+        Andeshandbook publica el itinerario. La ficha web de CONAF describe
+        el acceso por Huincacara, pero no lista el mirador por nombre. \\
+        Peuco Viejo & CONAF publica 2,7~km, 90 minutos de ida y dificultad
+        media. Ruta potencial de la zona. \\
+        Laguitos de Challupén & El letrero del cruce indica 2,7~km. La ruta
+        Challupén del catálogo de CONAF tiene 9,1~km. Ruta potencial. \\
+        Glaciar Voipir & La señalética distingue el mirador (2~km) del
+        glaciar (3~km). Ruta potencial con mayor exigencia. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+CONAF publica 18 senderos para el parque. Visit Villarrica describe
+opciones en Huincacara y Pino Huacho, y GoChile reúne un inventario
+turístico y un mapa general. Las longitudes y los nombres dependen del
+trayecto y de la fuente; la habilitación y los servicios deben comprobarse
+con CONAF antes de cada salida \cite{conaf,trekking,gochile}.
+
+% =====================================================================
+% HITO 5
+% =====================================================================
+\section{Potencial ecoturístico}
+
+El recorrido tiene potencial como caminata interpretativa, porque los
+cambios de paisaje se observan en un itinerario corto. Proponemos tres
+paradas: en el bosque, para reconocer la araucaria y escuchar las aves; en
+el cruce, para orientarse con la señalética; y en el mirador, para
+interpretar la vista del volcán, el glaciar y las cuencas lacustres.
+
+\begin{table}[H]
+    \centering
+    \caption{Oportunidades ecoturísticas del sendero.}
+    \begin{tabularx}{\textwidth}{@{}p{3.6cm}L@{}}
+        \toprule
+        \textbf{Línea} & \textbf{Propuesta} \\
+        \midrule
+        Observación de flora y fauna & Escucha de aves en el tramo boscoso,
+        sin reproducir cantos ni salir del sendero. Ficha de registro con
+        sonidos, especies identificables y grado de certeza. \\
+        Educación ambiental & Paneles sobre la araucaria (pewen) como especie
+        y patrimonio, y sobre el volcán, los lahares y el glaciar. \\
+        Fotografía de naturaleza & El mirador ofrece encuadres del volcán y
+        de los lagos. Una imagen orientada con nombres verificados ayudaría
+        a reconocer cada lago. \\
+        Turismo de bajo impacto & Grupos pequeños, huella marcada y retiro
+        de residuos. Interpretación cultural acordada con organizaciones
+        mapuche que quieran participar, con consentimiento y atribución. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La cogobernanza de Puesco--Lanín es una referencia para discutir la
+participación local en el parque. Cualquier iniciativa específica en
+Huincacara requiere conversar con sus actores locales y acordar los
+contenidos que se usarán.
+
+% =====================================================================
+% HITO 6
+% =====================================================================
+\section{Conservación y amenazas}
+
+\subsection{Estado de conservación actual}
+
+El sector mantiene bosque nativo con araucarias y un sendero señalizado
+hasta el mirador. Durante la visita no observamos personal de CONAF en el
+acceso y los baños no se veían habilitados. Estas observaciones se
+limitan al día y horario de la salida.
+
+\subsection{Problemas y amenazas, con propuestas}
+
+\begin{table}[H]
+    \centering
+    \caption{Amenazas identificadas y propuestas de conservación.}
+    \begin{tabularx}{\textwidth}{@{}p{3.6cm}L@{}}
+        \toprule
+        \textbf{Situación} & \textbf{Evidencia y propuesta} \\
+        \midrule
+        Atención y baños & Sin personal visible ni baños habilitados el día
+        de la visita. Publicar horarios y estado de los servicios, señalizar
+        canales de contacto y asegurar alternativas sanitarias. \\
+        Erosión y atajos & En sectores abiertos, el tránsito fuera de la
+        huella afecta suelo y vegetación. Mantener marcas donde el sendero
+        pierde continuidad y no abrir variantes sin evaluación. \\
+        Perturbación de fauna y residuos & Reducir el ruido, no alimentar
+        fauna, retirar los residuos y observar desde el camino. \\
+        Nieve y actividad volcánica & Hay parches de nieve, y los lahares son
+        una amenaza documentada. Informar cierres y condiciones del sendero
+        y cómo consultar avisos de CONAF y SERNAGEOMIN. \\
+        Seguimiento & Un registro de reportes sobre señalética dañada,
+        residuos, erosión y servicios permitiría priorizar la mantención. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Las filas sobre personal y baños son observaciones directas; las demás
+plantean amenazas o medidas de manejo que el grupo no constató en su
+totalidad durante la jornada \cite{conaf,plan,sernageomin}.
+
+% =====================================================================
+% HITO 7
+% =====================================================================
+\section{Reflexión final}
+
+Nos quedó grabado el contraste entre el bosque y el mirador. En el bosque,
+lo que más nos llamó la atención fue escuchar el canto de las aves
+mientras caminábamos. Más arriba se abrió la vista y pudimos ver el volcán
+y varios lagos. Fue una de las partes más lindas de la salida. Haber
+pasado primero por el bosque hizo que la llegada al mirador se sintiera
+distinta de ver el mismo paisaje en una fotografía.
+
+También nos incomodó llegar al parque y no ver a personal de CONAF en el
+acceso. Los baños tampoco se veían habilitados. En ese momento nos
+preguntamos a quién acudir si necesitábamos orientación sobre la ruta o si
+había algún problema. La señalética nos ayudó a llegar, pero echamos de
+menos un punto de atención que informara sobre el estado del sendero y los
+servicios.
+
+La salida cambió en qué nos fijamos cuando visitamos un área protegida.
+Antes probablemente nos habría bastado con llegar al mirador y sacar una
+foto. Después de caminar por Huincacara también nos importó poder escuchar
+el bosque, entender qué estábamos viendo y saber quién cuida el lugar.
+Como visitantes, podemos mantenernos en la huella, bajar el volumen y
+llevarnos nuestros residuos. También creemos que contar con información y
+servicios básicos en el acceso ayuda a que más personas puedan conocer el
+lugar y cuidarlo durante su visita.
+
+% =====================================================================
+% BIBLIOGRAFÍA
+% =====================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Bibliografía}
+
+\bibitem{conaf} CONAF. \emph{Parque Nacional Villarrica}.
+\url{https://www.conaf.cl/parque_nacionales/parque-nacional-villarrica/}
+
+\bibitem{plan} CONAF. \emph{Plan de manejo del Parque Nacional Villarrica}.
+\url{https://www.conaf.cl/centro-documental/plan-de-manejo-del-pn-villarrica/}
+
+\bibitem{minvu} MINVU/SIMBIO. \emph{Capa de áreas protegidas}.
+\url{https://geoide.minvu.cl/server2/rest/services/INFORMACION_EXTERNA/Areas_protegidas/FeatureServer/2}
+
+\bibitem{trekking} Visit Villarrica. \emph{Trekking}.
+\url{https://www.visitvillarrica.cl/actividades/trekking-1516739494/}
+
+\bibitem{voipir} Visit Villarrica. \emph{Glaciar Voipir}.
+\url{https://www.visitvillarrica.cl/que-visitar/glaciar-voipir-1516649512_1673456334/}
+
+\bibitem{ahb} Andeshandbook. \emph{Mirador Glaciar Voipir}.
+\url{https://www.andeshandbook.org/senderismo/ruta/927/mirador_glaciar_voipir}
+
+\bibitem{track} Andeshandbook. \emph{Mirador Glaciar Voipir: trazado}.
+\url{https://www.andeshandbook.org/senderismo/ruta/927/mirador_glaciar_voipir/tracks}
+
+\bibitem{gochile} GoChile. \emph{Parque Nacional Villarrica}.
+\url{https://www.gochile.cl/es/parque-nacional-villarrica/}
+
+\bibitem{sernageomin} SERNAGEOMIN. \emph{Alertas volcánicas}.
+\url{https://www.sernageomin.cl/alertas-volcanicas/}
+
+\bibitem{foto1939} Memoria Chilena. \emph{Lago y Volcán Villarrica, 1939}.
+\url{https://www.memoriachilena.gob.cl/602/w3-article-588685.html}
+
+\bibitem{historia} Memoria Chilena. \emph{Volcán Villarrica}.
+\url{https://www.memoriachilena.gob.cl/602/w3-article-98187.html}
+
+\bibitem{territorio} Memoria Chilena. \emph{Villarrica}.
+\url{https://www.memoriachilena.gob.cl/602/w3-article-96472.html}
+
+\bibitem{lobby} Plataforma Ley del Lobby, Ministerio de Bienes Nacionales.
+\emph{Registro de viajes}.
+\url{https://www.leylobby.gob.cl/instituciones/AQ001/cargos-pasivos/230761/viajes}
+
+\bibitem{uc} Instituto para el Desarrollo Sustentable UC.
+\emph{Académicos del IDS se adjudican Fondecyt Regular 2026}.
+\url{https://desarrollosustentable.uc.cl/2026/01/29/academicos-del-ids-se-adjudican-fondecyt-regular-2026/}
+
+\bibitem{barrales} Barrales San Martín, Y. M. (2023).
+\emph{Mirador Glaciar Voipir 24/03/23}.
+\url{https://yabarrales.wixsite.com/ecoturismo/post/mirador-glaciar-voipir-24-03-23}
+
+\end{thebibliography}
+
+\end{document}

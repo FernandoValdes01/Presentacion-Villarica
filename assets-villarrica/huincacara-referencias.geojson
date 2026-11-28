@@ -1,0 +1,81 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Volcán Villarrica",
+    "tipo": "cima",
+    "altitud_m": 2847,
+    "fuente": "Wikipedia (es)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.93916667,
+     -39.42
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Lago Villarrica",
+    "tipo": "lago",
+    "fuente": "Wikipedia (es), centro aproximado"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08333333,
+     -39.25
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Lago Calafquén",
+    "tipo": "lago",
+    "fuente": "Wikipedia (es), centro aproximado"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.14722222,
+     -39.52
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Lago Panguipulli",
+    "tipo": "lago",
+    "fuente": "Wikipedia (es), centro aproximado"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24166667,
+     -39.69416667
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Lago Colico",
+    "tipo": "lago",
+    "fuente": "Wikipedia (es), centro aproximado"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97277778,
+     -39.08555556
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Ruta aproximada Huincacara → Mirador Glaciar Voipir",
+    "tipo": "ruta",
+    "nota": "Línea recta entre las 3 capturas del grupo. No es un registro GPS continuo."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -72.0086111,
+      -39.4319444
+     ],
+     [
+      -71.9961111,
+      -39.4352778
+     ],
+     [
+      -71.9777778,
+      -39.4322222
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Punto 1 · 1.060 m",
+    "tipo": "punto",
+    "orden": 1,
+    "altitud_m": 1060
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.0086111,
+     -39.4319444
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Punto 2 · 1.240 m",
+    "tipo": "punto",
+    "orden": 2,
+    "altitud_m": 1240
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.9961111,
+     -39.4352778
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Punto 3 · 1.510 m",
+    "tipo": "punto",
+    "orden": 3,
+    "altitud_m": 1510
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.9777778,
+     -39.4322222
+    ]
+   }
+  }
+ ]
+}
