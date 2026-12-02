@@ -1,0 +1,216 @@
+# Guion de exposición — Huincacara y el Mirador del Glaciar Voipir
+
+**Asignatura:** Trekking y Conciencia Ambiental (DDO1126)  
+**Salida a terreno:** 7 de noviembre de 2026  
+**Duración objetivo:** 12 minutos y 30 segundos (máximo 15 minutos)  
+**Participantes:** 5 integrantes
+
+## Distribución de la exposición
+
+Cada integrante puede escoger libremente uno de los siguientes bloques.
+
+| Integrante | Tema | Diapositivas | Tiempo estimado |
+|---|---|---|---|
+| Integrante 1 | Introducción y ubicación | 1–3 | 2:30 min |
+| Integrante 2 | Caracterización biocultural | 4–6 | 2:30 min |
+| Integrante 3 | Rasgos icónicos y recorrido | 7–10 | 2:45 min |
+| Integrante 4 | Rutas y potencial ecoturístico | 11–12 | 2:15 min |
+| Integrante 5 | Conservación y reflexión final | 13–15 | 2:30 min |
+| **Total** | | **15 diapositivas** | **12:30 min** |
+
+Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapas y realizar las transiciones.
+
+---
+
+## Integrante 1 — Introducción y ubicación
+
+**Diapositivas 1 a 3 — 2 minutos y 30 segundos**
+
+### Diapositiva 1 — Portada
+
+Buenos días, profesor y compañeros. En esta oportunidad presentaremos nuestro trabajo sobre el Parque Nacional Villarrica, específicamente sobre el sector Huincacara y el recorrido hacia el Mirador del Glaciar Voipir, realizado el día 7 de noviembre.
+
+Durante esta presentación abordaremos las características naturales y culturales del lugar, nuestra experiencia en terreno, su potencial ecoturístico y la importancia de conservar este espacio natural.
+
+### Diapositiva 2 — El recorrido y sus objetivos
+
+El objetivo principal de nuestro trabajo fue caracterizar el sector desde una perspectiva biocultural, considerando tanto sus elementos naturales como su relación con el patrimonio cultural del territorio.
+
+Para desarrollar este trabajo utilizamos fotografías tomadas durante la salida, registros de coordenadas, mediciones de altitud y observaciones realizadas por el grupo.
+
+Posteriormente, complementamos esta información con distintas fuentes bibliográficas para identificar los atractivos del sector, sus posibles amenazas y proponer medidas de conservación.
+
+### Diapositiva 3 — ¿Dónde estamos?
+
+El Parque Nacional Villarrica se encuentra ubicado en la cordillera de los Andes, entre las regiones de La Araucanía y Los Ríos.
+
+Fue creado el 28 de noviembre de 1940 y cuenta con una superficie oficial de 53.460 hectáreas, según CONAF.
+
+Nuestra salida se realizó específicamente en Huincacara, ubicado en los faldeos occidentales del volcán Villarrica, también conocido como Rukapillán.
+
+Una de las razones por las que este sector resulta interesante es que permite apreciar diferentes ambientes naturales dentro de un mismo recorrido, comenzando por un bosque nativo hasta llegar a una zona montañosa con presencia de nieve y material volcánico.
+
+**Transición:** Para comprender mejor las características del lugar, mi compañero explicará su patrimonio natural y cultural.
+
+---
+
+## Integrante 2 — Caracterización biocultural
+
+**Diapositivas 4 a 6 — 2 minutos y 30 segundos**
+
+### Diapositiva 4 — Del bosque a la ladera volcánica
+
+Durante nuestra caminata pudimos observar cómo el paisaje cambiaba a medida que aumentaba la altitud.
+
+En el primer tramo nos encontramos con un bosque nativo, donde destacaban las araucarias, los musgos y la vegetación del sotobosque.
+
+Algo que nos llamó especialmente la atención fue el canto de las aves, aunque no logramos identificar sus especies.
+
+Según CONAF, dentro del parque también habitan especies como el puma, la güiña, el carpintero negro y la ranita de Darwin.
+
+Es importante aclarar que estas especies están documentadas dentro del parque, pero no necesariamente fueron observadas durante nuestra salida.
+
+### Diapositiva 5 — Patrimonio natural y cultural
+
+Además de su riqueza natural, este territorio posee una importante dimensión cultural relacionada con el pueblo mapuche.
+
+Un ejemplo es la araucaria, conocida como pewen, que además de cumplir una función ecológica tiene una importancia cultural y alimenticia debido a sus piñones.
+
+Por otro lado, la actividad volcánica también forma parte de la historia del territorio. Las erupciones del volcán Villarrica, como las ocurridas en 1949, 1971 y 2015, permiten comprender parte de las características del paisaje actual y la presencia de material volcánico en sus alrededores.
+
+### Diapositiva 6 — Infraestructura del acceso
+
+En cuanto a la infraestructura, durante nuestra salida encontramos señalética en el acceso al parque, en los cruces de senderos y al llegar al mirador.
+
+Sin embargo, durante nuestra visita no observamos personal de CONAF en el acceso y los baños no parecían encontrarse habilitados.
+
+Consideramos que estos servicios son importantes para orientar a los visitantes y mejorar tanto su experiencia como su seguridad durante el recorrido.
+
+**Transición:** A continuación, mi compañero explicará los principales atractivos naturales y las características técnicas del sendero.
+
+---
+
+## Integrante 3 — Rasgos icónicos y recorrido
+
+**Diapositivas 7 a 10 — 2 minutos y 45 segundos**
+
+### Diapositiva 7 — Un paisaje que identifica al parque
+
+Uno de los principales rasgos icónicos del Parque Nacional Villarrica es el propio volcán, cuyo cono nevado destaca dentro del paisaje.
+
+También encontramos el glaciar Voipir, ubicado en la vertiente occidental del volcán, y las vistas panorámicas hacia distintos lagos de la zona.
+
+Uno de los aspectos más llamativos del recorrido fue el contraste entre el bosque cerrado del inicio y la amplitud del paisaje que encontramos al llegar al mirador.
+
+### Diapositiva 8 — Ruta al Mirador del Glaciar Voipir
+
+Nuestro recorrido comenzó en el estacionamiento de Huincacara. Desde allí atravesamos el bosque, llegamos a un cruce señalizado y posteriormente continuamos hacia el mirador.
+
+Según Andeshandbook, este sendero tiene una distancia aproximada de 3,59 kilómetros de ida, una duración estimada de dos horas y una dificultad clasificada como fácil.
+
+Sin embargo, durante nuestra experiencia encontramos sectores con nieve y terrenos irregulares que pueden aumentar la dificultad de la caminata.
+
+### Diapositiva 9 — Tres puntos registrados en terreno
+
+Durante el recorrido realizamos tres registros de altitud mediante nuestros teléfonos.
+
+El primero fue en el estacionamiento, a 1.060 metros sobre el nivel del mar.
+
+El segundo correspondió a una parada cercana a la garita de CONAF, a 1.240 metros.
+
+Finalmente, el tercer registro fue realizado en el mirador, a 1.510 metros de altitud.
+
+Entre el primer y último registro existe una diferencia de 450 metros. Es importante aclarar que esta cifra corresponde a una diferencia de altitud y no al desnivel acumulado, ya que no realizamos un seguimiento GPS continuo.
+
+### Diapositiva 10 — Evidencias del recorrido
+
+Aquí podemos observar las capturas originales de nuestros registros de coordenadas y altitud.
+
+También incluimos fotografías de las quebradas y fragmentos de roca volcánica encontrados durante la caminata.
+
+Estas evidencias nos permitieron complementar la investigación con información obtenida directamente en terreno.
+
+**Transición:** Además del recorrido que realizamos, el sector cuenta con otras alternativas y oportunidades ecoturísticas.
+
+---
+
+## Integrante 4 — Rutas y potencial ecoturístico
+
+**Diapositivas 11 y 12 — 2 minutos y 15 segundos**
+
+### Diapositiva 11 — Otras rutas del sector
+
+Además del sendero hacia el Mirador del Glaciar Voipir, encontramos otras alternativas de trekking en el sector.
+
+Una de ellas es el sendero Peuco Viejo, que según CONAF cuenta con una distancia de 2,7 kilómetros y una dificultad media.
+
+También encontramos señalización hacia los Laguitos de Challupén, ubicados a 2,7 kilómetros desde el cruce, y hacia el glaciar Voipir, a tres kilómetros desde ese mismo punto.
+
+Es importante diferenciar el sendero que conduce al glaciar del sendero hacia el mirador, ya que corresponden a destinos distintos.
+
+Estas alternativas permiten ampliar las posibilidades turísticas del sector, siempre y cuando los visitantes consulten previamente las condiciones y la habilitación de las rutas.
+
+### Diapositiva 12 — Una caminata interpretativa
+
+Respecto al potencial ecoturístico, consideramos que el sector posee buenas condiciones para desarrollar actividades de educación ambiental.
+
+Como propuesta, planteamos realizar una caminata interpretativa dividida en tres paradas.
+
+La primera sería en el bosque, donde los visitantes podrían reconocer la flora nativa, escuchar las aves y aprender sobre la importancia de la araucaria.
+
+La segunda estaría ubicada en el cruce de senderos, donde se podrían desarrollar actividades de orientación e interpretación de la señalética.
+
+Finalmente, la tercera parada sería en el mirador, donde se explicarían las características del volcán, el glaciar y el paisaje que lo rodea.
+
+Asimismo, el sector ofrece oportunidades para la fotografía de naturaleza y el turismo de bajo impacto, promoviendo una relación responsable entre los visitantes y el entorno natural.
+
+**Transición:** Para finalizar, mi compañero abordará las principales amenazas del sector y nuestra reflexión como grupo.
+
+---
+
+## Integrante 5 — Conservación y reflexión final
+
+**Diapositivas 13 a 15 — 2 minutos y 30 segundos**
+
+### Diapositiva 13 — Conservar el sendero y mejorar la visita
+
+Respecto al estado de conservación del sector, durante nuestra salida observamos que mantiene su bosque nativo y cuenta con señalética que permite orientar a los visitantes.
+
+Sin embargo, identificamos algunos aspectos que podrían mejorarse, como la disponibilidad de servicios sanitarios y la información sobre los horarios de atención.
+
+También existen amenazas potenciales, como la erosión del suelo provocada por visitantes que abandonan los senderos establecidos.
+
+Por otra parte, la presencia de nieve y la actividad volcánica hacen necesario mantener informados a los visitantes sobre las condiciones del recorrido y los posibles cierres.
+
+Como medidas de conservación, proponemos respetar los senderos, mejorar la señalización, evitar perturbar a la fauna y retirar los residuos generados durante cada visita.
+
+### Diapositiva 14 — Más que llegar al mirador
+
+Como grupo, esta experiencia nos permitió comprender que practicar trekking significa mucho más que realizar actividad física o llegar a un destino.
+
+Durante el recorrido tuvimos la oportunidad de escuchar el bosque, observar los cambios de vegetación y apreciar directamente la magnitud del paisaje volcánico.
+
+También comprendimos que la conservación de estos espacios depende tanto de las instituciones encargadas de protegerlos como de nuestras propias acciones.
+
+Consideramos que esta salida contribuyó a desarrollar nuestra conciencia ambiental y a valorar la importancia de conocer, respetar y proteger nuestro patrimonio natural.
+
+### Diapositiva 15 — Cierre
+
+Para finalizar, queremos compartir algunas de las fotografías que registramos durante nuestra experiencia en Huincacara, las cuales representan distintos momentos del recorrido y los paisajes que tuvimos la oportunidad de conocer.
+
+Esperamos que nuestra presentación haya permitido transmitir la importancia natural, cultural y ecoturística de este sector.
+
+Con esto damos por finalizada nuestra presentación.
+
+**Muchas gracias por su atención.**
+
+---
+
+## Recomendaciones para el ensayo
+
+- Aprender las ideas principales en lugar de memorizar el guion palabra por palabra.
+- Señalar las fotografías, mapas y registros mientras se explican.
+- En la diapositiva 9, mencionar las altitudes sin leer todas las coordenadas.
+- Distinguir las observaciones propias de la información obtenida en fuentes bibliográficas.
+- Practicar las transiciones entre integrantes.
+- Cronometrar un ensayo grupal para ajustar la exposición a un rango de 10 a 15 minutos.
