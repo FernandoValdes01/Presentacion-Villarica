@@ -1,0 +1,42 @@
+{
+  "version": "0.2",
+  "language": "es,en",
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "words": [
+    "Andeshandbook",
+    "Araucanía",
+    "Canva",
+    "Challupén",
+    "CONAF",
+    "Huincacara",
+    "Iturra",
+    "Laguitos",
+    "MINVU",
+    "Peuco",
+    "Puesco",
+    "Rukapillán",
+    "Sepúlveda",
+    "SERNAGEOMIN",
+    "SIMBIO",
+    "Valdés",
+    "Villarrica",
+    "Voipir",
+    "coigüe",
+    "güiña",
+    "lenga",
+    "ñirre",
+    "pewen",
+    "pewenche",
+    "Fraunces",
+    "opsz",
+    "andeshandbook",
+    "conaf",
+    "geoide",
+    "memoriachilena",
+    "minvu",
+    "sernageomin",
+    "polaroid"
+  ]
+}

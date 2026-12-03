@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huincacara y el Mirador del Glaciar Voipir</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("assets/fuentes/Fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Inter"; src: url("assets/fuentes/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Caveat"; src: url("assets/fuentes/Caveat.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+
+:root {
+  --lake: #173659; --ink: #14263a; --muted: #4b6480; --rust: #b4532a; --paper: #f8fafc;
+  --tape: #e3ca80; --rule: #a4b7cb; --mist: #a8cdec; --peach: #f2a777;
+  --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --hand: "Caveat", cursive;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { overflow: hidden; background: #0a1420; -webkit-font-smoothing: antialiased; }
+
+/* Lienzo fijo de 1280 × 720 (las coordenadas del PDF de Canva) que se escala para llenar la ventana. */
+.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; background: #dce6ef url("assets/fondo-claro.png") 0 0 / 100% 100%; color: var(--ink); font-family: var(--sans); }
+.slide.dark { background: var(--lake) url("assets/fondo-oscuro.png") 0 0 / 100% 100%; --shadow: #0d2136; }
+.slide.on { display: block; animation: in 200ms var(--ease); }
+@keyframes in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+
+.slide > * { position: absolute; }
+h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 9; font-weight: 700; color: var(--lake); }
+
+/* Título y bajada arriba; la sección y el número van al pie, en la misma línea. Las fuentes van en la diapositiva de referencias. */
+.eyebrow { left: 56px; bottom: 34px; font: 600 15px/18px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.slide > h2 { left: 54px; top: 44px; font-size: 48px; line-height: 58px; white-space: nowrap; }
+.sub { left: 57px; top: 112px; font: 500 24px/30px var(--sans); color: var(--muted); white-space: nowrap; }
+.pg { right: 56px; bottom: 34px; font: 600 15px/18px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dark .eyebrow, .dark .sub, .dark .pg { color: var(--mist); }
+.dark > h2 { color: var(--paper); }
+
+/* Tarjetas: las polaroid llevan la foto con margen parejo y la cinta centrada arriba; las de chinche llevan texto. */
+.card { background: var(--paper); color: var(--ink); box-shadow: 6px 8px 0 var(--shadow, #a6b8cc); }
+.card.pin { box-shadow: 5px 6px 0 var(--shadow, #a6b8cc); }
+.card.pin::before { content: ""; position: absolute; left: 50%; top: -2px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--rust); }
+.pol { display: flex; flex-direction: column; gap: 10px; padding: 13px; }
+.pol img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.pol::before { content: ""; position: absolute; left: 50%; top: -8px; width: 80px; height: 25px; margin-left: -40px; background: var(--tape); transform: rotate(-4deg); }
+.pol figcaption { font: 500 15px/20px var(--sans); color: var(--muted); }
+
+/* Texto en flujo: el espacio separa los bloques, sin filetes. */
+.stack h3 { font-size: 32px; line-height: 40px; }
+.stack p { margin-top: 6px; font: 400 22px/30px var(--sans); }
+.stack p + h3 { margin-top: 30px; }
+.stack .figure { margin-top: 0; font: 700 52px/62px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
+.stack p + .figure { margin-top: 26px; }
+.stack .rust, .stack .n { color: var(--rust); }
+.stack .do { margin-top: 26px; font-weight: 600; color: var(--rust); }
+.card.stack { padding: 28px 32px; }
+.reg .figure { font-size: 46px; line-height: 54px; }
+.stack.reg h3 { margin-top: 4px; font-size: 24px; line-height: 30px; }
+.reg p:last-child { font-size: 16px; line-height: 20px; color: var(--muted); }
+.steps { list-style: none; display: grid; gap: 40px; }
+.steps li { display: grid; grid-template-columns: 102px 1fr; }
+.steps span { font: 700 50px/60px var(--serif); font-variation-settings: "opsz" 9; color: var(--rust); }
+.steps h3 { font-size: 32px; line-height: 40px; }
+.steps p { margin-top: 6px; font: 500 24px/30px var(--sans); }
+
+/* Franja azul: un dato o una observación que cierra la diapositiva. */
+.band { display: flex; align-items: center; gap: 32px; padding: 0 24px; background: var(--lake); color: var(--paper); }
+.band h3 { flex: none; font-size: 28px; line-height: 34px; color: var(--paper); }
+.band p { font: 500 22px/28px var(--sans); }
+.band .figure { flex: none; font: 700 38px/46px var(--serif); font-variation-settings: "opsz" 9; }
+.band .figure + p { font-size: 20px; line-height: 24px; }
+
+/* Referencias en dos columnas */
+.refs { list-style: none; columns: 2; column-gap: 64px; font: 400 19px/27px var(--sans); }
+.refs li { break-inside: avoid; margin-bottom: 22px; }
+.refs b { color: var(--lake); }
+.refs a { color: var(--muted); text-decoration: none; }
+.hand { font-family: var(--hand); font-weight: 400; color: var(--rust); white-space: nowrap; }
+.t { white-space: nowrap; }
+
+/* Portada: foto a sangre; el título va sobre el cielo y un degradado inferior sostiene los créditos sobre la nieve. */
+.cover-photo { left: 0; top: 0; width: 1280px; height: 720px; object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 33 54 / .88) 0, rgb(13 33 54 / .55) 22%, transparent 48%); pointer-events: none; }
+.cover > :not(img) { z-index: 1; }
+
+/* Reflexión: panel azul, filete dorado y foto a sangre */
+.bleed { top: 0; height: 720px; overflow: hidden; }
+.bleed img { position: absolute; display: block; }
+.gold { top: 0; width: 8px; height: 720px; background: var(--tape); }
+
+/* Cierre: el collage es una imagen del PDF sin el texto, que va encima en HTML */
+.collage { left: 0; top: 0; width: 1280px; height: 720px; }
+/* El agradecimiento va en una tarjeta con chinche: sobre el collage, el texto suelto no se lee. */
+.thanks { left: 50%; top: 45%; transform: translate(-50%, -50%) rotate(-1.5deg); padding: 36px 60px 40px; text-align: center; white-space: nowrap; }
+.thanks p { font: 700 56px/64px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .deck { position: static; transform: none; height: auto; }
+  .slide { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 · Portada -->
+<section class="slide dark cover">
+  <img class="cover-photo" src="assets/fotos/portada-volcán.jpg" alt="Volcán Villarrica nevado bajo un cielo azul profundo">
+  <h1 class="t" style="left:64px;top:92px;font-size:72px;line-height:72px;font-weight:400;color:var(--paper)">Huincacara<br>y el Mirador del<br>Glaciar Voipir</h1>
+  <p class="hand" style="left:66px;top:322px;font-size:36px;line-height:44px;color:var(--peach)">Parque Nacional Villarrica</p>
+  <p class="t" style="left:64px;top:614px;font:500 19px/26px var(--sans);color:var(--paper)">Joaquín Cantero · Juan Sepúlveda · Juan Muñoz · Vicente Rivera · Fernando Valdés</p>
+  <p class="t" style="left:64px;top:644px;font:400 16px/24px var(--sans);color:var(--mist)">Trekking y Conciencia Ambiental (DDO1126) · Prof. Héctor Eduardo Iturra · 7 de noviembre de 2026</p>
+</section>
+
+<!-- 2 · Objetivos -->
+<section class="slide">
+  <p class="eyebrow">Identificación</p>
+  <h2>El recorrido y sus objetivos</h2>
+  <p class="sub">Una salida para conocer el patrimonio natural y cultural del sector</p>
+  <ol class="steps" style="left:58px;top:212px;width:660px">
+    <li><span>01</span><div><h3>Caracterizar</h3><p>Bosque andino, paisaje volcánico y patrimonio cultural.</p></div></li>
+    <li><span>02</span><div><h3>Documentar</h3><p>Fotografías, mapas, señalética y registros de altitud.</p></div></li>
+    <li><span>03</span><div><h3>Proponer y reflexionar</h3><p>Oportunidades ecoturísticas y conservación.</p></div></li>
+  </ol>
+  <figure class="card pol" style="left:790px;top:204px;width:412px;height:432px"><img src="assets/fotos/grupo-mirador.jpg" alt="El grupo junto al letrero del Mirador Glaciar Voipir"></figure>
+  <p class="pg">02</p>
+</section>
+
+<!-- 3 · Ubicación -->
+<section class="slide">
+  <p class="eyebrow">Identificación</p>
+  <h2>¿Dónde estamos?</h2>
+  <p class="sub">Sector Huincacara, faldeos occidentales del volcán Villarrica (Rukapillán)</p>
+  <figure class="card pol" style="left:58px;top:204px;width:626px;height:426px"><img src="assets/fotos/mapa-ubicación.png" alt="Mapa del Parque Nacional Villarrica con el sector Huincacara"></figure>
+  <div class="card pin stack" style="left:740px;top:204px;width:463px;height:190px"><p class="figure">53.460 ha</p><p>Superficie oficial del parque, según CONAF.</p></div>
+  <div class="card pin stack" style="left:740px;top:416px;width:463px;height:214px"><p class="figure rust">1940</p><p>Creado el 28 de noviembre, entre La Araucanía y Los Ríos. Se accede desde Villarrica por la ruta S-95-T.</p></div>
+  <p class="pg">03</p>
+</section>
+
+<!-- 4 · Bosque -->
+<section class="slide">
+  <p class="eyebrow">Caracterización biocultural</p>
+  <h2>Del bosque a la ladera volcánica</h2>
+  <p class="sub">Al ascender cambia la vegetación y el sustrato</p>
+  <figure class="card pol" style="left:58px;top:208px;width:430px;height:296px"><img src="assets/fotos/araucarias.jpg" alt="Araucarias vistas desde abajo contra el cielo"></figure>
+  <figure class="card pol" style="left:338px;top:420px;width:262px;height:206px"><img src="assets/fotos/musgos.jpg" alt="Musgos del sotobosque"></figure>
+  <div class="card pin stack" style="left:668px;top:208px;width:535px;height:418px">
+    <h3>El bosque se escucha</h3><p>Observamos araucarias y lo que más nos llamó la atención fue el canto de las aves, aunque no identificamos sus especies.</p>
+    <h3>Biodiversidad del parque</h3><p>CONAF documenta lenga, ñirre, coigüe, puma, güiña, carpintero negro y ranita de Darwin.</p>
+  </div>
+  <p class="pg">04</p>
+</section>
+
+<!-- 5 · Patrimonio -->
+<section class="slide">
+  <p class="eyebrow">Caracterización biocultural</p>
+  <h2>Patrimonio natural y cultural</h2>
+  <p class="sub">El pewen conecta biodiversidad, alimentación e identidad territorial</p>
+  <figure class="card pol" style="left:58px;top:204px;width:600px;height:436px"><img src="assets/fotos/lago-volcán-1939.jpg" alt="Fotografía de archivo del lago y volcán Villarrica, 1939"><figcaption>Lago y volcán Villarrica, 1939. Biblioteca Nacional de Chile.</figcaption></figure>
+  <div class="card pin stack" style="left:700px;top:204px;width:503px;height:436px">
+    <h3 style="font-size:30px">Pueblo mapuche-pewenche</h3><p>El pewen es fuente de piñones y tiene relevancia cultural. El plan de manejo de CONAF identifica usos tradicionales en Puesco.</p>
+    <h3>Historia volcánica</h3><p>Las erupciones de 1949, 1971 y 2015 ayudan a interpretar las huellas del paisaje.</p>
+  </div>
+  <p class="pg">05</p>
+</section>
+
+<!-- 6 · Infraestructura -->
+<section class="slide">
+  <p class="eyebrow">Caracterización biocultural</p>
+  <h2>Infraestructura del acceso</h2>
+  <p class="sub">La señalética orienta, pero faltó atención visible durante la visita</p>
+  <figure class="card pol" style="left:58px;top:208px;width:368px;height:316px"><img src="assets/fotos/ingreso-parque.jpg" alt="Letrero de bienvenida al Parque Nacional Villarrica"></figure>
+  <figure class="card pol" style="left:455px;top:208px;width:368px;height:316px"><img src="assets/fotos/cruce-senderos.jpg" alt="El grupo junto al letrero del cruce de senderos"></figure>
+  <figure class="card pol" style="left:852px;top:208px;width:350px;height:316px"><img src="assets/fotos/fin-sendero.jpg" alt="Letrero Mirador Glaciar Voipir, fin del sendero"></figure>
+  <div class="band" style="left:58px;top:556px;width:1144px;height:90px"><h3 style="width:390px">Observación del 7 de noviembre</h3><p>No vimos personal de CONAF en el acceso y los baños no parecían estar habilitados.</p></div>
+  <p class="pg">06</p>
+</section>
+
+<!-- 7 · Rasgos icónicos -->
+<section class="slide dark">
+  <p class="eyebrow">Rasgos icónicos</p>
+  <h2>Un paisaje que identifica al parque</h2>
+  <p class="sub">El Rukapillán nevado, roca volcánica y lagos en el horizonte</p>
+  <figure class="card pol" style="left:59px;top:208px;width:552px;height:420px"><img src="assets/fotos/volcán-nieve.jpg" alt="Volcán Villarrica cubierto de nieve tras los árboles"></figure>
+  <figure class="card pol" style="left:642px;top:208px;width:560px;height:420px"><img src="assets/fotos/vista-lagos.jpg" alt="Vista desde la ladera hacia los lagos"></figure>
+  <p class="pg">07</p>
+</section>
+
+<!-- 8 · Ruta -->
+<section class="slide">
+  <p class="eyebrow">Rutas de trekking</p>
+  <h2>Ruta al Mirador del Glaciar Voipir</h2>
+  <p class="sub">Del estacionamiento al mirador, según el trazado publicado por Andeshandbook</p>
+  <figure class="card pol" style="left:58px;top:204px;width:426px;height:426px"><img src="assets/fotos/trazado-andeshandbook.jpg" alt="Trazado de la ruta sobre un mapa de relieve"></figure>
+  <div class="stack" style="left:560px;top:212px;width:640px">
+    <p class="figure">3,59 km</p><p>Distancia de ida</p>
+    <p class="figure">2 horas</p><p>Duración de ida</p>
+    <p class="figure rust">Fácil</p><p>Dificultad publicada; la nieve y la ladera pueden aumentarla.</p>
+  </div>
+  <p class="pg">08</p>
+</section>
+
+<!-- 9 · Puntos registrados -->
+<section class="slide">
+  <p class="eyebrow">Rutas de trekking</p>
+  <h2>Tres puntos registrados en terreno</h2>
+  <p class="sub">Altitudes de la brújula del teléfono, sin GPS continuo; el perfil no tiene escala horizontal</p>
+  <div class="card pin stack reg" style="left:59px;top:200px;width:367px;height:172px"><p class="figure">1.060 m</p><h3>Estacionamiento</h3><p>−39,4319444 / −72,0086111</p></div>
+  <div class="card pin stack reg" style="left:451px;top:200px;width:367px;height:172px"><p class="figure">1.240 m</p><h3>Parada cerca de la garita</h3><p>−39,4352778 / −71,9961111</p></div>
+  <div class="card pin stack reg" style="left:843px;top:200px;width:367px;height:172px"><p class="figure rust">1.510 m</p><h3>Mirador</h3><p>−39,4322222 / −71,9777778</p></div>
+  <svg style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
+    <polygon points="242,539 634,483 1027,402 1027,560 242,560" fill="#bfd2e4"/>
+    <polyline points="242,537 634,483 1026,402" fill="none" stroke="#b4532a" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="242" cy="537" r="9" fill="#b4532a"/><circle cx="634" cy="483" r="9" fill="#b4532a"/><circle cx="1026" cy="402" r="9" fill="#b4532a"/>
+  </svg>
+  <div class="band" style="left:716px;top:578px;width:486px;height:71px"><p class="figure">+450 m</p><p>Diferencia entre la primera y la última altitud.</p></div>
+  <p class="pg">09</p>
+</section>
+
+<!-- 10 · Evidencias -->
+<section class="slide">
+  <p class="eyebrow">Rutas de trekking</p>
+  <h2>Evidencias del recorrido</h2>
+  <p class="sub">Capturas de la brújula en los tres puntos y rasgos volcánicos del camino</p>
+  <figure class="card pol" style="left:57px;top:204px;width:210px;height:426px"><img src="assets/fotos/brújula-estacionamiento.jpg" alt="Brújula del teléfono: 56° NE, 1060 metros de altitud"></figure>
+  <figure class="card pol" style="left:289px;top:204px;width:210px;height:426px"><img src="assets/fotos/brújula-conaf.jpg" alt="Brújula del teléfono: 325° NO, 1240 metros de altitud"></figure>
+  <figure class="card pol" style="left:521px;top:204px;width:210px;height:426px"><img src="assets/fotos/brújula-mirador.jpg" alt="Brújula del teléfono: 156° SE, 1510 metros de altitud"></figure>
+  <figure class="card pol" style="left:770px;top:204px;width:433px;height:216px"><img src="assets/fotos/quebrada-volcánica.jpg" alt="Quebrada de roca volcánica"></figure>
+  <figure class="card pol" style="left:770px;top:444px;width:433px;height:186px"><img src="assets/fotos/fragmento-roca.jpg" alt="Fragmento de roca volcánica en la mano"></figure>
+  <p class="pg">10</p>
+</section>
+
+<!-- 11 · Otras rutas -->
+<section class="slide">
+  <p class="eyebrow">Rutas de trekking</p>
+  <h2>Otras rutas del sector</h2>
+  <p class="sub">Caminos que parten del mismo cruce y que el grupo no recorrió</p>
+  <figure class="card pol" style="left:58px;top:208px;width:560px;height:382px"><img src="assets/fotos/mapa-puntos.png" alt="Mapa de los tres puntos del grupo sobre el límite del parque"></figure>
+  <div class="stack" style="left:686px;top:212px;width:520px">
+    <h3>Peuco Viejo</h3><p>2,7 km, 90 min de ida y dificultad media, según CONAF.</p>
+    <h3>Laguitos de Challupén</h3><p>2,7 km desde el cruce, según la señalética.</p>
+    <h3>Glaciar Voipir</h3><p>3 km desde el cruce; es un destino distinto del mirador.</p>
+    <p class="do">Antes de salir, confirma con CONAF la habilitación, las condiciones y los servicios.</p>
+  </div>
+  <p class="pg">11</p>
+</section>
+
+<!-- 12 · Caminata interpretativa -->
+<section class="slide">
+  <p class="eyebrow">Potencial ecoturístico</p>
+  <h2>Una caminata interpretativa</h2>
+  <p class="sub">Tres paradas para reconocer la naturaleza y aprender durante el recorrido</p>
+  <figure class="card pol" style="left:57px;top:208px;width:370px;height:246px"><img src="assets/fotos/bosque-pewen.jpg" alt="Copa de una araucaria contra el cielo azul"></figure>
+  <figure class="card pol" style="left:450px;top:208px;width:370px;height:246px"><img src="assets/fotos/cruce-senderos.jpg" alt="El grupo junto al letrero del cruce de senderos"></figure>
+  <figure class="card pol" style="left:843px;top:208px;width:370px;height:246px"><img src="assets/fotos/mirador-caminante.jpg" alt="Una persona camina por la ladera frente al paisaje lacustre"></figure>
+  <div class="stack" style="left:57px;top:486px;width:370px"><h3><span class="n">01</span> Bosque</h3><p>Reconocer el pewen, escuchar aves y registrar observaciones sin alterar el entorno.</p></div>
+  <div class="stack" style="left:450px;top:486px;width:370px"><h3><span class="n">02</span> Cruce</h3><p>Interpretar la señalética y aprender a orientarse en el sendero.</p></div>
+  <div class="stack" style="left:843px;top:486px;width:370px"><h3><span class="n">03</span> Mirador</h3><p>Interpretar el volcán, el glaciar y las cuencas lacustres.</p></div>
+  <p class="pg">12</p>
+</section>
+
+<!-- 13 · Conservación -->
+<section class="slide">
+  <p class="eyebrow">Conservación y amenazas</p>
+  <h2>Conservar el sendero y mejorar la visita</h2>
+  <p class="sub">El sector mantiene bosque nativo y señalización</p>
+  <div class="card pin stack" style="left:57px;top:204px;width:370px;height:336px"><h3>Atención y baños</h3><p>Sin personal visible ni baños aparentemente habilitados ese día.</p><p class="do">Informar horarios, contactos y servicios.</p></div>
+  <div class="card pin stack" style="left:450px;top:204px;width:370px;height:336px"><h3>Erosión y atajos</h3><p>Salir de la huella afecta el suelo y la vegetación.</p><p class="do">Mantener la señalización y evitar atajos.</p></div>
+  <div class="card pin stack" style="left:843px;top:204px;width:370px;height:336px"><h3>Nieve y actividad volcánica</h3><p>Nieve observada y lahares documentados.</p><p class="do">Informar cierres y avisos oficiales.</p></div>
+  <div class="band" style="left:57px;top:572px;width:1156px;height:74px"><p>Fauna y residuos: reducir el ruido, no alimentar animales y retirar los residuos. Registrar daños, erosión y problemas de servicios.</p></div>
+  <p class="pg">13</p>
+</section>
+
+<!-- 14 · Reflexión final -->
+<section class="slide dark">
+  <div class="bleed" style="left:683px;width:597px"><img src="assets/fotos/grupo-selfie.jpg" alt="Selfie del grupo frente al letrero del Mirador Glaciar Voipir" style="left:-4px;top:-87px;width:605px;height:807px;transform:scaleX(-1)"></div>
+  <div class="gold" style="left:675px"></div>
+  <p class="eyebrow">Reflexión final</p>
+  <h2 class="t" style="left:54px;top:72px;font-size:57.3px;line-height:68px;color:var(--paper)">Más que llegar<br>al mirador</h2>
+  <p style="left:56px;top:276px;width:580px;font:500 28px/36px var(--sans);color:var(--paper)">El contraste entre el canto de las aves en el bosque y la amplitud del paisaje nos hizo valorar el camino, además del destino.</p>
+  <h3 class="t" style="left:56px;top:470px;font-size:32px;line-height:40px;color:var(--peach)">Nuestro compromiso</h3>
+  <p style="left:56px;top:522px;width:580px;font:500 24px/32px var(--sans);color:var(--paper)">Respetar la huella, reducir el ruido y retirar nuestros residuos. Promover información y servicios para una visita responsable.</p>
+</section>
+
+<!-- 15 · Cierre -->
+<section class="slide dark">
+  <img class="collage" src="assets/fotos/collage-cierre.jpg" alt="Collage de fotografías de la salida">
+  <figure class="card pol" style="left:606px;top:452px;width:336px;height:209px;transform:rotate(-3deg)"><img src="assets/fotos/grupo-descanso.jpg" alt="El grupo descansa tendido sobre la ladera volcánica"></figure>
+  <div class="card pin thanks"><p>Muchas gracias<br>por su atención</p></div>
+</section>
+
+<!-- 16 · Referencias -->
+<section class="slide">
+  <p class="eyebrow">Referencias</p>
+  <h2>Fuentes consultadas</h2>
+  <ul class="refs" style="left:58px;top:160px;width:1146px">
+    <li><b>CONAF.</b> Parque Nacional Villarrica. <a href="https://www.conaf.cl/parque_nacionales/parque-nacional-villarrica/">conaf.cl</a></li>
+    <li><b>CONAF.</b> Plan de manejo del Parque Nacional Villarrica. <a href="https://www.conaf.cl/centro-documental/plan-de-manejo-del-pn-villarrica/">conaf.cl</a></li>
+    <li><b>MINVU/SIMBIO.</b> Capa de áreas protegidas. <a href="https://geoide.minvu.cl/server2/rest/services/INFORMACION_EXTERNA/Areas_protegidas/FeatureServer/2">geoide.minvu.cl</a></li>
+    <li><b>Andeshandbook.</b> Mirador Glaciar Voipir, ruta 927, y su trazado. <a href="https://www.andeshandbook.org/senderismo/ruta/927/mirador_glaciar_voipir">andeshandbook.org</a></li>
+    <li><b>SERNAGEOMIN.</b> Alertas volcánicas. <a href="https://www.sernageomin.cl/alertas-volcanicas/">sernageomin.cl</a></li>
+    <li><b>Memoria Chilena.</b> Volcán Villarrica. <a href="https://www.memoriachilena.gob.cl/602/w3-article-98187.html">memoriachilena.gob.cl</a></li>
+    <li><b>Memoria Chilena.</b> Lago y volcán Villarrica, 1939. <i>Guía del Veraneante</i>, Empresa de los Ferrocarriles del Estado; Biblioteca Nacional de Chile. <a href="https://www.memoriachilena.gob.cl/602/w3-article-588685.html">memoriachilena.gob.cl</a></li>
+    <li><b>Registro de terreno del grupo.</b> Fotografías, señalética y capturas de brújula del 7 de noviembre de 2026.</li>
+  </ul>
+  <p class="pg">16</p>
+</section>
+
+</main>
+<script>
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+const N = slides.length;
+
+function fit() { deck.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720)); }
+addEventListener('resize', fit);
+fit();
+
+let cur = 0;
+function show(n) {
+  cur = Math.max(0, Math.min(N - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+const start = parseInt(location.hash.slice(1), 10);
+show(Number.isFinite(start) ? start - 1 : 0);
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (Number.isFinite(h) && h - 1 !== cur) show(h - 1); });
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(N - 1);
+  else if (e.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+});
+// Clic en el cuarto izquierdo retrocede; en el resto, avanza.
+addEventListener('click', (e) => { show(cur + (e.clientX < innerWidth * .25 ? -1 : 1)); });
+</script>
+</body>
+</html>
