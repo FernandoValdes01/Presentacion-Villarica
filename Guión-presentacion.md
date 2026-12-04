@@ -9,14 +9,14 @@
 
 Cada integrante puede escoger libremente uno de los siguientes bloques.
 
-| Integrante | Tema | Diapositivas | Tiempo estimado |
-|---|---|---|---|
-| Integrante 1 | Introducción y ubicación | 1–3 | 2:30 min |
-| Integrante 2 | Caracterización biocultural | 4–6 | 2:30 min |
-| Integrante 3 | Rasgos icónicos y recorrido | 7–10 | 2:45 min |
-| Integrante 4 | Rutas y potencial ecoturístico | 11–12 | 2:15 min |
-| Integrante 5 | Conservación y reflexión final | 13–15 | 2:30 min |
-| **Total** | | **15 diapositivas** | **12:30 min** |
+| Integrante   | Tema                           | Diapositivas        | Tiempo estimado |
+| ------------ | ------------------------------ | ------------------- | --------------- |
+| Integrante 1 | Introducción y ubicación       | 1–3                 | 2:15 min        |
+| Integrante 2 | Caracterización biocultural    | 4–7                 | 3:00 min        |
+| Integrante 3 | Rasgos icónicos y recorrido    | 8–11                | 2:45 min        |
+| Integrante 4 | Rutas y potencial ecoturístico | 12–13               | 2:00 min        |
+| Integrante 5 | Conservación y reflexión final | 14–17               | 2:30 min        |
+| **Total**    |                                | **17 diapositivas** | **12:30 min**   |
 
 Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapas y realizar las transiciones.
 
@@ -24,7 +24,7 @@ Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapa
 
 ## Integrante 1 — Introducción y ubicación
 
-**Diapositivas 1 a 3 — 2 minutos y 30 segundos**
+**Diapositivas 1 a 3 — 2 minutos y 15 segundos**
 
 ### Diapositiva 1 — Portada
 
@@ -56,21 +56,25 @@ Una de las razones por las que este sector resulta interesante es que permite ap
 
 ## Integrante 2 — Caracterización biocultural
 
-**Diapositivas 4 a 6 — 2 minutos y 30 segundos**
+**Diapositivas 4 a 7 — 3 minutos**
 
 ### Diapositiva 4 — Del bosque a la ladera volcánica
 
 Durante nuestra caminata pudimos observar cómo el paisaje cambiaba a medida que aumentaba la altitud.
 
-En el primer tramo nos encontramos con un bosque nativo, donde destacaban las araucarias, los musgos y la vegetación del sotobosque.
+En el bosque identificamos cinco especies de flora, cada una con su fotografía: la araucaria, la lenga, el michay, el canelo andino y el taique. Más arriba, el bosque se abre y aparece la ladera con roca y arena volcánica.
 
-Algo que nos llamó especialmente la atención fue el canto de las aves, aunque no logramos identificar sus especies.
+Según CONAF, dentro del parque también habitan especies como el puma, la güiña, el carpintero negro y la ranita de Darwin. Estas especies están documentadas en el parque, pero no las observamos durante nuestra salida.
 
-Según CONAF, dentro del parque también habitan especies como el puma, la güiña, el carpintero negro y la ranita de Darwin.
+### Diapositiva 5 — El bosque se escucha
 
-Es importante aclarar que estas especies están documentadas dentro del parque, pero no necesariamente fueron observadas durante nuestra salida.
+Algo que nos llamó especialmente la atención fue el canto de las aves. En estos videos se ven y se escuchan las aves del dosel; por su forma y su canto creemos que son loros, aunque esa identificación es tentativa.
 
-### Diapositiva 5 — Patrimonio natural y cultural
+Además registramos un carpintero dentro del bosque, un tiuque al borde del bosque, una lagartija pintada en la hojarasca y una dormilona en la ladera abierta.
+
+Cuando no pudimos confirmar la especie, lo indicamos solo a nivel de familia o de género.
+
+### Diapositiva 6 — Patrimonio natural y cultural
 
 Además de su riqueza natural, este territorio posee una importante dimensión cultural relacionada con el pueblo mapuche.
 
@@ -78,13 +82,13 @@ Un ejemplo es la araucaria, conocida como pewen, que además de cumplir una func
 
 Por otro lado, la actividad volcánica también forma parte de la historia del territorio. Las erupciones del volcán Villarrica, como las ocurridas en 1949, 1971 y 2015, permiten comprender parte de las características del paisaje actual y la presencia de material volcánico en sus alrededores.
 
-### Diapositiva 6 — Infraestructura del acceso
+### Diapositiva 7 — Accesos al parque
 
-En cuanto a la infraestructura, durante nuestra salida encontramos señalética en el acceso al parque, en los cruces de senderos y al llegar al mirador.
+CONAF habilita cinco sectores de entrada al parque; aquí mostramos tres de ellos.
 
-Sin embargo, durante nuestra visita no observamos personal de CONAF en el acceso y los baños no parecían encontrarse habilitados.
+Nosotros entramos por Huincacara, el acceso occidental, desde Villarrica. Por el norte, el sector Rucapillán se alcanza desde Pucón por el camino al volcán, a 8 kilómetros de la ciudad. Por el este, al sector Quetrupillán se llega desde Pucón hasta Palguín, y desde allí son 17 kilómetros hasta la caseta de CONAF.
 
-Consideramos que estos servicios son importantes para orientar a los visitantes y mejorar tanto su experiencia como su seguridad durante el recorrido.
+El día de nuestra visita no vimos personal de CONAF en el acceso y los baños no parecían estar habilitados. Consideramos que estos servicios son importantes para orientar a los visitantes y mejorar tanto su experiencia como su seguridad.
 
 **Transición:** A continuación, mi compañero explicará los principales atractivos naturales y las características técnicas del sendero.
 
@@ -92,9 +96,9 @@ Consideramos que estos servicios son importantes para orientar a los visitantes 
 
 ## Integrante 3 — Rasgos icónicos y recorrido
 
-**Diapositivas 7 a 10 — 2 minutos y 45 segundos**
+**Diapositivas 8 a 11 — 2 minutos y 45 segundos**
 
-### Diapositiva 7 — Un paisaje que identifica al parque
+### Diapositiva 8 — Un paisaje que identifica al parque
 
 Uno de los principales rasgos icónicos del Parque Nacional Villarrica es el propio volcán, cuyo cono nevado destaca dentro del paisaje.
 
@@ -102,15 +106,15 @@ También encontramos el glaciar Voipir, ubicado en la vertiente occidental del v
 
 Uno de los aspectos más llamativos del recorrido fue el contraste entre el bosque cerrado del inicio y la amplitud del paisaje que encontramos al llegar al mirador.
 
-### Diapositiva 8 — Ruta al Mirador del Glaciar Voipir
+### Diapositiva 9 — Ruta al Mirador del Glaciar Voipir
 
-Nuestro recorrido comenzó en el estacionamiento de Huincacara. Desde allí atravesamos el bosque, llegamos a un cruce señalizado y posteriormente continuamos hacia el mirador.
+Nuestro recorrido comenzó en el estacionamiento de Huincacara. Desde allí atravesamos el bosque, llegamos a un cruce señalizado, salimos a la ladera volcánica y continuamos hacia el mirador.
 
 Según Andeshandbook, este sendero tiene una distancia aproximada de 3,59 kilómetros de ida, una duración estimada de dos horas y una dificultad clasificada como fácil.
 
 Sin embargo, durante nuestra experiencia encontramos sectores con nieve y terrenos irregulares que pueden aumentar la dificultad de la caminata.
 
-### Diapositiva 9 — Tres puntos registrados en terreno
+### Diapositiva 10 — Tres puntos registrados en terreno
 
 Durante el recorrido realizamos tres registros de altitud mediante nuestros teléfonos.
 
@@ -122,7 +126,7 @@ Finalmente, el tercer registro fue realizado en el mirador, a 1.510 metros de al
 
 Entre el primer y último registro existe una diferencia de 450 metros. Es importante aclarar que esta cifra corresponde a una diferencia de altitud y no al desnivel acumulado, ya que no realizamos un seguimiento GPS continuo.
 
-### Diapositiva 10 — Evidencias del recorrido
+### Diapositiva 11 — Evidencias del recorrido
 
 Aquí podemos observar las capturas originales de nuestros registros de coordenadas y altitud.
 
@@ -136,9 +140,9 @@ Estas evidencias nos permitieron complementar la investigación con información
 
 ## Integrante 4 — Rutas y potencial ecoturístico
 
-**Diapositivas 11 y 12 — 2 minutos y 15 segundos**
+**Diapositivas 12 y 13 — 2 minutos**
 
-### Diapositiva 11 — Otras rutas del sector
+### Diapositiva 12 — Otras rutas del sector
 
 Además del sendero hacia el Mirador del Glaciar Voipir, encontramos otras alternativas de trekking en el sector.
 
@@ -150,7 +154,7 @@ Es importante diferenciar el sendero que conduce al glaciar del sendero hacia el
 
 Estas alternativas permiten ampliar las posibilidades turísticas del sector, siempre y cuando los visitantes consulten previamente las condiciones y la habilitación de las rutas.
 
-### Diapositiva 12 — Una caminata interpretativa
+### Diapositiva 13 — Una caminata interpretativa
 
 Respecto al potencial ecoturístico, consideramos que el sector posee buenas condiciones para desarrollar actividades de educación ambiental.
 
@@ -158,7 +162,7 @@ Como propuesta, planteamos realizar una caminata interpretativa dividida en tres
 
 La primera sería en el bosque, donde los visitantes podrían reconocer la flora nativa, escuchar las aves y aprender sobre la importancia de la araucaria.
 
-La segunda estaría ubicada en el cruce de senderos, donde se podrían desarrollar actividades de orientación e interpretación de la señalética.
+La segunda estaría en la ladera volcánica, para ver dónde termina el bosque y reconocer la roca y la arena que dejó el volcán.
 
 Finalmente, la tercera parada sería en el mirador, donde se explicarían las características del volcán, el glaciar y el paisaje que lo rodea.
 
@@ -170,9 +174,9 @@ Asimismo, el sector ofrece oportunidades para la fotografía de naturaleza y el 
 
 ## Integrante 5 — Conservación y reflexión final
 
-**Diapositivas 13 a 15 — 2 minutos y 30 segundos**
+**Diapositivas 14 a 17 — 2 minutos y 30 segundos**
 
-### Diapositiva 13 — Conservar el sendero y mejorar la visita
+### Diapositiva 14 — Conservar el sendero y mejorar la visita
 
 Respecto al estado de conservación del sector, durante nuestra salida observamos que mantiene su bosque nativo y cuenta con señalética que permite orientar a los visitantes.
 
@@ -184,17 +188,19 @@ Por otra parte, la presencia de nieve y la actividad volcánica hacen necesario 
 
 Como medidas de conservación, proponemos respetar los senderos, mejorar la señalización, evitar perturbar a la fauna y retirar los residuos generados durante cada visita.
 
-### Diapositiva 14 — Más que llegar al mirador
+### Diapositiva 15 — Más que llegar al mirador
 
 Como grupo, esta experiencia nos permitió comprender que practicar trekking significa mucho más que realizar actividad física o llegar a un destino.
 
-Durante el recorrido tuvimos la oportunidad de escuchar el bosque, observar los cambios de vegetación y apreciar directamente la magnitud del paisaje volcánico.
+Caminar entre araucarias y escuchar el canto de las aves no es simplemente recorrer un bosque: es comprender que la naturaleza lleva millones de años componiendo una sinfonía que el ser humano todavía no ha aprendido a escuchar.
+
+Durante el recorrido también observamos los cambios de vegetación y apreciamos directamente la magnitud del paisaje volcánico.
 
 También comprendimos que la conservación de estos espacios depende tanto de las instituciones encargadas de protegerlos como de nuestras propias acciones.
 
 Consideramos que esta salida contribuyó a desarrollar nuestra conciencia ambiental y a valorar la importancia de conocer, respetar y proteger nuestro patrimonio natural.
 
-### Diapositiva 15 — Cierre
+### Diapositiva 16 — Cierre
 
 Para finalizar, queremos compartir algunas de las fotografías que registramos durante nuestra experiencia en Huincacara, las cuales representan distintos momentos del recorrido y los paisajes que tuvimos la oportunidad de conocer.
 
@@ -204,13 +210,18 @@ Con esto damos por finalizada nuestra presentación.
 
 **Muchas gracias por su atención.**
 
+### Diapositiva 17 — Fuentes consultadas
+
+Esta diapositiva queda en pantalla durante las preguntas. No es necesario leerla: basta con mencionar que los datos provienen de CONAF, Andeshandbook y las demás fuentes citadas en el informe.
+
 ---
 
 ## Recomendaciones para el ensayo
 
 - Aprender las ideas principales en lugar de memorizar el guion palabra por palabra.
 - Señalar las fotografías, mapas y registros mientras se explican.
-- En la diapositiva 9, mencionar las altitudes sin leer todas las coordenadas.
+- En la diapositiva 5, esperar unos segundos para que se escuche el canto de las aves en los videos.
+- En la diapositiva 10, mencionar las altitudes sin leer todas las coordenadas.
 - Distinguir las observaciones propias de la información obtenida en fuentes bibliográficas.
 - Practicar las transiciones entre integrantes.
 - Cronometrar un ensayo grupal para ajustar la exposición a un rango de 10 a 15 minutos.

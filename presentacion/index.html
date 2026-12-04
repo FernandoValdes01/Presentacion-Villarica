@@ -75,7 +75,12 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 .card.pin { box-shadow: 5px 6px 0 var(--shadow, #a6b8cc); }
 .card.pin::before { content: ""; position: absolute; left: 50%; top: -2px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--rust); }
 .pol { display: flex; flex-direction: column; gap: 10px; padding: 13px; }
-.pol img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.pol img, .pol video { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.fauna li { list-style: none; }
+.fauna li + li { margin-top: 18px; }
+.stack.fauna h3 { font-size: 28px; line-height: 34px; }
+.stack.fauna p { margin-top: 2px; font: 400 20px/26px var(--sans); }
+.fauna i { color: var(--muted); }
 .pol::before { content: ""; position: absolute; left: 50%; top: -8px; width: 80px; height: 25px; margin-left: -40px; background: var(--tape); transform: rotate(-4deg); }
 .acceso h3 { font-size: 28px; line-height: 34px; }
 .acceso h3 small { font: 500 18px/34px var(--sans); color: var(--muted); }
@@ -161,7 +166,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 .iris { background: #04070b; }
 .destello { background: #fff; opacity: 0; }
 .en-mesa { box-shadow: 0 40px 90px rgb(0 0 0 / .55); }
-/* Recorrido de la diapositiva 9: cada avance acerca la cámara a un punto y muestra su foto a la derecha. */
+/* Recorrido de la diapositiva 10: cada avance acerca la cámara a un punto y muestra su foto a la derecha. */
 .foto-punto { opacity: 0; }
 .foto-punto.visible { opacity: 1; }
 .tag { transition: opacity .5s; }
@@ -230,15 +235,32 @@ h1, .slide > h2 { perspective: 900px; }
   <h2>Del bosque a la ladera volcánica</h2>
   <p class="sub">Al ascender cambia la vegetación y el sustrato</p>
   <figure class="card pol" style="left:58px;top:208px;width:430px;height:296px"><img src="assets/fotos/araucarias.jpg" alt="Araucarias vistas desde abajo contra el cielo"></figure>
-  <figure class="card pol" style="left:338px;top:420px;width:262px;height:206px"><img src="assets/fotos/musgos.jpg" alt="Musgos del sotobosque"></figure>
+  <figure class="card pol" style="left:338px;top:420px;width:262px;height:206px"><img src="assets/fotos/michay.jpg" alt="Michay con racimos de flores anaranjadas"></figure>
   <div class="card pin stack" style="left:668px;top:208px;width:535px;height:418px">
-    <h3>El bosque se escucha</h3><p>Vimos varias especies en el camino, escuchamos el canto del chucao y, de vuelta, vimos un carpintero negro.</p>
-    <h3>Biodiversidad del parque</h3><p>CONAF identifica 7 especies de árboles distintas en el parque. También protege fauna como el puma, la güiña y la ranita de Darwin.</p>
+    <h3>Flora identificada</h3><p>Araucaria, lenga, michay, canelo andino y taique, cada una con su fotografía.</p>
+    <h3>Biodiversidad del parque</h3><p>CONAF documenta además puma, güiña, carpintero negro y ranita de Darwin, especies que no observamos.</p>
   </div>
   <p class="pg">04</p>
 </section>
 
-<!-- 5 · Patrimonio -->
+<!-- 5 · Fauna -->
+<section class="slide" data-entra="dosel">
+  <p class="eyebrow">Caracterización biocultural</p>
+  <h2>El bosque se escucha</h2>
+  <p class="sub">Cinco registros de fauna; las aves del dosel quedaron en video</p>
+  <figure class="card pol" style="left:58px;top:200px;width:262px;height:440px"><video src="assets/videos/aves-dosel-1.mp4" poster="assets/videos/aves-dosel-1.jpg" muted loop playsinline preload="auto" aria-label="Video de un ave posada en una rama del dosel, a contraluz"></video></figure>
+  <figure class="card pol" style="left:346px;top:200px;width:262px;height:440px"><video src="assets/videos/aves-dosel-2.mp4" poster="assets/videos/aves-dosel-2.jpg" muted loop playsinline preload="auto" aria-label="Video de dos aves posadas en las ramas del dosel"></video></figure>
+  <ul class="card pin stack fauna" style="left:668px;top:200px;width:535px;height:440px">
+    <li><h3>Aves del dosel</h3><p><i>Psittacidae (tentativo)</i> · fotos y videos</p></li>
+    <li><h3>Carpintero</h3><p><i>Picidae</i> · avistamiento en el bosque</p></li>
+    <li><h3>Tiuque</h3><p><i>Daptrius chimango</i> · al borde del bosque</p></li>
+    <li><h3>Lagartija pintada</h3><p><i>Liolaemus pictus</i> · en la hojarasca</p></li>
+    <li><h3>Dormilona</h3><p><i>Muscisaxicola sp.</i> · en la ladera abierta</p></li>
+  </ul>
+  <p class="pg">05</p>
+</section>
+
+<!-- 6 · Patrimonio -->
 <section class="slide" data-entra="proyector">
   <p class="eyebrow">Caracterización biocultural</p>
   <h2>Patrimonio natural y cultural</h2>
@@ -248,10 +270,10 @@ h1, .slide > h2 { perspective: 900px; }
     <h3 style="font-size:30px">Pueblo mapuche-pewenche</h3><p>El pewen es fuente de piñones y tiene relevancia cultural. El plan de manejo de CONAF identifica usos tradicionales en Puesco.</p>
     <h3>Historia volcánica</h3><p>Las erupciones de 1949, 1971 y 2015 ayudan a interpretar las huellas del paisaje.</p>
   </div>
-  <p class="pg">05</p>
+  <p class="pg">06</p>
 </section>
 
-<!-- 6 · Infraestructura -->
+<!-- 7 · Accesos -->
 <section class="slide" data-entra="letrero">
   <p class="eyebrow">Caracterización biocultural</p>
   <h2>Accesos al parque</h2>
@@ -263,20 +285,20 @@ h1, .slide > h2 { perspective: 900px; }
   <div class="stack acceso" style="left:455px;top:458px;width:368px"><h3>Rucapillán <small>· norte</small></h3><p>Desde Pucón por el camino al volcán, a 8 km de la ciudad.</p></div>
   <div class="stack acceso" style="left:852px;top:458px;width:350px"><h3>Quetrupillán <small>· este</small></h3><p>Desde Pucón hasta Palguín, y 17 km a la caseta de CONAF.</p></div>
   <div class="band" style="left:58px;top:584px;width:1144px;height:62px"><h3>El 7 de noviembre</h3><p>No vimos personal de CONAF en el acceso y los baños no parecían estar habilitados.</p></div>
-  <p class="pg">06</p>
+  <p class="pg">07</p>
 </section>
 
-<!-- 7 · Rasgos icónicos -->
+<!-- 8 · Rasgos icónicos -->
 <section class="slide dark" data-entra="obturador">
   <p class="eyebrow">Rasgos icónicos</p>
   <h2>Un paisaje que identifica al parque</h2>
   <p class="sub">El Rukapillán nevado, roca volcánica y lagos en el horizonte</p>
   <figure class="card pol" data-portal style="left:59px;top:208px;width:552px;height:420px"><img src="assets/fotos/volcán-nieve.jpg" alt="Volcán Villarrica cubierto de nieve tras los árboles"></figure>
   <figure class="card pol" style="left:642px;top:208px;width:560px;height:420px"><img src="assets/fotos/vista-lagos.jpg" alt="Vista desde la ladera hacia los lagos"></figure>
-  <p class="pg">07</p>
+  <p class="pg">08</p>
 </section>
 
-<!-- 8 · Ruta -->
+<!-- 9 · Ruta -->
 <section class="slide terrain" data-entra="buceo" data-vista="ruta" style="--snap:url('assets/vistas/ruta.jpg')">
   <div class="tag" data-geo="-72.0086111,-39.4319444"><span>Estacionamiento</span></div>
   <div class="tag lugar" data-geo="-71.9777778,-39.4322222"><span>Mirador</span></div>
@@ -287,13 +309,13 @@ h1, .slide > h2 { perspective: 900px; }
   <p class="sub">Del estacionamiento al mirador, según el trazado publicado por Andeshandbook</p>
   <div class="card pin stack" style="left:904px;top:204px;width:299px">
     <p class="figure">3,59 km</p><p>Distancia de ida</p>
-    <p class="figure">3 horas</p><p>Con paradas</p>
-    <p class="figure rust">Fácil</p><p>Dificultad publicada</p>
+    <p class="figure">2 horas</p><p>Duración de ida</p>
+    <p class="figure rust">Fácil</p><p>Dificultad publicada; la nieve y la ladera pueden aumentarla.</p>
   </div>
-  <p class="pg">08</p>
+  <p class="pg">09</p>
 </section>
 
-<!-- 9 · Puntos registrados -->
+<!-- 10 · Puntos registrados -->
 <section class="slide terrain" data-vista="puntos" data-pasos="3" style="--snap:url('assets/vistas/puntos.jpg')">
   <div class="tag pin" data-geo="-72.0086111,-39.4319444,240"><i></i><span><b class="figure">1.060 m</b>Estacionamiento<small>−39,4319444 / −72,0086111</small></span></div>
   <div class="tag pin" data-geo="-71.9961111,-39.4352778,240"><i></i><span><b class="figure">1.240 m</b>Parada cerca de la garita<small>−39,4352778 / −71,9961111</small></span></div>
@@ -305,10 +327,10 @@ h1, .slide > h2 { perspective: 900px; }
   <figure class="card pol foto-punto" style="left:842px;top:196px;width:360px;height:318px"><img src="assets/fotos/ingreso-parque.jpg" alt="Letrero de bienvenida al Parque Nacional Villarrica"><figcaption>Ingreso al parque, 11:07</figcaption></figure>
   <figure class="card pol foto-punto" style="left:842px;top:196px;width:360px;height:318px"><img src="assets/fotos/grupo-mirador-volcán.jpg" alt="El grupo junto al letrero del mirador, con el volcán nevado detrás"><figcaption>Mirador, 14:46</figcaption></figure>
   <div class="band" style="left:716px;top:578px;width:486px;height:71px"><p class="figure">+450 m</p><p>Diferencia entre la primera y la última altitud.</p></div>
-  <p class="pg">09</p>
+  <p class="pg">10</p>
 </section>
 
-<!-- 10 · Evidencias -->
+<!-- 11 · Evidencias -->
 <section class="slide" data-entra="brújula">
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Evidencias del recorrido</h2>
@@ -318,10 +340,10 @@ h1, .slide > h2 { perspective: 900px; }
   <figure class="card pol" style="left:521px;top:204px;width:210px;height:426px"><img src="assets/fotos/brújula-mirador.jpg" alt="Brújula del teléfono: 156° SE, 1510 metros de altitud"></figure>
   <figure class="card pol" style="left:770px;top:204px;width:433px;height:216px"><img src="assets/fotos/quebrada-volcánica.jpg" alt="Quebrada de roca volcánica"></figure>
   <figure class="card pol" style="left:770px;top:444px;width:433px;height:186px"><img src="assets/fotos/fragmento-roca.jpg" alt="Fragmento de roca volcánica en la mano"></figure>
-  <p class="pg">10</p>
+  <p class="pg">11</p>
 </section>
 
-<!-- 11 · Otras rutas -->
+<!-- 12 · Otras rutas -->
 <section class="slide" data-entra="estratos">
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Otras rutas del sector</h2>
@@ -333,10 +355,10 @@ h1, .slide > h2 { perspective: 900px; }
     <h3>Glaciar Voipir</h3><p>3 km desde el cruce; es un destino distinto del mirador.</p>
     <p class="do">Antes de salir, confirma con CONAF la habilitación, las condiciones y los servicios.</p>
   </div>
-  <p class="pg">11</p>
+  <p class="pg">12</p>
 </section>
 
-<!-- 12 · Caminata interpretativa -->
+<!-- 13 · Caminata interpretativa -->
 <section class="slide" data-entra="viento">
   <p class="eyebrow">Potencial ecoturístico</p>
   <h2>Una caminata interpretativa</h2>
@@ -347,10 +369,10 @@ h1, .slide > h2 { perspective: 900px; }
   <div class="stack" style="left:57px;top:486px;width:370px"><h3><span class="n">01</span> Bosque</h3><p>Reconocer el pewen, escuchar aves y registrar observaciones sin alterar el entorno.</p></div>
   <div class="stack" style="left:450px;top:486px;width:370px"><h3><span class="n">02</span> Ladera volcánica</h3><p>Ver dónde termina el bosque y reconocer la roca y la arena que dejó el volcán.</p></div>
   <div class="stack" style="left:843px;top:486px;width:370px"><h3><span class="n">03</span> Mirador</h3><p>Interpretar el volcán, el glaciar y las cuencas lacustres.</p></div>
-  <p class="pg">12</p>
+  <p class="pg">13</p>
 </section>
 
-<!-- 13 · Conservación -->
+<!-- 14 · Conservación -->
 <section class="slide" data-entra="grieta">
   <p class="eyebrow">Conservación y amenazas</p>
   <h2>Conservar el sendero y mejorar la visita</h2>
@@ -359,10 +381,10 @@ h1, .slide > h2 { perspective: 900px; }
   <div class="card pin stack" style="left:450px;top:204px;width:370px;height:336px"><h3>Erosión y atajos</h3><p>Salir de la huella afecta el suelo y la vegetación.</p><p class="do">Mantener la señalización y evitar atajos.</p></div>
   <div class="card pin stack" style="left:843px;top:204px;width:370px;height:336px"><h3>Nieve y actividad volcánica</h3><p>Nieve observada y lahares documentados.</p><p class="do">Informar cierres y avisos oficiales.</p></div>
   <div class="band" style="left:57px;top:572px;width:1156px;height:74px"><p>Fauna y residuos: reducir el ruido, no alimentar animales y retirar los residuos. Registrar daños, erosión y problemas de servicios.</p></div>
-  <p class="pg">13</p>
+  <p class="pg">14</p>
 </section>
 
-<!-- 14 · Reflexión final -->
+<!-- 15 · Reflexión final -->
 <section class="slide dark" data-entra="ocaso">
   <div class="bleed" style="left:683px;width:597px"><img src="assets/fotos/grupo-selfie.jpg" alt="Selfie del grupo frente al letrero del Mirador Glaciar Voipir" style="left:-4px;top:-87px;width:605px;height:807px;transform:scaleX(-1)"></div>
   <div class="gold" style="left:675px"></div>
@@ -373,7 +395,7 @@ h1, .slide > h2 { perspective: 900px; }
   <p style="left:56px;top:522px;width:580px;font:500 24px/32px var(--sans);color:var(--paper)">Respetar la huella, reducir el ruido y retirar nuestros residuos. Promover información y servicios para una visita responsable.</p>
 </section>
 
-<!-- 15 · Cierre -->
+<!-- 16 · Cierre -->
 <section class="slide dark" data-entra="hundir" aria-label="Collage de fotografías de la salida">
   <img class="pieza" src="assets/collage/pieza-01.webp" alt="" style="left:628.7px;top:26.7px;width:514.7px;height:524.0px">
   <img class="pieza" src="assets/collage/pieza-02.webp" alt="" style="left:683.3px;top:234.7px;width:524.0px;height:485.3px">
@@ -394,7 +416,7 @@ h1, .slide > h2 { perspective: 900px; }
   <div class="card pin thanks"><p>Muchas gracias<br>por su atención</p></div>
 </section>
 
-<!-- 16 · Referencias -->
+<!-- 17 · Referencias -->
 <section class="slide" data-entra="mesa">
   <p class="eyebrow">Referencias</p>
   <h2>Fuentes consultadas</h2>
@@ -409,7 +431,7 @@ h1, .slide > h2 { perspective: 900px; }
     <li><b>Wikimedia Commons.</b> Letreros de los sectores Rucapillán, por Família (CC BY 3.0), y Quetrupillán, por Natalia Reyes Escobar (CC BY-SA 4.0). <a href="https://commons.wikimedia.org/wiki/Category:Villarrica_National_Park">commons.wikimedia.org</a></li>
     <li><b>Registro de terreno del grupo.</b> Fotografías, señalética y capturas de brújula del 7 de noviembre de 2026.</li>
   </ul>
-  <p class="pg">16</p>
+  <p class="pg">17</p>
 </section>
 
 </main>
@@ -449,7 +471,7 @@ const VISTAS = {
   puntos: { lon: -71.992, lat: -39.427, alt: 1420, dist: 5200, az: -4, el: 27, borde: 0, sol: 305, oscila: 5 },
 };
 // Cada vista tiene su llegada desde una diapositiva plana: el parque baja en espiral desde la órbita,
-// la ruta cae desde la cumbre del volcán (tras atravesar la foto de la diapositiva 7) y los puntos llegan en picada.
+// la ruta cae desde la cumbre del volcán (tras atravesar la foto de la diapositiva 8) y los puntos llegan en picada.
 const LLEGADAS = {
   parque: { desde: { lon: -72.02, lat: -39.40, alt: 600, dist: 150000, az: 160, el: 74, sol: 330, oscila: 0 }, ms: 3800, curva: 'picada' },
   ruta: { desde: { lon: -71.94, lat: -39.42, alt: 2800, dist: 16000, az: 20, el: 82, fov: 40, borde: 0, sol: 35, oscila: 0 }, ms: 3600 },
@@ -457,7 +479,7 @@ const LLEGADAS = {
 };
 // Momento del buceo en que la niebla tapa la foto y el relieve empieza a bajar desde la cumbre.
 const BUCEO = 1350;
-// Recorrido de la diapositiva 9: la cámara se acerca a cada punto y lo deja abajo a la izquierda, con la derecha libre para su foto.
+// Recorrido de la diapositiva 10: la cámara se acerca a cada punto y lo deja abajo a la izquierda, con la derecha libre para su foto.
 // El objetivo se corre `derecha` y `adelante` metros desde el punto, medidos desde la cámara.
 function acercar([lon, lat, alt], az, derecha = 520, adelante = 460) {
   const a = az * Math.PI / 180, este = Math.cos(a) * derecha - Math.sin(a) * adelante, norte = Math.sin(a) * derecha + Math.cos(a) * adelante;
@@ -950,6 +972,16 @@ const TRANSICIONES = {
     return 560;
   },
   // Al retroceder, la película se rebobina: la diapositiva anterior vuelve desde la izquierda.
+  dosel(prev, next) {
+    const o = { duration: 1150, easing: BALANCEO };
+    next.style.zIndex = 3;
+    const animaciones = [
+      next.animate([{ clipPath: 'circle(0px at 640px 90px)' }, { clipPath: 'circle(1480px at 640px 90px)' }], { ...o, fill: 'backwards' }),
+      prev.animate([{ filter: 'brightness(1)', scale: 1 }, { filter: 'brightness(.55)', scale: 1.04 }], { ...o, fill: 'forwards' }),
+    ];
+    alTerminar(animaciones, () => { next.style.zIndex = ''; soltar(prev); });
+    return 380;
+  },
   rebobinar(prev, next) {
     if (next.dataset.vista) asomarLienzo();
     const o = { duration: 640, easing: 'cubic-bezier(.65, 0, .35, 1)' };
@@ -990,6 +1022,11 @@ function avanzar(d) {
 // Termina las animaciones finitas de una diapositiva; las infinitas (respiración de la portada) se cancelan.
 // Al cortar una infinita se fija su valor actual para que la foto no salte.
 const terminar = (a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) return a.finish(); a.commitStyles(); a.cancel(); };
+// Los videos corren en bucle solo mientras su diapositiva está visible.
+function reproducir(prev, next) {
+  prev?.querySelectorAll('video').forEach((v) => v.pause());
+  next.querySelectorAll('video').forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
+}
 function show(n) {
   n = Math.max(0, Math.min(N - 1, n));
   if (n === cur) return;
@@ -997,6 +1034,7 @@ function show(n) {
   const prev = slides[cur], next = slides[n], dir = n > cur ? 1 : -1;
   cur = n;
   history.replaceState(null, '', '#' + (n + 1));
+  reproducir(prev, next);
   for (const a of next.getAnimations({ subtree: true })) a.cancel();
   reiniciarPasos(next);
   next.classList.add('on');
