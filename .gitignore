@@ -6,3 +6,6 @@
 /informe/*.out
 /informe/*.toc
 .DS_Store
+/informe/*.lof
+/informe/*.lot
+/Respaldo/Parque Villarica 26/
