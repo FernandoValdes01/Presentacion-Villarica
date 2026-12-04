@@ -94,14 +94,40 @@
     gl_Position = u_vp * vec4(v_pos, 1.);
   }`;
 
-  // Paleta de relieve suave (a lo Imhof) llevada a los azules de la presentación; nieve sobre los 1.650 m en noviembre.
+  // Color del satélite con la luz de la escena, sombras del relieve y oclusión de valles; mientras la imagen no carga, una paleta
+  // de relieve suave (a lo Imhof) en los azules de la presentación. Nieve de noviembre sobre los 1.650 m en ambos casos.
   const FS_TERRENO = `#version 300 es
   precision highp float;
   in vec3 v_pos; in vec2 v_uv; in vec2 v_luv; in float v_h; in float v_w;
   uniform sampler2D u_nrm; uniform sampler2D u_nrmD; uniform sampler2D u_park; uniform vec4 u_hueco; uniform float u_det;
   uniform vec3 u_eye; uniform vec3 u_sun; uniform vec3 u_haze; uniform float u_fog; uniform float u_contour; uniform float u_borde;
+  uniform sampler2D u_alt; uniform sampler2D u_ao; uniform sampler2D u_aoD; uniform sampler2D u_sat; uniform sampler2D u_satD; uniform float u_satOn;
+  uniform vec2 u_size; uniform float u_exag;
   out vec4 o;
   float ruido(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  // Sombra suave del relieve: avanza hacia el sol sobre la grilla general con pasos crecientes y guarda el margen más justo.
+  float sombra(vec3 p, vec3 s) {
+    float t = 60., r = 1.;
+    for (int k = 0; k < 30; k++) {
+      vec3 q = p + s * t; vec2 uv = q.xz / u_size + .5;
+      if (any(lessThan(uv, vec2(0))) || any(greaterThan(uv, vec2(1))) || q.y > 3000. * u_exag) break;
+      r = min(r, 10. * (q.y - texture(u_alt, uv).r * u_exag) / t);
+      if (r < -.2) break;
+      t = t * 1.2 + 30.;
+    }
+    return smoothstep(-.2, 1., r);
+  }
+  float ruidoSuave(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(ruido(i), ruido(i + vec2(1, 0)), f.x), mix(ruido(i + vec2(0, 1)), ruido(i + vec2(1, 1)), f.x), f.y);
+  }
+  // Grano de copas y rocas bajo la resolución del satélite (10 m): solo de cerca, y se apaga antes de parpadear.
+  float octava(vec2 xz, float m) { return (ruidoSuave(xz / m) - .5) * (1. - smoothstep(.3, .9, fwidth(xz.x / m))); }
+  float grano(vec2 xz, float dist) {
+    return (octava(xz, 40.) * .35 + octava(xz, 14.) * .4 + octava(xz, 5.) * .25) * (1. - smoothstep(3000., 12000., dist));
+  }
+  vec3 lineal(vec3 c) { return pow(c, vec3(2.2)); }
+  vec3 srgb(vec3 c) { return pow(max(c, 0.), vec3(1. / 2.2)); }
   void main() {
     if (u_det < .5 && all(greaterThan(v_uv, u_hueco.xy)) && all(lessThan(v_uv, u_hueco.zw))) discard;
     vec4 nw = texture(u_nrm, v_uv);
@@ -110,10 +136,29 @@
     float h = v_h, pend = 1. - n.y;
     vec3 c = mix(vec3(.78, .83, .76), vec3(.50, .62, .57), smoothstep(320., 950., h));
     c = mix(c, vec3(.70, .67, .65), smoothstep(1400., 1800., h + pend * 450.));
-    float nieve = smoothstep(1650., 1950., h - pend * 600. + (ruido(floor(v_uv * 900.)) - .5) * 60.);
+    float nieve = smoothstep(1650., 1950., h - pend * 600. + (ruidoSuave(v_pos.xz / 70.) * .6 + ruidoSuave(v_pos.xz / 23.) * .4 - .5) * 170.);
     c = mix(c, vec3(.975, .985, 1.), nieve);
-    float sol = max(dot(n, u_sun), 0.), cielo = .5 + .5 * n.y;
+    float ao = texture(u_ao, v_uv).r;
+    if (u_det > .5) ao = mix(ao, texture(u_aoD, v_luv).r, v_w);
+    float sol = max(dot(n, u_sun), 0.);
+    if (sol > 0.) sol *= sombra(v_pos + n * 15. * u_exag, u_sun);
+    float cielo = (.5 + .5 * n.y) * (.35 + .65 * ao);
     vec3 luz = c * (vec3(.34, .39, .48) * cielo + vec3(.95, .9, .82) * sol) * 1.15;
+    if (u_satOn > .5) {
+      // El satélite ya trae su propia luz: se corrige en proporción a la luz de esta escena sobre un suelo plano.
+      vec3 cieloL = vec3(.30, .36, .46), solL = vec3(1., .93, .82) * 1.35;
+      vec3 L = cieloL * cielo + solL * sol, L0 = cieloL + solL * max(u_sun.y, .2);
+      vec3 sat = texture(u_sat, v_uv).rgb;
+      if (u_det > .5) sat = mix(sat, texture(u_satD, v_luv).rgb, v_w);
+      sat = lineal(sat);
+      float lum = dot(sat, vec3(.2126, .7152, .0722));
+      sat = mix(vec3(lum), sat, .74) * 2.5;
+      sat = sat / (1. + sat * .35);
+      sat *= 1. + grano(v_pos.xz, length(v_pos - u_eye)) * .8 * (1. - nieve) * (1. - agua);
+      vec3 rel = mix(vec3(1.), L / L0, .8);
+      vec3 nv = vec3(.92, .94, .97) * L / L0 * .9;
+      luz = srgb(mix(sat * rel, nv, nieve * .9));
+    }
     vec3 v = normalize(u_eye - v_pos);
     float fresnel = pow(1. - max(v.y, 0.), 4.);
     vec3 lago = mix(vec3(.12, .27, .44), u_haze * .92, .15 + .55 * fresnel);
@@ -122,7 +167,7 @@
     float ch = h / 100., w = fwidth(ch), d = abs(fract(ch - .5) - .5);
     float curva = (1. - smoothstep(0., w * 1.1, d)) * (1. - smoothstep(.12, .45, w)) * (1. - agua);
     float maestra = 1. - step(.5, abs(mod(h + 250., 500.) - 250.) / 50.);
-    luz *= 1. - curva * u_contour * (.18 + .14 * maestra);
+    luz *= 1. - curva * u_contour * (.18 + .14 * maestra) * (u_satOn > .5 ? .45 : 1.);
     float pk = texture(u_park, v_uv).r, pw = fwidth(pk);
     float borde = (1. - smoothstep(pw * .8, pw * 1.9, abs(pk - .5))) * step(.001, pw);
     luz = mix(luz, luz * vec3(1.03, 1., .97), pk * .5);
@@ -190,6 +235,24 @@
     return out;
   }
 
+  // Oclusión ambiental: cuánto se hunde cada celda respecto del relieve que la rodea a ~250 m y ~1 km
+  // (medias por tabla de áreas sumadas). Los valles y quebradas quedan más oscuros; 255 es sin oclusión.
+  function cavidades(a, nx, nz, ancho, alto) {
+    const ac = new Float64Array((nx + 1) * (nz + 1)), f = nx + 1;
+    for (let j = 0; j < nz; j++) { let fila = 0; for (let i = 0; i < nx; i++) { fila += a[j * nx + i]; ac[(j + 1) * f + i + 1] = ac[j * f + i + 1] + fila; } }
+    const media = (i, j, r) => {
+      const i0 = Math.max(i - r, 0), i1 = Math.min(i + r + 1, nx), j0 = Math.max(j - r, 0), j1 = Math.min(j + r + 1, nz);
+      return (ac[j1 * f + i1] - ac[j0 * f + i1] - ac[j1 * f + i0] + ac[j0 * f + i0]) / ((i1 - i0) * (j1 - j0));
+    };
+    const celda = (ancho / nx + alto / nz) / 2, [r0, r1] = [250, 1000].map((m) => Math.max(1, Math.round(m / celda)));
+    const lim = (x) => Math.min(Math.max(x, 0), 1), out = new Uint8Array(nx * nz);
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+      const h = a[j * nx + i];
+      out[j * nx + i] = (1 - .5 * lim((media(i, j, r0) - h) / 70) - .5 * lim((media(i, j, r1) - h) / 260)) * 255;
+    }
+    return out;
+  }
+
   // Malla de mx × mz vértices. La general pone cada vértice en el centro de su celda; el parche cubre [0, 1] exacto
   // y suma un anillo exterior (la falda) con uv fuera de rango.
   function malla(gl, prog, mx, mz, falda) {
@@ -244,6 +307,26 @@
     const tAltD = textura(gl, [gl.R32F, gl.RED, gl.FLOAT], D.nx, D.nz, ALT_DET, false);
     const tNrmD = textura(gl, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], D.nx, D.nz,
       normales(ALT_DET, D.nx, D.nz, W * (HUECO[2] - HUECO[0]), H * (HUECO[3] - HUECO[1])), true);
+
+    const tAo = textura(gl, [gl.R8, gl.RED, gl.UNSIGNED_BYTE], NX, NZ, cavidades(ALT, NX, NZ, W, H), true);
+    const tAoD = textura(gl, [gl.R8, gl.RED, gl.UNSIGNED_BYTE], D.nx, D.nz,
+      cavidades(ALT_DET, D.nx, D.nz, W * (HUECO[2] - HUECO[0]), H * (HUECO[3] - HUECO[1])), true);
+    // Filtrado anisótropo: sin él, el suelo se emborrona en las vistas rasantes.
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const afilar = (t) => { if (aniso) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); } };
+    [tNrm, tNrmD].forEach(afilar);
+    // Color del satélite (general y parche): llega como JPEG en data URI y se decodifica aparte;
+    // hasta tener ambos se usa la paleta de relieve.
+    const neutra = () => textura(gl, [gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE], 1, 1, new Uint8Array(3), false);
+    const tSat = neutra(), tSatD = neutra(), SAT = window.TERRENO_COLOR;
+    let satListo = false;
+    const imagen = (t, src) => { const img = new Image(); img.src = src; return img.decode().then(() => {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      afilar(t);
+    }); };
+    if (SAT) Promise.all([imagen(tSat, SAT.general), imagen(tSatD, SAT.detalle)]).then(() => { satListo = true; pedir(); }, () => {});
 
     // Mallas a media resolución; el detalle fino lo ponen las normales por píxel.
     const general = malla(gl, pt.p, NX >> 1, NZ >> 1, false);
@@ -321,8 +404,9 @@
       gl.uniform3fv(pt.u.u_eye, eye); gl.uniform3fv(pt.u.u_sun, sol(pose.sol)); gl.uniform3fv(pt.u.u_haze, HAZE);
       gl.uniform1f(pt.u.u_fog, d * 2.6 + 9000); gl.uniform1f(pt.u.u_contour, 1); gl.uniform1f(pt.u.u_borde, pose.borde ?? 1);
       gl.uniform4fv(pt.u.u_hueco, HUECO); gl.uniform1f(pt.u.u_funde, FUNDE);
-      [tAlt, tNrm, tPark, tAltD, tNrmD].forEach((t, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t); });
-      gl.uniform1i(pt.u.u_alt, 0); gl.uniform1i(pt.u.u_nrm, 1); gl.uniform1i(pt.u.u_park, 2); gl.uniform1i(pt.u.u_altD, 3); gl.uniform1i(pt.u.u_nrmD, 4);
+      [tAlt, tNrm, tPark, tAltD, tNrmD, tAo, tAoD, tSat, tSatD].forEach((t, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t); });
+      ['u_alt', 'u_nrm', 'u_park', 'u_altD', 'u_nrmD', 'u_ao', 'u_aoD', 'u_sat', 'u_satD'].forEach((nom, k) => gl.uniform1i(pt.u[nom], k));
+      gl.uniform1f(pt.u.u_satOn, satListo ? 1 : 0);
       gl.uniform4f(pt.u.u_rect, 0, 0, 1, 1); gl.uniform1f(pt.u.u_det, 0);
       gl.bindVertexArray(general.vao); gl.drawElements(gl.TRIANGLES, general.n, gl.UNSIGNED_INT, 0);
       gl.uniform4fv(pt.u.u_rect, HUECO); gl.uniform1f(pt.u.u_det, 1);

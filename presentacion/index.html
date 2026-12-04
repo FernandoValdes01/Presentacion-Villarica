@@ -32,8 +32,8 @@ body { overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #16304
 .webgl .slide.terrain { background: transparent; }
 .slide.terrain .card { --shadow: rgb(20 38 58 / .28); }
 /* Velo claro arriba y abajo: el título y el pie se leen sobre cualquier parte del relieve. */
-.slide.terrain::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(240 245 250 / .86) 0, rgb(240 245 250 / .5) 135px, transparent 205px, transparent 620px, rgb(240 245 250 / .6) 100%); }
-.tag { left: 0; top: 0; pointer-events: none; white-space: nowrap; will-change: transform; color: var(--ink); text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px rgb(248 250 252 / .8); }
+.slide.terrain::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(240 245 250 / .9) 0, rgb(240 245 250 / .72) 140px, rgb(240 245 250 / .3) 185px, transparent 230px, transparent 610px, rgb(240 245 250 / .7) 100%); }
+.tag { left: 0; top: 0; pointer-events: none; white-space: nowrap; will-change: transform; color: var(--ink); text-shadow: 0 0 1px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 14px rgb(248 250 252 / .9); }
 .no-webgl .tag, .no-webgl .cabeza { display: none; }
 .tag span { position: absolute; left: 0; bottom: 14px; translate: -50% 0; font: 600 17px/20px var(--sans); }
 .tag::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
@@ -49,7 +49,7 @@ body { overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #16304
 .tag.pin i { position: absolute; left: -7px; top: calc(var(--tallo, 0px) - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 3px var(--paper); }
 .tag.pin span { bottom: 10px; text-align: center; font: 600 17px/22px var(--sans); }
 .tag.pin b { display: block; font: 700 40px/46px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
-.tag.pin small { display: block; font: 500 15px/20px var(--sans); color: var(--muted); }
+.tag.pin small { display: block; font: 500 15px/20px var(--sans); color: var(--ink); }
 .cabeza { left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 4px var(--paper), 0 4px 12px rgb(20 38 58 / .35); pointer-events: none; opacity: 0; will-change: transform; }
 
 /* Vista general: tecla O o Esc. Las diapositivas quedan en una grilla inclinada y un clic entra a cualquiera. */
@@ -425,6 +425,7 @@ h1, .slide > h2 { perspective: 900px; }
     <li><b>CONAF.</b> Plan de manejo del Parque Nacional Villarrica. <a href="https://www.conaf.cl/centro-documental/plan-de-manejo-del-pn-villarrica/">conaf.cl</a></li>
     <li><b>MINVU/SIMBIO.</b> Capa de áreas protegidas. <a href="https://geoide.minvu.cl/server2/rest/services/INFORMACION_EXTERNA/Areas_protegidas/FeatureServer/2">geoide.minvu.cl</a></li>
     <li><b>Andeshandbook.</b> Mirador Glaciar Voipir, ruta 927, y su trazado. <a href="https://www.andeshandbook.org/senderismo/ruta/927/mirador_glaciar_voipir">andeshandbook.org</a></li>
+    <li><b>Relieve 3D.</b> Imagen Sentinel-2 cloudless 2018 de EOX, con datos de Copernicus (CC BY-NC-SA 4.0), y elevación de Terrain Tiles (Mapzen, AWS Open Data). <a href="https://s2maps.eu">s2maps.eu</a></li>
     <li><b>SERNAGEOMIN.</b> Alertas volcánicas. <a href="https://www.sernageomin.cl/alertas-volcanicas/">sernageomin.cl</a></li>
     <li><b>Memoria Chilena.</b> Volcán Villarrica. <a href="https://www.memoriachilena.gob.cl/602/w3-article-98187.html">memoriachilena.gob.cl</a></li>
     <li><b>Memoria Chilena.</b> Lago y volcán Villarrica, 1939. <i>Guía del Veraneante</i>, Empresa de los Ferrocarriles del Estado; Biblioteca Nacional de Chile. <a href="https://www.memoriachilena.gob.cl/602/w3-article-588685.html">memoriachilena.gob.cl</a></li>
@@ -436,6 +437,7 @@ h1, .slide > h2 { perspective: 900px; }
 
 </main>
 <script src="assets/terreno-datos.js"></script>
+<script src="assets/terreno-color.js"></script>
 <script src="assets/terreno.js"></script>
 <script>
 const deck = document.getElementById('deck');
