@@ -69,7 +69,7 @@ Según CONAF, dentro del parque también habitan especies como el puma, la güi�
 
 Algo que nos llamó especialmente la atención fue el canto de las aves. En estos videos se ven y se escuchan las aves del dosel; por su forma y su canto creemos que son loros, aunque esa identificación es tentativa.
 
-Además registramos un carpintero dentro del bosque, un tiuque al borde del bosque, una lagartija pintada en la hojarasca y una dormilona en la ladera abierta.
+Además registramos un carpintero dentro del bosque, un tiuque al borde del bosque, una lagartija pintada en la hojarasca y un chucao en el sotobosque.
 
 Cuando no pudimos confirmar la especie, lo indicamos solo a nivel de familia o de género.
 
