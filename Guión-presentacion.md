@@ -2,7 +2,7 @@
 
 **Asignatura:** Trekking y Conciencia Ambiental (DDO1126)  
 **Salida a terreno:** 7 de noviembre de 2026  
-**Duración objetivo:** 12 minutos y 30 segundos (máximo 15 minutos)  
+**Duración objetivo:** 13 minutos (máximo 15 minutos)  
 **Expositores:** 7
 
 ## Distribución de la exposición
@@ -12,10 +12,10 @@
 | Juanfra       | Presentación                            | 1–2                 | 1:15 min        |
 | Gordo y Tetón | Ubicación, flora y fauna                | 3–5                 | 2:30 min        |
 | Colombiano    | Patrimonio natural y cultural           | 6                   | 1:00 min        |
-| Skipper       | Accesos, paisaje y ruta                 | 7–9                 | 2:15 min        |
+| Skipper       | Accesos, paisaje y ruta                 | 7–9                 | 2:45 min        |
 | Colombianoklo | Registros en terreno                    | 10–11               | 1:30 min        |
 | Quintero      | Rutas, propuesta, conservación y cierre | 12–17               | 4:00 min        |
-| **Total**     |                                         | **17 diapositivas** | **12:30 min**   |
+| **Total**     |                                         | **17 diapositivas** | **13:00 min**   |
 
 Gordo y Tetón se reparten entre ellos las diapositivas 3 a 5. Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapas y videos, y para las transiciones.
 
@@ -95,7 +95,7 @@ Por otro lado, la actividad volcánica también forma parte de la historia del t
 
 ## Skipper — Accesos, paisaje y ruta
 
-**Diapositivas 7 a 9 — 2 minutos y 15 segundos**
+**Diapositivas 7 a 9 — 2 minutos y 45 segundos**
 
 ### Diapositiva 7 — Accesos al parque
 
@@ -111,7 +111,11 @@ El día de nuestra visita no vimos personal de CONAF en el acceso y los baños n
 
 Uno de los principales rasgos icónicos del Parque Nacional Villarrica es el propio volcán, cuyo cono nevado destaca dentro del paisaje.
 
-También encontramos el glaciar Voipir, ubicado en la vertiente occidental del volcán, y las vistas panorámicas hacia distintos lagos de la zona.
+También encontramos el glaciar Voipir, ubicado en la vertiente occidental del volcán.
+
+Desde el mirador la vista se abre hacia el oeste y el sur. Se distingue el lago Calafquén, a unos 20 kilómetros, y más lejos el Panguipulli; en días despejados también se ve el volcán Mocho-Choshuenco, a unos 55 kilómetros.
+
+Otros lugares están cerca, pero no se ven desde el mirador. El propio volcán Villarrica tapa al Quetrupillán y al Lanín, que quedan al este, y la ladera tapa los volcanes Llaima y Sollipulli, al norte. El lago Villarrica queda casi oculto detrás de las lomas, y el Caburgua no se ve. Andeshandbook menciona vistas a los lagos Villarrica, Colico, Calafquén y Panguipulli a lo largo del sendero; desde el mirador mismo, el más claro es el Calafquén.
 
 Uno de los aspectos más llamativos del recorrido fue el contraste entre el bosque cerrado del inicio y la amplitud del paisaje que encontramos al llegar al mirador.
 
