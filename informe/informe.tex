@@ -36,7 +36,7 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
 % Encabezados de sección
-\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.6em}{}[\vspace{-0.2em}{\color{acento}\titlerule[0.8pt]}]
+\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries\color{acento}}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{2.2ex plus 0.5ex}{1.4ex}
 \titlespacing*{\subsection}{0pt}{1.8ex plus 0.4ex}{0.8ex}
@@ -48,8 +48,7 @@
 \fancyhead[L]{\small\textcolor{acento}{Trekking y Conciencia Ambiental}}
 \fancyhead[R]{\small\textcolor{acento}{Huincacara · Mirador del Glaciar Voipir}}
 \fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{acento}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0pt}
 
 % Leyendas: título en negrita, fuente en cursiva debajo
 \captionsetup{font={small,singlespacing},labelfont={bf,color=acento},labelsep=period,justification=raggedright,singlelinecheck=false}
@@ -63,7 +62,7 @@
 \newcommand{\foto}[2][\linewidth]{{\setlength{\fboxsep}{0pt}\color{marco}\fbox{\includegraphics[width=\dimexpr#1-2\fboxrule\relax]{#2}}}}
 
 % Tablas
-\newcommand{\tablaestilo}{\small\singlespacing\renewcommand{\arraystretch}{1.3}\arrayrulecolor{acento}}
+\newcommand{\tablaestilo}{\small\singlespacing\renewcommand{\arraystretch}{1.3}\arrayrulecolor{acento}\setlength{\heavyrulewidth}{0.4pt}}
 \newcommand{\encabezado}{\rowcolor{acento!14}}
 
 % Flotantes: llenar mejor la página
@@ -89,7 +88,7 @@
 \begin{titlepage}
     \centering
 
-    \includegraphics[width=0.4\textwidth,trim=36bp 185bp 43bp 189bp,clip]{UCT_logo_BN.pdf}\\[1.1cm]
+    \includegraphics[width=0.4\textwidth,trim=36bp 185bp 43bp 189bp,clip]{UCT_logo_BN.pdf}\\[0.8cm]
 
     {\color{acento}\large\scshape Informe final de integración\par}
     \vspace{0.3cm}
@@ -101,12 +100,12 @@
     {\Large\SubtituloInforme\par}
     \vspace{0.5cm}
     {\color{acento}\rule{\textwidth}{1pt}\par}
-    \vspace{0.8cm}
-
-    \foto[\textwidth]{img/fig/portada.jpg}\\[0.15cm]
-    {\footnotesize\itshape Subida hacia el volcán Villarrica, sector Huincacara.
-    Fotografía del grupo, 7 de noviembre de 2026.\par}
     \vspace{0.6cm}
+
+    \foto[0.94\textwidth]{img/fig/portada.jpg}\\[0.15cm]
+    {\footnotesize\itshape El grupo en el Mirador del Glaciar Voipir, con el volcán
+    Villarrica detrás. Fotografía del grupo, 7 de noviembre de 2026.\par}
+    \vspace{0.4cm}
 
     {\singlespacing\renewcommand{\arraystretch}{1.25}
     \begin{tabular}{r @{\hspace{1em}}!{\color{acento}\vrule width 0.8pt}@{\hspace{1em}} l}
@@ -144,8 +143,8 @@ las características del bosque andino, el paisaje volcánico y los usos del
 territorio. También evaluamos cómo la infraestructura y la presencia de
 personal inciden en la experiencia de quienes visitan el sector.
 
-Trabajamos con las fotografías del grupo, tres capturas de coordenadas y
-altitud, la señalética de terreno y fuentes de CONAF, MINVU/SIMBIO,
+Trabajamos con las fotografías del grupo, algunas fotografías que compartió
+la ayudante del curso, tres capturas de coordenadas y altitud, la señalética de terreno y fuentes de CONAF, MINVU/SIMBIO,
 SERNAGEOMIN, Memoria Chilena y publicaciones sobre el sendero. Las
 observaciones de la salida corresponden al sector y al momento de nuestra
 visita. La información sobre especies, historia y patrimonio del conjunto
@@ -156,9 +155,7 @@ del parque tiene un alcance más amplio.
     \caption[Ficha resumen de la salida a terreno]{Ficha resumen de la salida a terreno.}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.8cm}L}
-        \toprule
         \encabezado Dato & \textbf{Detalle} \\
-        \midrule
         Fecha & 7 de noviembre de 2026 \\
         Lugar & Sector Huincacara, Parque Nacional Villarrica, Región de
         La Araucanía \\
@@ -271,9 +268,7 @@ vegetación baja y parches de nieve, donde vimos la dormilona.
     \label{tab:flora}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{4.6cm}L}
-        \toprule
         \encabezado \textbf{Nombre común} & \textbf{Nombre científico / familia} & \textbf{Observación} \\
-        \midrule
         Araucaria o pewen & \emph{Araucaria araucana} / Araucariaceae &
         Árbol juvenil con ramas en verticilos y hojas rígidas, triangulares
         y puntiagudas. \\
@@ -297,9 +292,7 @@ vegetación baja y parches de nieve, donde vimos la dormilona.
     \label{tab:fauna}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{4.6cm}L}
-        \toprule
         \encabezado \textbf{Nombre común} & \textbf{Nombre científico} & \textbf{Hábitat y evidencia} \\
-        \midrule
         Lagartija pintada & \emph{Liolaemus pictus} & Foto. En la hojarasca,
         con manchas negras y verde amarillento en los flancos. \\
         Tiuque & \emph{Daptrius chimango} & Fotos y video. Al borde del
@@ -406,7 +399,7 @@ que se ve en el paisaje \cite{voipir,sernageomin}.
         \caption{Fragmento de roca volcánica}
     \end{subfigure}
     \caption[Sustrato volcánico observado en el recorrido]{Sustrato volcánico observado en el recorrido.\fuente{fotografías
-    del grupo, 7 de noviembre de 2026.}}
+    compartidas por la ayudante del curso, 7 de noviembre de 2026.}}
 \end{figure}
 
 \subsection{Patrimonio e historia}
@@ -502,17 +495,18 @@ baños son observaciones de esa jornada.
         \foto{img/fig/vista-lagos.jpg}
         \caption{Vista hacia los lagos}
     \end{subfigure}
-    \caption[Paisajes emblemáticos del sector]{Paisajes emblemáticos del sector.\fuente{fotografías del grupo,
-    7 de noviembre de 2026.}}
+    \caption[Paisajes emblemáticos del sector]{Paisajes emblemáticos del sector.\fuente{(a) fotografía
+    compartida por la ayudante del curso y (b) fotografía del grupo, 7 de
+    noviembre de 2026.}}
 \end{figure}
 
 \begin{figure}[!htb]
     \centering
-    \foto[0.85\textwidth]{img/fig/mapa-3d-lagos.jpg}
-    \caption[Vista 3D del parque y de los lagos visibles desde el mirador]{Vista tridimensional del parque (límite en rojo) y de los lagos
-    visibles desde el mirador, con distancias aproximadas desde el punto
-    más alto registrado.\fuente{elaboración propia sobre Esri World Topo Map
-    y relieve Mapzen/AWS.}}
+    \foto[\textwidth]{img/fig/relieve-parque.jpg}
+    \caption[Vista 3D del parque, el volcán y el lago Villarrica]{Vista tridimensional del parque (límite en rojo), con el volcán
+    Villarrica, el sector Huincacara y el lago Villarrica.\fuente{elaboración
+    propia sobre la imagen Sentinel-2 cloudless 2018 de EOX, con datos de
+    Copernicus (CC~BY-NC-SA~4.0), y relieve Mapzen/AWS.}}
 \end{figure}
 
 % =====================================================================
@@ -532,9 +526,7 @@ terreno abierto con roca y nieve, y la vista al volcán y a los lagos.
     \caption[Parámetros técnicos de la ruta]{Parámetros técnicos de la ruta.}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.8cm}L}
-        \toprule
         \encabezado Parámetro & \textbf{Valor} \\
-        \midrule
         Distancia de referencia & 3,59~km de ida según Andeshandbook
         \cite{ahb} \\
         Duración de referencia & 2 horas de ida según Andeshandbook \\
@@ -554,10 +546,8 @@ terreno abierto con roca y nieve, y la vista al volcán y a los lagos.
     teléfono).}
     \tablaestilo\setlength{\tabcolsep}{4pt}
     \begin{tabular}{c l c r r r}
-        \toprule
         \encabezado N.\textdegree{} & \textbf{Lugar} & \textbf{Coordenadas} &
         \textbf{Latitud} & \textbf{Longitud} & \textbf{Altitud} \\
-        \midrule
         1 & Estacionamiento & 39\textdegree{}25'55\textquotedbl{} S, 72\textdegree{}0'31\textquotedbl{} O &
         $-39{,}4319444$ & $-72{,}0086111$ & 1.060~m \\
         2 & Cerca de garita CONAF & 39\textdegree{}26'7\textquotedbl{} S, 71\textdegree{}59'46\textquotedbl{} O &
@@ -614,10 +604,12 @@ otros dos quedan dentro.
 
 \begin{figure}[!htb]
     \centering
-    \foto[0.85\textwidth]{img/fig/mapa-3d-huincacara.jpg}
+    \foto[\textwidth]{img/fig/relieve-puntos.jpg}
     \caption[Vista 3D de los tres puntos registrados]{Vista tridimensional de los tres puntos registrados en la
-    ladera occidental del volcán.\fuente{elaboración propia sobre Esri World
-    Topo Map y relieve Mapzen/AWS.}}
+    ladera occidental del volcán, sobre el trazado publicado por
+    Andeshandbook \cite{track}.\fuente{elaboración propia sobre la imagen
+    Sentinel-2 cloudless 2018 de EOX, con datos de Copernicus
+    (CC~BY-NC-SA~4.0), y relieve Mapzen/AWS.}}
 \end{figure}
 
 \subsection{Atractivos durante el recorrido}
@@ -639,16 +631,17 @@ y el grupo en el mirador.
 
     \vspace{0.4cm}
     \begin{subfigure}[t]{0.59\textwidth}
-        \foto{img/fig/img2085.jpg}
+        \foto{img/fig/fin-sendero.jpg}
         \caption{Letrero de fin del sendero}
     \end{subfigure}\hfill
     \begin{subfigure}[t]{0.37\textwidth}
-        \foto{img/fig/grupo-mirador.jpg}
+        \foto{img/fig/grupo-mirador-ladera.jpg}
         \caption{El grupo en el mirador}
     \end{subfigure}
     \caption[Secuencia del recorrido]{Secuencia del recorrido: transición a terreno abierto, nieve y
-    llegada al Mirador del Glaciar Voipir.\fuente{fotografías del grupo,
-    7 de noviembre de 2026.}\label{fig:secuencia}}
+    llegada al Mirador del Glaciar Voipir.\fuente{(a) y (d) fotografías del
+    grupo; (b) y (c) fotografías compartidas por la ayudante del curso, 7 de
+    noviembre de 2026.}\label{fig:secuencia}}
 \end{figure}
 
 \subsection{Cruce con CONAF y rutas alternativas}
@@ -658,9 +651,7 @@ y el grupo en el mirador.
     \caption[Senderos del sector y su relación con la salida]{Senderos del sector y su relación con la salida.}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.8cm}L}
-        \toprule
         \encabezado Sendero & \textbf{Fuentes y relación con la salida} \\
-        \midrule
         Mirador del Glaciar Voipir & Confirmado por fotos y señalética.
         Andeshandbook publica el itinerario. La ficha web de CONAF describe
         el acceso por Huincacara, pero no lista el mirador por nombre. \\
@@ -697,9 +688,7 @@ interpretar la vista del volcán, el glaciar y las cuencas lacustres.
     \caption[Oportunidades ecoturísticas del sendero]{Oportunidades ecoturísticas del sendero.}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.8cm}L}
-        \toprule
         \encabezado Línea & \textbf{Propuesta} \\
-        \midrule
         Observación de flora y fauna & Escucha de aves en el tramo boscoso,
         sin reproducir cantos ni salir del sendero. Ficha de registro con
         sonidos, especies identificables y grado de certeza. \\
@@ -739,9 +728,7 @@ limitan al día y horario de la salida.
     \caption[Amenazas identificadas y propuestas de conservación]{Amenazas identificadas y propuestas de conservación.}
     \tablaestilo
     \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.8cm}L}
-        \toprule
         \encabezado Situación & \textbf{Evidencia y propuesta} \\
-        \midrule
         Atención y baños & Sin personal visible ni baños habilitados el día
         de la visita. Publicar horarios y estado de los servicios, señalizar
         canales de contacto y asegurar alternativas sanitarias. \\
