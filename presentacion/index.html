@@ -17,17 +17,49 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { overflow: hidden; background: #0a1420; -webkit-font-smoothing: antialiased; }
+body { overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #16304d 0, #0a1420 70%); -webkit-font-smoothing: antialiased; }
 
 /* Lienzo fijo de 1280 × 720 (las coordenadas del PDF de Canva) que se escala para llenar la ventana. */
-.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%) scale(var(--k, 1)); }
-.slide { position: absolute; inset: 0; display: none; overflow: hidden; background: #dce6ef url("assets/fondo-claro.png") 0 0 / 100% 100%; color: var(--ink); font-family: var(--sans); }
+.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%) scale(var(--k, 1)); perspective: 1800px; }
+.slide { position: absolute; inset: 0; z-index: 1; display: none; overflow: hidden; perspective: 1400px; background: #dce6ef url("assets/fondo-claro.png") 0 0 / 100% 100%; color: var(--ink); font-family: var(--sans); backface-visibility: hidden; }
 .slide.dark { background: var(--lake) url("assets/fondo-oscuro.png") 0 0 / 100% 100%; --shadow: #0d2136; }
-.slide.on { display: block; animation: in 200ms var(--ease); }
-@keyframes in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+.slide.on { display: block; }
+
+/* Relieve 3D: un solo lienzo detrás de las diapositivas; las de relieve son transparentes y lo dejan ver.
+   Sin WebGL2, o al imprimir, cada una muestra una captura de su vista. */
+.relieve { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 0; opacity: 0; }
+.slide.terrain { background: #e4ecf4 var(--snap) 0 0 / 100% 100%; }
+.webgl .slide.terrain { background: transparent; }
+.slide.terrain .card { --shadow: rgb(20 38 58 / .28); }
+/* Velo claro arriba y abajo: el título y el pie se leen sobre cualquier parte del relieve. */
+.slide.terrain::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(240 245 250 / .86) 0, rgb(240 245 250 / .5) 135px, transparent 205px, transparent 620px, rgb(240 245 250 / .6) 100%); }
+.tag { left: 0; top: 0; pointer-events: none; white-space: nowrap; will-change: transform; color: var(--ink); text-shadow: 0 0 2px var(--paper), 0 0 6px var(--paper), 0 0 12px rgb(248 250 252 / .8); }
+.no-webgl .tag, .no-webgl .cabeza { display: none; }
+.tag span { position: absolute; left: 0; bottom: 14px; translate: -50% 0; font: 600 17px/20px var(--sans); }
+.tag::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+.tag.cima span { font: 600 18px/22px var(--sans); text-align: center; }
+.tag.cima b { display: block; font: 500 15px/18px var(--sans); color: var(--muted); }
+.tag.cima::before { background: var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.tag.lago::before { content: none; }
+.tag.lago span { bottom: auto; top: 0; translate: -50% -50%; font: italic 500 24px/28px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
+.tag.lugar::before { background: var(--rust); }
+.tag.lugar span { color: var(--rust); font-weight: 700; }
+/* Punto del grupo: tallo desde el suelo hasta la cota, como una bandera clavada en la ladera. */
+.tag.pin::before { left: -1px; top: 0; width: 2px; height: var(--tallo, 0px); border-radius: 0; background: var(--ink); box-shadow: none; }
+.tag.pin i { position: absolute; left: -7px; top: calc(var(--tallo, 0px) - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 3px var(--paper); }
+.tag.pin span { bottom: 10px; text-align: center; font: 600 17px/22px var(--sans); }
+.tag.pin b { display: block; font: 700 40px/46px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
+.tag.pin small { display: block; font: 500 15px/20px var(--sans); color: var(--muted); }
+.cabeza { left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 4px var(--paper), 0 4px 12px rgb(20 38 58 / .35); pointer-events: none; opacity: 0; will-change: transform; }
+
+/* Vista general: tecla O o Esc. Las diapositivas quedan en una grilla inclinada y un clic entra a cualquiera. */
+.general .deck { perspective: 2400px; }
+.general .slide { display: block; cursor: pointer; transform-origin: 0 0; box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
+.general .slide.terrain { background: #e4ecf4 var(--snap) 0 0 / 100% 100%; }
+.general .tag, .general .cabeza, .general .relieve { visibility: hidden; }
 
 .slide > * { position: absolute; }
+.figure { font-variant-numeric: tabular-nums; }
 h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 9; font-weight: 700; color: var(--lake); }
 
 /* Título y bajada arriba; la sección y el número van al pie, en la misma línea. Las fuentes van en la diapositiva de referencias. */
@@ -88,20 +120,64 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 /* Reflexión: panel azul, filete dorado y foto a sangre */
 .bleed { top: 0; height: 720px; overflow: hidden; }
 .bleed img { position: absolute; display: block; }
-.gold { top: 0; width: 8px; height: 720px; background: var(--tape); }
+.gold { top: 0; width: 8px; height: 720px; background: var(--tape); transform-origin: top; }
 
-/* Cierre: el collage es una imagen del PDF sin el texto, que va encima en HTML */
-.collage { left: 0; top: 0; width: 1280px; height: 720px; }
+/* Cierre: cada polaroid del collage es una pieza recortada del PDF de Canva, con su sombra; caen una a una. */
+.pieza { pointer-events: none; }
 /* El agradecimiento va en una tarjeta con chinche: sobre el collage, el texto suelto no se lee. */
 .thanks { left: 50%; top: 45%; transform: translate(-50%, -50%) rotate(-1.5deg); padding: 36px 60px 40px; text-align: center; white-space: nowrap; }
 .thanks p { font: 700 56px/64px var(--serif); font-variation-settings: "opsz" 9; color: var(--lake); }
+
+/* Transiciones: capas temporales que se agregan al deck y se retiran al terminar. */
+.capa-tr { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.capa-tr svg, .bosque svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.bosque, .letrero, .rumbo, .estratos { overflow: hidden; }
+.proyector .perforado { position: absolute; top: 0; bottom: 0; left: 0; width: 30px; background: #0b0f14 linear-gradient(#e9dfc6 0 22px, transparent 22px) center 0 / 12px 40px repeat-y; }
+.proyector .perforado.der { left: auto; right: 0; }
+.proyector .rayas { position: absolute; inset: 0 -300px; background: linear-gradient(90deg, transparent 0 599px, rgb(255 250 235 / .6) 599px 600.5px, transparent 600.5px), linear-gradient(90deg, transparent 0 1211px, rgb(30 15 0 / .5) 1211px 1212px, transparent 1212px); }
+.proyector .parpadeo { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(255 240 210 / .08) 40%, rgb(12 6 0 / .62) 100%); opacity: 0; }
+.letrero .colgante { position: absolute; inset: 0; transform-origin: 640px -300px; }
+.letrero svg { top: -340px; }
+.rumbo .rosa { left: 380px; top: 100px; fill: rgb(248 250 252 / .72); stroke: var(--ink); stroke-width: 1.6; }
+.rumbo .rosa .fino { fill: none; stroke-opacity: .4; }
+.rumbo .rosa line { stroke-width: 2; }
+.rumbo .rosa text { fill: var(--lake); stroke: none; font: 700 32px var(--serif); text-anchor: middle; }
+.rumbo .aguja { left: 618px; top: 190px; filter: drop-shadow(0 4px 6px rgb(20 38 58 / .35)); }
+.rumbo .radio { position: absolute; left: 639px; top: -540px; width: 3px; height: 900px; transform-origin: 50% 100%; background: linear-gradient(transparent, var(--rust) 40%, var(--rust)); opacity: 0; }
+.estratos .estrato { position: absolute; inset: 0; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .4)); }
+.grieta { perspective: 1400px; }
+.grieta svg { z-index: 2; }
+.grieta .brillo { fill: none; stroke: #f2a777; stroke-width: 9; stroke-dasharray: 1 1; }
+.grieta .filo { fill: none; stroke: #fff3dc; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.grieta .rama { fill: none; stroke: var(--rust); stroke-width: 1.8; stroke-dasharray: 1 1; }
+.ocaso .franja { position: absolute; left: 0; top: 0; width: 1280px; height: 520px; background: linear-gradient(transparent 0, rgb(180 83 42 / .3) 44%, rgb(242 167 119 / .8) 50%, rgb(242 167 119 / .35) 60%, transparent 100%); }
+.ocaso .sol { position: absolute; left: 930px; top: 0; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fff2dc 0, #f6c08f 38%, #e98a52 68%, rgb(233 138 82 / 0) 71%); box-shadow: 0 0 90px 40px rgb(242 167 119 / .45); }
+.ocaso .estrella { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgb(255 255 255 / .8); opacity: 0; }
+.nubes i { position: absolute; width: 600px; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .95), rgb(236 242 247 / .7) 50%, rgb(236 242 247 / 0)); opacity: 0; }
+.nubes b { position: absolute; inset: 0; background: radial-gradient(circle at var(--fx) var(--fy), #f4f7fa 0, #e4ecf3 55%, #d4e0ea 100%); opacity: 0; }
+.iris { background: #04070b; }
+.destello { background: #fff; opacity: 0; }
+.en-mesa { box-shadow: 0 40px 90px rgb(0 0 0 / .55); }
+/* Recorrido de la diapositiva 9: cada avance acerca la cámara a un punto y muestra su foto a la derecha. */
+.foto-punto { opacity: 0; }
+.foto-punto.visible { opacity: 1; }
+.tag { transition: opacity .5s; }
+.tag span { transition: opacity .5s; }
+.tag.atenuada { opacity: .45; }
+.tag.atenuada span { opacity: 0; }
+/* Los títulos entran palabra por palabra, girando desde la línea de base. */
+h1, .slide > h2 { perspective: 900px; }
+.w { display: inline-block; transform-origin: 50% 85%; }
 
 @media print {
   @page { size: 1280px 720px; margin: 0; }
   html, body { height: auto; overflow: visible; background: none; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .deck { position: static; transform: none; height: auto; }
-  .slide { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; animation: none !important; }
+  .slide { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; animation: none !important; transform: none !important; opacity: 1 !important; }
+  .slide.terrain { background: #e4ecf4 var(--snap) 0 0 / 100% 100% !important; }
+  .relieve, .tag, .cabeza, .capa-tr, .foto-punto { display: none !important; }
+  .cover-photo { scale: none !important; translate: none !important; }
 }
 </style>
 </head>
@@ -118,7 +194,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 2 · Objetivos -->
-<section class="slide">
+<section class="slide" data-entra="sendero">
   <p class="eyebrow">Identificación</p>
   <h2>El recorrido y sus objetivos</h2>
   <p class="sub">Una salida para conocer el patrimonio natural y cultural del sector</p>
@@ -132,18 +208,21 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 3 · Ubicación -->
-<section class="slide">
+<section class="slide terrain" data-entra="curvas" data-vista="parque" style="--snap:url('assets/vistas/parque.jpg')">
+  <div class="tag lago" data-geo="-72.105,-39.255"><span>Lago Villarrica</span></div>
+  <div class="tag lago" data-geo="-72.170,-39.535"><span>Lago Calafquén</span></div>
+  <div class="tag cima" data-geo="-71.93917,-39.42"><span>Volcán Villarrica<b>2.847 m</b></span></div>
+  <div class="tag lugar" data-geo="-72.0086111,-39.4319444"><span>Huincacara</span></div>
   <p class="eyebrow">Identificación</p>
   <h2>¿Dónde estamos?</h2>
   <p class="sub">Sector Huincacara, faldeos occidentales del volcán Villarrica (Rukapillán)</p>
-  <figure class="card pol" style="left:58px;top:204px;width:626px;height:426px"><img src="assets/fotos/mapa-ubicación.png" alt="Mapa del Parque Nacional Villarrica con el sector Huincacara"></figure>
-  <div class="card pin stack" style="left:740px;top:204px;width:463px;height:190px"><p class="figure">53.460 ha</p><p>Superficie oficial del parque, según CONAF.</p></div>
-  <div class="card pin stack" style="left:740px;top:416px;width:463px;height:214px"><p class="figure rust">1940</p><p>Creado el 28 de noviembre, entre La Araucanía y Los Ríos. Se accede desde Villarrica por la ruta S-95-T.</p></div>
+  <div class="card pin stack" style="left:852px;top:192px;width:351px"><p class="figure">53.460 ha</p><p>Superficie oficial del parque, según CONAF.</p></div>
+  <div class="card pin stack" style="left:852px;top:396px;width:351px"><p class="figure rust">1940</p><p>Creado el 28 de noviembre, entre La Araucanía y Los Ríos. Se accede por la ruta S‑95‑T.</p></div>
   <p class="pg">03</p>
 </section>
 
 <!-- 4 · Bosque -->
-<section class="slide">
+<section class="slide" data-entra="bosque">
   <p class="eyebrow">Caracterización biocultural</p>
   <h2>Del bosque a la ladera volcánica</h2>
   <p class="sub">Al ascender cambia la vegetación y el sustrato</p>
@@ -157,7 +236,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 5 · Patrimonio -->
-<section class="slide">
+<section class="slide" data-entra="proyector">
   <p class="eyebrow">Caracterización biocultural</p>
   <h2>Patrimonio natural y cultural</h2>
   <p class="sub">El pewen conecta biodiversidad, alimentación e identidad territorial</p>
@@ -170,7 +249,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 6 · Infraestructura -->
-<section class="slide">
+<section class="slide" data-entra="letrero">
   <p class="eyebrow">Caracterización biocultural</p>
   <h2>Infraestructura del acceso</h2>
   <p class="sub">La señalética orienta, pero faltó atención visible durante la visita</p>
@@ -182,22 +261,25 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 7 · Rasgos icónicos -->
-<section class="slide dark">
+<section class="slide dark" data-entra="obturador">
   <p class="eyebrow">Rasgos icónicos</p>
   <h2>Un paisaje que identifica al parque</h2>
   <p class="sub">El Rukapillán nevado, roca volcánica y lagos en el horizonte</p>
-  <figure class="card pol" style="left:59px;top:208px;width:552px;height:420px"><img src="assets/fotos/volcán-nieve.jpg" alt="Volcán Villarrica cubierto de nieve tras los árboles"></figure>
+  <figure class="card pol" data-portal style="left:59px;top:208px;width:552px;height:420px"><img src="assets/fotos/volcán-nieve.jpg" alt="Volcán Villarrica cubierto de nieve tras los árboles"></figure>
   <figure class="card pol" style="left:642px;top:208px;width:560px;height:420px"><img src="assets/fotos/vista-lagos.jpg" alt="Vista desde la ladera hacia los lagos"></figure>
   <p class="pg">07</p>
 </section>
 
 <!-- 8 · Ruta -->
-<section class="slide">
+<section class="slide terrain" data-entra="buceo" data-vista="ruta" style="--snap:url('assets/vistas/ruta.jpg')">
+  <div class="tag" data-geo="-72.0086111,-39.4319444"><span>Estacionamiento</span></div>
+  <div class="tag lugar" data-geo="-71.9777778,-39.4322222"><span>Mirador</span></div>
+  <div class="tag cima" data-geo="-71.93917,-39.42"><span>Volcán Villarrica<b>2.847 m</b></span></div>
+  <div class="cabeza"></div>
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Ruta al Mirador del Glaciar Voipir</h2>
   <p class="sub">Del estacionamiento al mirador, según el trazado publicado por Andeshandbook</p>
-  <figure class="card pol" style="left:58px;top:204px;width:426px;height:426px"><img src="assets/fotos/trazado-andeshandbook.jpg" alt="Trazado de la ruta sobre un mapa de relieve"></figure>
-  <div class="stack" style="left:560px;top:212px;width:640px">
+  <div class="card pin stack" style="left:904px;top:204px;width:299px">
     <p class="figure">3,59 km</p><p>Distancia de ida</p>
     <p class="figure">2 horas</p><p>Duración de ida</p>
     <p class="figure rust">Fácil</p><p>Dificultad publicada; la nieve y la ladera pueden aumentarla.</p>
@@ -206,24 +288,22 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 9 · Puntos registrados -->
-<section class="slide">
+<section class="slide terrain" data-vista="puntos" data-pasos="3" style="--snap:url('assets/vistas/puntos.jpg')">
+  <div class="tag pin" data-geo="-72.0086111,-39.4319444,240"><i></i><span><b class="figure">1.060 m</b>Estacionamiento<small>−39,4319444 / −72,0086111</small></span></div>
+  <div class="tag pin" data-geo="-71.9961111,-39.4352778,240"><i></i><span><b class="figure">1.240 m</b>Parada cerca de la garita<small>−39,4352778 / −71,9961111</small></span></div>
+  <div class="tag pin" data-geo="-71.9777778,-39.4322222,240"><i></i><span><b class="figure">1.510 m</b>Mirador<small>−39,4322222 / −71,9777778</small></span></div>
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Tres puntos registrados en terreno</h2>
-  <p class="sub">Altitudes de la brújula del teléfono, sin GPS continuo; el perfil no tiene escala horizontal</p>
-  <div class="card pin stack reg" style="left:59px;top:200px;width:367px;height:172px"><p class="figure">1.060 m</p><h3>Estacionamiento</h3><p>−39,4319444 / −72,0086111</p></div>
-  <div class="card pin stack reg" style="left:451px;top:200px;width:367px;height:172px"><p class="figure">1.240 m</p><h3>Parada cerca de la garita</h3><p>−39,4352778 / −71,9961111</p></div>
-  <div class="card pin stack reg" style="left:843px;top:200px;width:367px;height:172px"><p class="figure rust">1.510 m</p><h3>Mirador</h3><p>−39,4322222 / −71,9777778</p></div>
-  <svg style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
-    <polygon points="242,539 634,483 1027,402 1027,560 242,560" fill="#bfd2e4"/>
-    <polyline points="242,537 634,483 1026,402" fill="none" stroke="#b4532a" stroke-width="5" stroke-linejoin="round"/>
-    <circle cx="242" cy="537" r="9" fill="#b4532a"/><circle cx="634" cy="483" r="9" fill="#b4532a"/><circle cx="1026" cy="402" r="9" fill="#b4532a"/>
-  </svg>
+  <p class="sub">Altitudes de la brújula del teléfono, sin GPS continuo, sobre el trazado de Andeshandbook</p>
+  <figure class="card pol foto-punto" style="left:842px;top:196px;width:360px;height:318px"><img src="assets/fotos/parque-lava.jpg" alt="Colada de lava y bosque al inicio del sendero"><figcaption>Cerca del estacionamiento, 10:42</figcaption></figure>
+  <figure class="card pol foto-punto" style="left:842px;top:196px;width:360px;height:318px"><img src="assets/fotos/ingreso-parque.jpg" alt="Letrero de bienvenida al Parque Nacional Villarrica"><figcaption>Ingreso al parque, 11:07</figcaption></figure>
+  <figure class="card pol foto-punto" style="left:842px;top:196px;width:360px;height:318px"><img src="assets/fotos/grupo-mirador-volcán.jpg" alt="El grupo junto al letrero del mirador, con el volcán nevado detrás"><figcaption>Mirador, 14:46</figcaption></figure>
   <div class="band" style="left:716px;top:578px;width:486px;height:71px"><p class="figure">+450 m</p><p>Diferencia entre la primera y la última altitud.</p></div>
   <p class="pg">09</p>
 </section>
 
 <!-- 10 · Evidencias -->
-<section class="slide">
+<section class="slide" data-entra="brújula">
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Evidencias del recorrido</h2>
   <p class="sub">Capturas de la brújula en los tres puntos y rasgos volcánicos del camino</p>
@@ -236,7 +316,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 11 · Otras rutas -->
-<section class="slide">
+<section class="slide" data-entra="estratos">
   <p class="eyebrow">Rutas de trekking</p>
   <h2>Otras rutas del sector</h2>
   <p class="sub">Caminos que parten del mismo cruce y que el grupo no recorrió</p>
@@ -251,7 +331,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 12 · Caminata interpretativa -->
-<section class="slide">
+<section class="slide" data-entra="viento">
   <p class="eyebrow">Potencial ecoturístico</p>
   <h2>Una caminata interpretativa</h2>
   <p class="sub">Tres paradas para reconocer la naturaleza y aprender durante el recorrido</p>
@@ -265,7 +345,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 13 · Conservación -->
-<section class="slide">
+<section class="slide" data-entra="grieta">
   <p class="eyebrow">Conservación y amenazas</p>
   <h2>Conservar el sendero y mejorar la visita</h2>
   <p class="sub">El sector mantiene bosque nativo y señalización</p>
@@ -277,7 +357,7 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 14 · Reflexión final -->
-<section class="slide dark">
+<section class="slide dark" data-entra="ocaso">
   <div class="bleed" style="left:683px;width:597px"><img src="assets/fotos/grupo-selfie.jpg" alt="Selfie del grupo frente al letrero del Mirador Glaciar Voipir" style="left:-4px;top:-87px;width:605px;height:807px;transform:scaleX(-1)"></div>
   <div class="gold" style="left:675px"></div>
   <p class="eyebrow">Reflexión final</p>
@@ -288,14 +368,28 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 <!-- 15 · Cierre -->
-<section class="slide dark">
-  <img class="collage" src="assets/fotos/collage-cierre.jpg" alt="Collage de fotografías de la salida">
+<section class="slide dark" data-entra="hundir" aria-label="Collage de fotografías de la salida">
+  <img class="pieza" src="assets/collage/pieza-01.webp" alt="" style="left:628.7px;top:26.7px;width:514.7px;height:524.0px">
+  <img class="pieza" src="assets/collage/pieza-02.webp" alt="" style="left:683.3px;top:234.7px;width:524.0px;height:485.3px">
+  <img class="pieza" src="assets/collage/pieza-03.webp" alt="" style="left:33.3px;top:6.0px;width:564.7px;height:570.0px">
+  <img class="pieza" src="assets/collage/pieza-04.webp" alt="" style="left:373.3px;top:52.0px;width:455.3px;height:469.3px">
+  <img class="pieza" src="assets/collage/pieza-05.webp" alt="" style="left:22.7px;top:197.3px;width:512.7px;height:522.7px">
+  <img class="pieza" src="assets/collage/pieza-06.webp" alt="" style="left:671.3px;top:154.0px;width:306.7px;height:314.7px">
+  <img class="pieza" src="assets/collage/pieza-07.webp" alt="" style="left:286.0px;top:112.7px;width:196.7px;height:200.7px">
+  <img class="pieza" src="assets/collage/pieza-08.webp" alt="" style="left:514.7px;top:376.7px;width:306.7px;height:314.7px">
+  <img class="pieza" src="assets/collage/pieza-09.webp" alt="" style="left:354.0px;top:306.0px;width:306.7px;height:314.7px">
+  <img class="pieza" src="assets/collage/pieza-10.webp" alt="" style="left:1018.0px;top:159.3px;width:248.7px;height:255.3px">
+  <img class="pieza" src="assets/collage/pieza-11.webp" alt="" style="left:410.0px;top:504.0px;width:196.7px;height:201.3px">
+  <img class="pieza" src="assets/collage/pieza-12.webp" alt="" style="left:1060.7px;top:457.3px;width:197.3px;height:201.3px">
+  <img class="pieza" src="assets/collage/pieza-13.webp" alt="" style="left:20.7px;top:426.7px;width:196.7px;height:201.3px">
+  <img class="pieza" src="assets/collage/pieza-14.webp" alt="" style="left:848.0px;top:606.7px;width:196.7px;height:113.3px">
+  <img class="pieza" src="assets/collage/pieza-15.webp" alt="" style="left:12.0px;top:188.0px;width:167.3px;height:171.3px">
   <figure class="card pol" style="left:606px;top:452px;width:336px;height:209px;transform:rotate(-3deg)"><img src="assets/fotos/grupo-descanso.jpg" alt="El grupo descansa tendido sobre la ladera volcánica"></figure>
   <div class="card pin thanks"><p>Muchas gracias<br>por su atención</p></div>
 </section>
 
 <!-- 16 · Referencias -->
-<section class="slide">
+<section class="slide" data-entra="mesa">
   <p class="eyebrow">Referencias</p>
   <h2>Fuentes consultadas</h2>
   <ul class="refs" style="left:58px;top:160px;width:1146px">
@@ -312,33 +406,655 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 </section>
 
 </main>
+<script src="assets/terreno-datos.js"></script>
+<script src="assets/terreno.js"></script>
 <script>
 const deck = document.getElementById('deck');
 const slides = [...deck.querySelectorAll('.slide')];
 const N = slides.length;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function fit() { deck.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720)); }
-addEventListener('resize', fit);
-fit();
-
-let cur = 0;
-function show(n) {
-  cur = Math.max(0, Math.min(N - 1, n));
-  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
-  history.replaceState(null, '', '#' + (cur + 1));
+// ---------- Curvas ----------
+// Resorte muestreado como easing linear(): las tarjetas caen y se asientan con un rebote leve.
+function resorte(k = 190, c = 17) {
+  let x = 0, v = 0; const pts = [];
+  for (let i = 0; i <= 90; i++) { pts.push(+x.toFixed(4)); for (let s = 0; s < 4; s++) { v += (k * (1 - x) - c * v) / 240; x += v / 240; } }
+  return `linear(${pts.join(',')})`;
 }
-const start = parseInt(location.hash.slice(1), 10);
-show(Number.isFinite(start) ? start - 1 : 0);
+const RESORTE = CSS.supports('animation-timing-function', 'linear(0, 1)') ? resorte() : 'cubic-bezier(.34, 1.4, .5, 1)';
+const SALIDA = 'cubic-bezier(.16, 1, .3, 1)';
+const BALANCEO = 'cubic-bezier(.65, 0, .35, 1)';
+
+// ---------- Escala ----------
+let k = 1;
+function fit() {
+  k = Math.min(innerWidth / 1280, innerHeight / 720);
+  deck.style.setProperty('--k', k);
+  const f = Math.min(k * (devicePixelRatio || 1), 2560 / 1280);
+  escena?.ajustar(Math.round(1280 * f), Math.round(720 * f));
+}
+
+// ---------- Relieve ----------
+// Vistas de cámara: objetivo, distancia (m), azimut (0 = desde el sur), elevación, campo visual y oscilación (amplitud del balanceo lento, en grados).
+const VISTAS = {
+  parque: { lon: -71.96, lat: -39.43, alt: 500, dist: 40000, az: -28, el: 42, sol: 335, oscila: 3 },
+  ruta: { lon: -71.985, lat: -39.432, alt: 2300, dist: 9000, az: -78, el: 10, fov: 40, borde: 0, sol: 35, oscila: 1.2 },
+  puntos: { lon: -71.992, lat: -39.427, alt: 1420, dist: 5200, az: -4, el: 27, borde: 0, sol: 305, oscila: 5 },
+};
+// Cada vista tiene su llegada desde una diapositiva plana: el parque baja en espiral desde la órbita,
+// la ruta cae desde la cumbre del volcán (tras atravesar la foto de la diapositiva 7) y los puntos llegan en picada.
+const LLEGADAS = {
+  parque: { desde: { lon: -72.02, lat: -39.40, alt: 600, dist: 150000, az: 160, el: 74, sol: 330, oscila: 0 }, ms: 3800, curva: 'picada' },
+  ruta: { desde: { lon: -71.94, lat: -39.42, alt: 2800, dist: 16000, az: 20, el: 82, fov: 40, borde: 0, sol: 35, oscila: 0 }, ms: 3600 },
+  puntos: { desde: { lon: -71.992, lat: -39.427, alt: 1420, dist: 15000, az: 130, el: 62, borde: 0, sol: 305 }, ms: 3000, curva: 'picada' },
+};
+// Momento del buceo en que la niebla tapa la foto y el relieve empieza a bajar desde la cumbre.
+const BUCEO = 1350;
+// Recorrido de la diapositiva 9: la cámara se acerca a cada punto y lo deja abajo a la izquierda, con la derecha libre para su foto.
+// El objetivo se corre `derecha` y `adelante` metros desde el punto, medidos desde la cámara.
+function acercar([lon, lat, alt], az, derecha = 520, adelante = 460) {
+  const a = az * Math.PI / 180, este = Math.cos(a) * derecha - Math.sin(a) * adelante, norte = Math.sin(a) * derecha + Math.cos(a) * adelante;
+  return { lon: lon + este / (111320 * Math.cos(lat * Math.PI / 180)), lat: lat + norte / 111320, alt, dist: 2400, az, el: 38, borde: 0, sol: 305, oscila: 2 };
+}
+const CERCA = [acercar([-72.0086111, -39.4319444, 1060], -22), acercar([-71.9961111, -39.4352778, 1240], 2), acercar([-71.9777778, -39.4322222, 1510], 24, 400)];
+const lienzo = document.createElement('canvas');
+lienzo.className = 'relieve';
+let escena = null;
+try { escena = window.Terreno?.crear(lienzo) ?? null; } catch (e) { console.error(e); }
+document.documentElement.classList.add(escena ? 'webgl' : 'no-webgl');
+if (escena) deck.prepend(lienzo);
+fit();
+addEventListener('resize', fit);
+
+// Mueve la cámara a la vista de la diapositiva que entra; el lienzo lo muestran y ocultan las transiciones.
+// `retraso` espera a que la transición destape el lienzo antes de iniciar el vuelo.
+let vistaActual = null;
+function relieve(next, dir, retraso = 0) {
+  const vista = next.dataset.vista;
+  if (!escena || !vista) return;
+  const tags = [...next.querySelectorAll('.tag')];
+  escena.etiquetar(tags, next.querySelector('.cabeza'));
+  escena.activar(true);
+  const venia = vistaActual;
+  vistaActual = vista;
+  if (quieto) { escena.ir(VISTAS[vista]); escena.trazar(vista === 'parque' ? 0 : 1); return; }
+  const { desde, ms, curva } = LLEGADAS[vista];
+  if (venia) escena.ir(VISTAS[vista], 2600, { arco: .22 });
+  else {
+    escena.ir(desde);
+    const volar = () => escena.ir(VISTAS[vista], ms, { curva });
+    if (retraso) setTimeout(() => vistaActual === vista && volar(), retraso); else volar();
+  }
+  const tiempo = venia ? 2600 : ms;
+  if (vista === 'parque') escena.trazar(0);
+  else if (vista === 'ruta' && dir > 0) { escena.trazar(0); setTimeout(() => vistaActual === 'ruta' && escena.trazar(1, 3400), retraso + tiempo * .55); }
+  else escena.trazar(1);
+  const llegada = retraso + tiempo * .62;
+  tags.forEach((t, i) => {
+    t.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 600, delay: llegada + i * 160, easing: RESORTE, fill: 'backwards' });
+    t.querySelectorAll('.figure').forEach((f) => contar(f, llegada + i * 160 + 150));
+  });
+}
+// El lienzo acompaña a la diapositiva del relieve; al quedar en una diapositiva plana se oculta y deja de dibujar.
+function asomarLienzo(delay = 0, duration = 0) {
+  if (!escena) return;
+  lienzo.getAnimations().forEach((a) => a.cancel());
+  lienzo.style.opacity = 1;
+  if (duration) lienzo.animate([{ opacity: 0 }, { opacity: 1 }], { duration, delay, easing: 'ease-out', fill: 'backwards' });
+}
+function apagarRelieve() {
+  if (!escena || slides[cur]?.dataset.vista) return;
+  lienzo.style.opacity = 0; lienzo.style.zIndex = ''; vistaActual = null;
+  escena.activar(false);
+}
+const conRelieve = (s) => (s.dataset.vista && escena ? [s, lienzo] : [s]);
+
+// ---------- Cifras ----------
+// Cuenta hasta el valor escrito; un año cuenta hacia atrás desde hoy.
+function contar(el, delay) {
+  const txt = el.dataset.txt ??= el.textContent;
+  const m = txt.match(/^([+]?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/s);
+  if (!m) return;
+  const [, signo, ent, dec = '', resto] = m;
+  const fin = parseFloat(ent.replace(/\./g, '') + (dec ? '.' + dec : ''));
+  const esFecha = !ent.includes('.') && !dec && fin >= 1800 && fin <= 2100;
+  const ini = esFecha ? new Date().getFullYear() : 0;
+  const fmt = (v) => {
+    let [e, d] = v.toFixed(dec.length).split('.');
+    if (!esFecha) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return signo + e + (d ? ',' + d : '') + resto;
+  };
+  const dur = 1500, t0 = performance.now() + delay, id = (el._cuenta = {});
+  el.textContent = fmt(ini);
+  const paso = (now) => {
+    if (el._cuenta !== id) return;
+    const t = Math.min(Math.max((now - t0) / dur, 0), 1);
+    el.textContent = t >= 1 ? txt : fmt(ini + (fin - ini) * (1 - Math.pow(1 - t, 4)));
+    if (t < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+
+// ---------- Coreografía de entrada ----------
+// Separa el texto de un título en palabras (una sola vez) para que entren por separado.
+function palabras(el) {
+  if (!el.dataset.palabras) {
+    el.dataset.palabras = 1;
+    const textos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) textos.push(w.currentNode);
+    for (const nodo of textos) {
+      const frag = document.createDocumentFragment();
+      for (const p of nodo.textContent.split(/(\s+)/)) {
+        if (!p.trim()) { frag.append(p); continue; }
+        const span = document.createElement('span'); span.className = 'w'; span.textContent = p; frag.append(span);
+      }
+      nodo.replaceWith(frag);
+    }
+  }
+  return el.querySelectorAll('.w');
+}
+
+// Una polaroid cae sobre la diapositiva y su cinta se estira y se asienta torcida, como pegada a mano.
+function posarFoto(el, t) {
+  const o = { fill: 'backwards', easing: RESORTE, delay: t };
+  el.animate([{ opacity: 0, translate: '0 -60px', rotate: 'x 48deg', scale: 1.1 }, { opacity: 1, translate: '0 0', rotate: 'x 0deg', scale: 1 }], { ...o, duration: 1150 });
+  el.animate([{ scale: '.1 1', rotate: '-14deg', opacity: 0 }, { scale: '1 1', rotate: '0deg', opacity: 1 }], { ...o, duration: 520, delay: t + 520, pseudoElement: '::before' });
+}
+
+// Cada tipo de elemento entra a su manera; el orden del HTML marca la secuencia.
+function entrada(s, base) {
+  let t = base;
+  const anim = (el, kf, o) => el.animate(kf, { fill: 'backwards', easing: SALIDA, ...o, delay: o.delay });
+  const subir = (el, d, dist = 26, dur = 750) => anim(el, [{ opacity: 0, translate: `0 ${dist}px` }, { opacity: 1, translate: '0 0' }], { duration: dur, delay: d });
+  const hijos = (el, d, paso = 80) => [...el.children].forEach((c, i) => subir(c, d + i * paso, 18, 650));
+  const piezas = s.querySelectorAll('.pieza');
+  for (const el of s.children) {
+    if (el.matches('.tag, .cabeza, .foto-punto')) continue;
+    if (el.matches('.eyebrow')) { anim(el, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: 800, delay: base + 700, easing: BALANCEO }); continue; }
+    if (el.matches('.pg')) { anim(el, [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 700, delay: base + 1100 }); continue; }
+    if (el.matches('.cover-photo')) {
+      el.style.scale = el.style.translate = '';
+      anim(el, [{ opacity: 0, scale: 1.16 }, { opacity: 1, scale: 1 }], { duration: 3200, delay: base, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      // Respiración lenta de la foto mientras la portada está en pantalla.
+      if (!quieto) el.animate([{ scale: 1, translate: '0 0' }, { scale: 1.06, translate: '-14px -8px' }], { duration: 18000, delay: base + 3200, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      continue;
+    }
+    if (el.matches('.pieza')) {
+      // El collage se arma polaroid por polaroid, de la más profunda a la de encima, con un golpe seco de resorte.
+      const i = [...piezas].indexOf(el), giro = ((i * 37) % 17) - 8;
+      anim(el, [{ opacity: 0, scale: 1.45, rotate: `${giro}deg`, translate: `${((i * 53) % 41) - 20}px -30px` }, { opacity: 1, scale: 1, rotate: '0deg', translate: '0 0' }], { duration: 560, delay: base + i * 85, easing: RESORTE });
+      t = base + piezas.length * 85 + 250;
+      continue;
+    }
+    if (el.matches('.bleed')) {
+      anim(el, [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1300, delay: base + 200, easing: BALANCEO });
+      anim(el.firstElementChild, [{ scale: 1.2 }, { scale: 1 }], { duration: 2600, delay: base + 200 });
+      continue;
+    }
+    if (el.matches('.gold')) { anim(el, [{ scale: '1 0' }, { scale: '1 1' }], { duration: 1100, delay: base + 500, easing: BALANCEO }); continue; }
+    if (el.matches('.hand')) { anim(el, [{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -4% -20% 0)' }], { duration: 1300, delay: t + 100, easing: 'cubic-bezier(.45, 0, .25, 1)' }); t += 350; continue; }
+    if (el.matches('h1, h2')) {
+      // Las palabras giran desde su línea de base, una tras otra.
+      palabras(el).forEach((w, i) => anim(w, [{ opacity: 0, translate: '0 .55em', rotate: 'x -80deg' }, { opacity: 1, translate: '0 0', rotate: 'x 0deg' }], { duration: 900, delay: t + i * 60 }));
+      t += 160; continue;
+    }
+    if (el.matches('figure.pol')) { posarFoto(el, t); t += 130; continue; }
+    if (el.matches('.card.pin')) {
+      anim(el, [{ opacity: 0, translate: '0 50px', rotate: 'x -34deg' }, { opacity: 1, translate: '0 0', rotate: 'x 0deg' }], { duration: 1150, delay: t, easing: RESORTE });
+      anim(el, [{ scale: 0, translate: '0 -18px' }, { scale: 1, translate: '0 0' }], { duration: 600, delay: t + 480, easing: RESORTE, pseudoElement: '::before' });
+      if (el.matches('.stack')) hijos(el, t + 260, 70);
+      t += 150; continue;
+    }
+    if (el.matches('.band')) { anim(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, delay: t, easing: BALANCEO }); hijos(el, t + 420, 120); t += 150; continue; }
+    if (el.matches('.stack, .steps, .refs')) { hijos(el, t, el.matches('.refs') ? 70 : 90); t += 140; continue; }
+    subir(el, t); t += 110;
+  }
+  // Las cifras de las etiquetas del relieve cuentan al aparecer su etiqueta (ver relieve()).
+  if (!quieto) s.querySelectorAll('.figure').forEach((f) => f.closest('.tag') || contar(f, 300 + base));
+}
+
+// ---------- Transiciones ----------
+// Cada diapositiva declara en data-entra cómo llega hacia adelante, sin repetir ninguna; al retroceder, la película se rebobina.
+// Una transición recibe (prev, next, dir), registra sus animaciones con alTerminar() y devuelve cuándo empieza la entrada.
+let vuelo = [], pendientes = [];
+function alTerminar(animaciones, fn) {
+  vuelo.push(...animaciones); pendientes.push(fn);
+  Promise.all(animaciones.map((a) => a.finished)).then(() => {
+    const i = pendientes.indexOf(fn);
+    if (i >= 0) { pendientes.splice(i, 1); fn(); }
+  }, () => {});
+}
+// Una transición nueva cierra la anterior al instante, con su limpieza.
+function cerrarVuelo() {
+  const v = vuelo; vuelo = [];
+  v.forEach((a) => a.cancel());
+  pendientes.splice(0).forEach((fn) => fn());
+}
+function soltar(prev) {
+  if (slides[cur] !== prev) prev.classList.remove('on');
+  prev.style.zIndex = ''; prev.style.transformOrigin = '';
+  apagarRelieve();
+}
+function capa(clase, html = '') {
+  const c = document.createElement('div');
+  c.className = 'capa-tr ' + clase; c.innerHTML = html;
+  deck.append(c);
+  return c;
+}
+// Contorno orgánico (como una curva de nivel) de radio r alrededor de (cx, cy); `fase` lo hace ondular.
+function contorno(cx, cy, r, fase, n = 60) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = r * (1 + .11 * Math.sin(3 * a + fase) + .06 * Math.sin(5 * a - fase * 1.3) + .035 * Math.sin(9 * a + fase * 2));
+    pts.push([cx + Math.cos(a) * k, cy + Math.sin(a) * k].map((v) => v.toFixed(1)));
+  }
+  return pts;
+}
+function centro(s) {
+  const el = s.querySelector('figure.pol, .card');
+  return el && !s.dataset.vista ? [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2] : [760, 420];
+}
+
+// Azar repetible: cada transición dibuja siempre las mismas formas.
+const azar = (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const copiar = (s) => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('on'); return c; };
+
+const TRANSICIONES = {
+  // Unas huellas cruzan la portada y el sendero se ensancha hasta volverse la hoja de la diapositiva siguiente.
+  sendero(prev, next) {
+    const d = 'M -80 650 C 160 730, 290 430, 520 480 S 770 660, 910 440 S 1090 110, 1370 150';
+    const fondo = getComputedStyle(next).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? '';
+    const c = capa('sendero', `<svg viewBox="0 0 1280 720" width="1280" height="720"><defs><pattern id="hoja-sendero" patternUnits="userSpaceOnUse" width="1280" height="720"><rect width="1280" height="720" fill="#dce6ef"/><image href="${fondo}" width="1280" height="720" preserveAspectRatio="none"/></pattern></defs><path d="${d}" fill="none" stroke="url(#hoja-sendero)" stroke-linecap="round"/><g fill="var(--rust)"></g></svg>`);
+    const camino = c.querySelector('path'), huellas = c.querySelector('g'), L = camino.getTotalLength(), pasos = 24;
+    const animaciones = [];
+    for (let i = 0; i < pasos; i++) {
+      const s = 60 + (i / pasos) * (L - 120), p = camino.getPointAtLength(s), q = camino.getPointAtLength(s + 2);
+      const a = Math.atan2(q.y - p.y, q.x - p.x), lado = i % 2 ? 11 : -11;
+      const pie = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      pie.setAttribute('transform', `translate(${(p.x - Math.sin(a) * lado).toFixed(1)} ${(p.y + Math.cos(a) * lado).toFixed(1)}) rotate(${(a * 180 / Math.PI + 90).toFixed(1)})`);
+      pie.innerHTML = '<ellipse cy="-5" rx="5.5" ry="8.5"/><ellipse cy="9" rx="4.5" ry="4.6"/>';
+      huellas.append(pie);
+      animaciones.push(pie.animate([{ opacity: 0 }, { opacity: .9 }], { duration: 120, delay: 60 + i * 42, fill: 'both' }));
+    }
+    camino.style.strokeDasharray = `${L} ${L}`;
+    animaciones.push(camino.animate([{ strokeDashoffset: L, strokeWidth: 44 }, { offset: .56, strokeDashoffset: 0, strokeWidth: 44, easing: 'cubic-bezier(.55, 0, .2, 1)' }, { strokeDashoffset: 0, strokeWidth: 1800 }], { duration: 1850, fill: 'forwards' }));
+    animaciones.push(huellas.animate([{ opacity: 1 }, { offset: .7, opacity: 1 }, { opacity: 0 }], { duration: 1850, fill: 'forwards' }));
+    prev.style.zIndex = 3;
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 1600;
+  },
+  // La siguiente se revela desde un punto con un borde de curva de nivel, seguido por otras curvas que se expanden.
+  curvas(prev, next) {
+    const [cx, cy] = centro(next), pasos = 7, R = 1750;
+    const forma = (r, f) => contorno(cx, cy, r, f).map((p) => p.join('px ') + 'px').join(', ');
+    const clip = [...Array(pasos)].map((_, k) => ({ clipPath: `polygon(${forma(R * (k / (pasos - 1)) ** 1.15, k * .55)})` }));
+    const o = { duration: 1400, easing: 'cubic-bezier(.65, 0, .35, 1)' };
+    if (next.dataset.vista && escena) { asomarLienzo(); lienzo.style.zIndex = 2; }
+    const animaciones = conRelieve(next).map((el) => el.animate(clip, o));
+    next.style.zIndex = 3;
+    const anillos = [26, 58, 96, 140];
+    const svg = capa('curvas', `<svg viewBox="0 0 1280 720" width="1280" height="720">${anillos.map((_, i) => `<path fill="none" stroke="${i ? 'var(--ink)' : 'var(--rust)'}" stroke-width="${i ? 1.4 : 2.6}" stroke-opacity="${i ? .55 - i * .1 : 1}"/>`).join('')}</svg>`);
+    svg.style.zIndex = 4;
+    svg.querySelectorAll('path').forEach((p, i) => {
+      const d = [...Array(pasos)].map((_, k) => ({ d: `path("M ${contorno(cx, cy, R * (k / (pasos - 1)) ** 1.15 + anillos[i], k * .55).map((q) => q.join(' ')).join(' L ')} Z")` }));
+      animaciones.push(p.animate(d, o));
+    });
+    animaciones.push(svg.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], o));
+    alTerminar(animaciones, () => { svg.remove(); next.style.zIndex = ''; lienzo.style.zIndex = ''; soltar(prev); });
+    return 520;
+  },
+  // Tres planos de araucarias y coigües suben por delante del relieve; al pasar, dejan la diapositiva siguiente.
+  bosque(prev, next) {
+    const c = capa('bosque'), animaciones = [];
+    // [color, duración, retraso]: el plano lejano entra primero y sale último; el cercano lo adelanta.
+    [['#8aa3bc', 2100, 0], ['#3d5a78', 1750, 150], ['#14263a', 1350, 280]].forEach(([color, tiempo, retraso], k) => {
+      let d = '';
+      for (let x = -30, i = 0; x < 1330; i++) {
+        const h = 150 + azar(i, k + 1) * 220, ancho = 34 + azar(i, k + 7) * 46, base = 380, top = base - h;
+        if (azar(i, k + 3) > .4) {
+          d += `M${x - 3} ${base}V${top + 18}H${x + 3}V${base}Z`;
+          d += `M${x - ancho} ${top + 26}Q${x} ${top - 22} ${x + ancho} ${top + 26}Q${x} ${top + 8} ${x - ancho} ${top + 26}Z`;
+          d += `M${x - ancho * .7} ${top + 60}Q${x} ${top + 22} ${x + ancho * .7} ${top + 60}Q${x} ${top + 46} ${x - ancho * .7} ${top + 60}Z`;
+        } else {
+          // Coigüe: copa de tres masas que se superponen.
+          const r = ancho * .55, cima = base - h * .75, bola = (cx, cy, rr) => `M${cx - rr} ${cy}a${rr} ${rr} 0 1 0 ${2 * rr} 0a${rr} ${rr} 0 1 0 ${-2 * rr} 0Z`;
+          d += `M${x - 4} ${base}V${cima + r}H${x + 4}V${base}Z` + bola(x, cima + r * .2, r) + bola(x - r * .8, cima + r * 1.1, r * .8) + bola(x + r * .85, cima + r, r * .85);
+        }
+        x += ancho * (.8 + azar(i, k + 11));
+      }
+      // Debajo, el sotobosque: el plano termina en un borde de helechos.
+      d += 'M0 360H1280V1400';
+      for (let x = 1280, i = 0; x >= 0; x -= 32, i++) d += `L${x} ${1400 + (i % 2 ? 0 : 24 + azar(i, k + 5) * 36)}`;
+      d += 'Z';
+      c.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 1280 1480" width="1280" height="1480"><path d="${d}" fill="${color}"/></svg>`);
+      animaciones.push(c.lastElementChild.animate([{ translate: '0 740px' }, { translate: '0 -1480px' }], { duration: tiempo, delay: retraso, fill: 'both' }));
+    });
+    animaciones.push(...conRelieve(prev).map((el) => el.animate([{ visibility: 'visible' }, { visibility: 'hidden' }], { duration: 1, delay: 980, fill: 'forwards' })));
+    // El relieve saliente queda sobre el fondo opaco de la siguiente hasta que el bosque lo tapa.
+    prev.style.zIndex = 3; lienzo.style.zIndex = 2;
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 1150;
+  },
+  // Un proyector de archivo: la película se tiñe de sepia, salta al cuadro siguiente y este recupera el color.
+  proyector(prev, next) {
+    const salto = 756, D = 1300, tinte = 'sepia(.85) contrast(1.15) brightness(.9)';
+    const ys = [[0, 0], [.1, -18], [.18, 5], [.25, 0], [.84, -salto], [.9, -salto + 12], [1, -salto]];
+    const rollo = (dy, prop = 'translate', f = (y) => `0 ${y}px`) => ys.map(([offset, y]) => ({ offset, [prop]: f(y + dy), easing: offset === .25 ? 'cubic-bezier(.75, 0, .3, 1)' : 'ease-out' }));
+    const c = capa('proyector', '<i class="perforado"></i><i class="perforado der"></i><i class="rayas"></i><i class="parpadeo"></i>');
+    const animaciones = [prev.animate(rollo(0), { duration: D, fill: 'forwards' }), next.animate(rollo(salto), { duration: D })];
+    animaciones.push(prev.animate([{ filter: 'sepia(0) contrast(1) brightness(1)' }, { offset: .22, filter: tinte }, { filter: tinte }], { duration: D, fill: 'forwards' }));
+    animaciones.push(next.animate([{ filter: tinte }, { offset: .45, filter: tinte }, { filter: 'sepia(0) contrast(1) brightness(1)' }], { duration: D + 1300, easing: 'ease-in' }));
+    c.querySelectorAll('.perforado').forEach((p) => animaciones.push(p.animate(rollo(0, 'backgroundPosition', (y) => `center ${y}px`), { duration: D, fill: 'forwards' })));
+    animaciones.push(c.querySelector('.rayas').animate([0, 140, -90, 260, 40, -200, 90].map((x) => ({ translate: `${x}px 0`, easing: 'steps(1)' })), { duration: D, fill: 'forwards' }));
+    animaciones.push(c.querySelector('.parpadeo').animate([0, .9, .6, 1, .7, .95, .65, .9, .75, 0].map((opacity) => ({ opacity, easing: 'steps(1)' })), { duration: D + 300 }));
+    animaciones.push(c.animate([{ opacity: 0 }, { offset: .08, opacity: 1 }, { offset: .85, opacity: 1 }, { opacity: 0 }], { duration: D + 300, fill: 'forwards' }));
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 900;
+  },
+  // La siguiente cae colgada de una cuerda, como un letrero del sendero, y se balancea hasta quedar quieta.
+  letrero(prev, next) {
+    const c = capa('letrero', '<div class="colgante"><svg viewBox="0 -340 1280 344" width="1280" height="344"><path d="M210 0 L640 -300 L1070 0" fill="none" stroke="#6b5238" stroke-width="5" stroke-linejoin="round"/><circle cx="640" cy="-300" r="10" fill="var(--ink)"/><circle cx="210" cy="0" r="7" fill="var(--ink)"/><circle cx="1070" cy="0" r="7" fill="var(--ink)"/></svg></div>');
+    const oscilar = 'cubic-bezier(.45, 0, .55, 1)';
+    const kf = [
+      { translate: '0 -1080px', rotate: '-5deg', easing: 'cubic-bezier(.55, 0, 1, .45)' },
+      { offset: .36, translate: '0 0', rotate: '0deg', easing: 'cubic-bezier(.2, .6, .4, 1)' },
+      { offset: .46, translate: '0 -20px', rotate: '5.5deg', easing: oscilar },
+      { offset: .6, translate: '0 0', rotate: '-3.4deg', easing: oscilar },
+      { offset: .73, translate: '0 -4px', rotate: '1.9deg', easing: oscilar },
+      { offset: .86, translate: '0 0', rotate: '-.8deg', easing: oscilar },
+      { translate: '0 0', rotate: '0deg' },
+    ];
+    next.style.transformOrigin = '640px -300px'; next.style.zIndex = 3; next.classList.add('en-mesa');
+    const o = { duration: 2200 };
+    const animaciones = [next.animate(kf, o), c.firstElementChild.animate(kf, o)];
+    animaciones.push(prev.animate([{ filter: 'brightness(1)' }, { offset: .36, filter: 'brightness(.5)' }, { filter: 'brightness(.5)' }], { ...o, fill: 'forwards' }));
+    alTerminar(animaciones, () => { c.remove(); next.style.zIndex = ''; next.style.transformOrigin = ''; next.classList.remove('en-mesa'); soltar(prev); });
+    return 700;
+  },
+  // Una ola sube y se lleva los elementos de la diapositiva saliente hacia arriba, como hojas en el viento.
+  viento(prev, next) {
+    const borde = (y, f) => [...Array(17)].map((_, i) => [i * 80, (y + 34 * Math.sin(i * 80 / 170 + f) + 14 * Math.sin(i * 80 / 61 - f * 1.7)).toFixed(1)]);
+    const ola = (y, f) => `polygon(${borde(y, f).map(([x, yy]) => `${x}px ${yy}px`).join(', ')}, 1280px 800px, 0px 800px)`;
+    const linea = (y, f) => `path("M ${borde(y, f).map((q) => q.join(' ')).join(' L ')}")`;
+    const altura = (k) => 780 - (k / 5) * 880, o = { duration: 1150, delay: 120, easing: 'cubic-bezier(.6, 0, .25, 1)', fill: 'backwards' };
+    const animaciones = [next.animate([...Array(6)].map((_, k) => ({ clipPath: ola(altura(k), k * 1.1) })), o)];
+    next.style.zIndex = 3;
+    // El borde de la ola se dibuja como dos curvas de nivel que suben juntas.
+    const svg = capa('viento', '<svg viewBox="0 0 1280 720" width="1280" height="720"><path fill="none" stroke="var(--rust)" stroke-width="2.6"/><path fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-opacity=".45"/></svg>');
+    svg.style.zIndex = 4;
+    svg.querySelectorAll('path').forEach((p, i) => animaciones.push(p.animate([...Array(6)].map((_, k) => ({ d: linea(altura(k) + i * 22, k * 1.1) })), o)));
+    [...prev.children].forEach((el, i) => {
+      const lado = i % 2 ? 1 : -1;
+      animaciones.push(el.animate([{ opacity: 1, translate: '0 0', rotate: '0deg' }, { opacity: 0, translate: `${lado * (24 + (i * 29) % 70)}px ${-280 - (i * 47) % 160}px`, rotate: `${lado * (6 + (i * 13) % 18)}deg` }], { duration: 760, delay: i * 40, easing: 'cubic-bezier(.55, 0, .8, .45)', fill: 'forwards' }));
+    });
+    alTerminar(animaciones, () => { svg.remove(); next.style.zIndex = ''; soltar(prev); });
+    return 420;
+  },
+  // La cámara se eleva sobre una mesa donde las diapositivas están lado a lado, se desplaza y baja a la siguiente.
+  mesa(prev, next, dir) {
+    const plano = (x, giro) => `translate3d(${x}px, 40px, -1000px) rotateX(22deg) rotateZ(${giro}deg)`;
+    const paso = 1440 * dir, subir = 'cubic-bezier(.45, 0, .2, 1)', mover = 'cubic-bezier(.65, 0, .35, 1)';
+    const ida = [{ transform: 'none', easing: subir }, { offset: .3, transform: plano(0, -1.5 * dir), easing: mover }, { offset: .66, transform: plano(-paso, -3 * dir) }, { transform: plano(-paso, -3 * dir) }];
+    const llega = [{ transform: plano(paso, 2.5 * dir) }, { offset: .3, transform: plano(paso, 2.5 * dir), easing: mover }, { offset: .66, transform: plano(0, 1 * dir), easing: SALIDA }, { transform: 'none' }];
+    if (next.dataset.vista) asomarLienzo();
+    const o = { duration: 1700 };
+    const animaciones = [...conRelieve(prev).map((el) => el.animate(ida, o)), ...conRelieve(next).map((el) => el.animate(llega, o))];
+    prev.classList.add('en-mesa'); next.classList.add('en-mesa');
+    alTerminar(animaciones, () => { prev.classList.remove('en-mesa'); next.classList.remove('en-mesa'); soltar(prev); });
+    return 260;
+  },
+  // Un diafragma hexagonal se cierra sobre la diapositiva, destella y se abre en la siguiente, cuyas fotos se revelan como una polaroid.
+  obturador(prev, next) {
+    const iris = (r, giro) => {
+      const hex = [...Array(6)].map((_, i) => { const a = (i * 60 + giro) * Math.PI / 180; return `${(640 + Math.cos(a) * r).toFixed(1)}px ${(360 + Math.sin(a) * r).toFixed(1)}px`; });
+      return `polygon(evenodd, 0 0, 1280px 0, 1280px 720px, 0 720px, 0 0, ${hex.join(', ')}, ${hex[0]})`;
+    };
+    const negro = capa('iris'), luz = capa('destello');
+    const radios = [900, 560, 240, 0, 0, 260, 600, 900], o = { duration: 1150 };
+    const animaciones = [negro.animate(radios.map((r, k) => ({ clipPath: iris(r, k * 14), offset: [0, .14, .3, .42, .5, .64, .82, 1][k] })), { ...o, easing: 'cubic-bezier(.4, 0, .6, 1)' })];
+    animaciones.push(luz.animate([{ opacity: 0 }, { opacity: 0, offset: .46 }, { opacity: .85, offset: .5 }, { opacity: 0, offset: .78 }, { opacity: 0 }], o));
+    prev.style.zIndex = 3;
+    animaciones.push(prev.animate([{ visibility: 'visible' }, { visibility: 'hidden' }], { duration: 480, fill: 'forwards' }));
+    next.querySelectorAll('figure.pol img').forEach((img, i) => img.animate([{ filter: 'brightness(2.4) saturate(0) sepia(.6) contrast(.55)' }, { filter: 'brightness(1) saturate(1) sepia(0) contrast(1)' }], { duration: 2200, delay: 900 + i * 260, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'backwards' }));
+    alTerminar(animaciones, () => { negro.remove(); luz.remove(); soltar(prev); });
+    return 560;
+  },
+  // La cámara se lanza hacia la cumbre de la foto del volcán, atraviesa las nubes y sale sobre el relieve 3D.
+  buceo(prev, next, dir) {
+    const portal = prev.querySelector('[data-portal]');
+    if (!portal || !escena) return TRANSICIONES.mesa(prev, next, dir);
+    const img = portal.querySelector('img');
+    // Cumbre del volcán dentro de la foto.
+    const fx = portal.offsetLeft + img.offsetLeft + img.offsetWidth * .51, fy = portal.offsetTop + img.offsetTop + img.offsetHeight * .45;
+    prev.style.transformOrigin = `${fx}px ${fy}px`; prev.style.zIndex = 3;
+    const animaciones = [prev.animate([{ scale: 1 }, { offset: .28, scale: 1.16 }, { offset: .6, scale: 2.5 }, { offset: .82, scale: 6, opacity: 1 }, { scale: 18, opacity: 0 }], { duration: BUCEO + 150, fill: 'forwards' })];
+    // El resto de la diapositiva pasa por los costados de la cámara.
+    for (const el of prev.children) {
+      if (el === portal) continue;
+      const dx = el.offsetLeft + el.offsetWidth / 2 - fx, dy = el.offsetTop + el.offsetHeight / 2 - fy;
+      animaciones.push(el.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${dx * 1.3}px ${dy * 1.3}px` }], { duration: 800, easing: 'cubic-bezier(.55, 0, .85, .35)', fill: 'forwards' }));
+    }
+    const c = capa('nubes', '<i></i>'.repeat(11) + '<b></b>');
+    c.style.setProperty('--fx', fx + 'px'); c.style.setProperty('--fy', fy + 'px');
+    c.querySelectorAll('i').forEach((nube, i) => {
+      const a = (i / 11) * Math.PI * 2 + azar(i, 2) * .7, r = 140 + azar(i, 3) * 170;
+      nube.style.left = fx - 300 + 'px'; nube.style.top = fy - 190 + 'px';
+      animaciones.push(nube.animate([{ opacity: 0, transform: `translate(${Math.cos(a) * r * .15}px, ${Math.sin(a) * r * .15}px) scale(.2)` }, { offset: .45, opacity: .95 }, { opacity: 0, transform: `translate(${Math.cos(a) * r * 3.4}px, ${Math.sin(a) * r * 3.4}px) scale(3.6)` }], { duration: 1500, delay: 620 + i * 75, easing: 'cubic-bezier(.4, 0, .8, .6)', fill: 'backwards' }));
+    });
+    // Un blanco de niebla tapa el cambio de la foto al relieve, que ya está bajando desde la cumbre.
+    animaciones.push(c.querySelector('b').animate([{ opacity: 0 }, { offset: .42, opacity: 0 }, { offset: .6, opacity: .97 }, { offset: .68, opacity: .97 }, { opacity: 0 }], { duration: 2400 }));
+    asomarLienzo(BUCEO, 120);
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 1900;
+  },
+  // Dentro del relieve solo vuela la cámara y cambia lo que va encima.
+  relieve(prev, next) {
+    const animaciones = [prev.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-in', fill: 'forwards' })];
+    alTerminar(animaciones, () => soltar(prev));
+    return 300;
+  },
+  // Una brújula aparece sobre el relieve y el barrido de su aguja descubre la diapositiva siguiente.
+  'brújula'(prev, next) {
+    const cx = 640, cy = 360, R = 1500, rad = Math.PI / 180;
+    const barrido = (a) => `polygon(${cx}px ${cy}px, ${[...Array(25)].map((_, k) => { const t = (-90 + Math.min(a, k * 15)) * rad; return `${(cx + Math.cos(t) * R).toFixed(1)}px ${(cy + Math.sin(t) * R).toFixed(1)}px`; }).join(', ')})`;
+    const ritmo = 'cubic-bezier(.6, 0, .3, 1)';
+    const marcas = [...Array(72)].map((_, i) => { const a = i * 5 * rad, l = i % 9 === 0 ? 26 : i % 2 ? 8 : 15; return `<line x1="${(Math.sin(a) * 232).toFixed(1)}" y1="${(-Math.cos(a) * 232).toFixed(1)}" x2="${(Math.sin(a) * (232 - l)).toFixed(1)}" y2="${(-Math.cos(a) * (232 - l)).toFixed(1)}"/>`; }).join('');
+    const letras = [['N', 0], ['E', 90], ['S', 180], ['O', 270]].map(([t, a]) => `<text x="${(Math.sin(a * rad) * 182).toFixed(1)}" y="${(-Math.cos(a * rad) * 182 + 11).toFixed(1)}">${t}</text>`).join('');
+    const c = capa('rumbo', `<i class="radio"></i><svg class="rosa" viewBox="-260 -260 520 520" width="520" height="520"><circle r="240"/><circle r="150" class="fino"/><g>${marcas}</g>${letras}</svg><svg class="aguja" viewBox="-22 -170 44 340" width="44" height="340"><path d="M0 -165L18 0H-18Z" fill="var(--rust)"/><path d="M0 165L18 0H-18Z" fill="var(--ink)"/><circle r="7" fill="var(--paper)"/></svg>`);
+    next.style.zIndex = 3;
+    const animaciones = [next.animate([...Array(25)].map((_, k) => ({ clipPath: barrido(k * 15) })), { duration: 1350, delay: 300, easing: ritmo, fill: 'backwards' })];
+    animaciones.push(c.querySelector('.radio').animate([{ rotate: '0deg', opacity: 1 }, { offset: .85, opacity: 1 }, { rotate: '360deg', opacity: 0 }], { duration: 1350, delay: 300, easing: ritmo, fill: 'backwards' }));
+    animaciones.push(c.querySelector('.aguja').animate([
+      { rotate: '-70deg', opacity: 0, easing: SALIDA }, { offset: .15, rotate: '0deg', opacity: 1, easing: ritmo },
+      { offset: .825, rotate: '360deg', easing: 'ease-out' }, { offset: .885, rotate: '374deg', easing: 'ease-in-out' }, { offset: .945, rotate: '354deg', opacity: 1 }, { rotate: '360deg', opacity: 0 }], { duration: 2000 }));
+    animaciones.push(c.querySelector('.rosa').animate([{ opacity: 0, scale: .5, rotate: '-60deg', easing: SALIDA }, { offset: .15, opacity: 1, scale: 1, rotate: '0deg' }, { offset: .8, opacity: 1, scale: 1.04, rotate: '0deg', easing: 'ease-in' }, { opacity: 0, scale: 2.4, rotate: '24deg' }], { duration: 2000 }));
+    alTerminar(animaciones, () => { c.remove(); next.style.zIndex = ''; soltar(prev); });
+    return 900;
+  },
+  // La diapositiva se parte en estratos, como un corte geológico: se sacuden y se deslizan hacia los lados.
+  estratos(prev, next) {
+    const n = 6, c = capa('estratos'), animaciones = [];
+    const borde = (k) => k === 0 ? [[-40, -60], [1320, -60]] : k === n ? [[-40, 780], [1320, 780]]
+      : [...Array(18)].map((_, i) => [i * 80 - 40, 720 * k / n + 16 * Math.sin(i * .55 + k * 2.1) + 9 * Math.sin(i * 1.7 - k)]);
+    for (let k = 0; k < n; k++) {
+      const estrato = document.createElement('div'), copia = copiar(prev);
+      estrato.className = 'estrato';
+      copia.style.clipPath = `polygon(${[...borde(k), ...borde(k + 1).reverse()].map(([x, y]) => `${x}px ${y.toFixed(1)}px`).join(', ')})`;
+      estrato.append(copia); c.append(estrato);
+      const lado = k % 2 ? 1 : -1, sacudida = lado * (14 + azar(k, 4) * 24);
+      animaciones.push(estrato.animate([
+        { translate: '0 0', rotate: '0deg', easing: 'cubic-bezier(.3, 1.6, .5, 1)' },
+        { offset: .2, translate: `${sacudida}px 0`, rotate: '0deg' },
+        { offset: .36, translate: `${sacudida}px 0`, rotate: '0deg', easing: 'cubic-bezier(.6, 0, .9, .4)' },
+        { translate: `${lado * 1500}px ${((azar(k, 9) - .5) * 80).toFixed(0)}px`, rotate: `${lado * 2.5}deg` }], { duration: 1250, delay: k * 55, fill: 'forwards' }));
+    }
+    prev.classList.remove('on');
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 420;
+  },
+  // Una grieta con brillo de lava cruza la diapositiva, que se parte en dos y cae hacia el fondo.
+  grieta(prev, next) {
+    const pts = [...Array(24)].map((_, i) => { const x = -20 + i * 58; return [x, 380 + 70 * Math.sin(x / 260 + 1) + (azar(i, 5) - .5) * 56]; });
+    const linea = pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`);
+    const mitades = [`polygon(-40px -40px, 1340px -40px, ${linea.slice().reverse().join(', ')})`, `polygon(${linea.join(', ')}, 1340px 760px, -40px 760px)`];
+    const trazo = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+    const ramas = [3, 7, 11, 15, 19].map((i, k) => {
+      let [x, y] = pts[i], d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      for (let j = 0; j < 3; j++) { x += 18 + azar(i, j + 1) * 30; y += (k % 2 ? 1 : -1) * (14 + azar(i, j + 4) * 26); d += `L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      return d;
+    });
+    const c = capa('grieta', `<svg viewBox="0 0 1280 720" width="1280" height="720"><defs><filter id="lava" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><path class="brillo" d="${trazo}" pathLength="1" filter="url(#lava)"/>${ramas.map((d) => `<path class="rama" d="${d}" pathLength="1"/>`).join('')}<path class="filo" d="${trazo}" pathLength="1"/></svg>`);
+    const svg = c.firstElementChild, partes = mitades.map((clip) => { const copia = copiar(prev); copia.style.clipPath = clip; c.insertBefore(copia, svg); return copia; });
+    prev.classList.remove('on');
+    const dibujar = (el, delay, duration) => el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, delay, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'backwards' });
+    const animaciones = [...c.querySelectorAll('.brillo, .filo')].map((p) => dibujar(p, 0, 560));
+    c.querySelectorAll('.rama').forEach((p, i) => animaciones.push(dibujar(p, 260 + i * 60, 260)));
+    animaciones.push(c.querySelector('.brillo').animate([{ strokeWidth: 9, opacity: 1 }, { offset: .5, strokeWidth: 9, opacity: 1 }, { strokeWidth: 60, opacity: 0 }], { duration: 1400 }));
+    animaciones.push(svg.animate([{ opacity: 1 }, { offset: .55, opacity: 1 }, { opacity: 0 }], { duration: 1300, fill: 'forwards' }));
+    const temblor = [[0, 0], [-4, 2], [3, -3], [-3, 1], [2, 2], [0, 0]].map(([x, y]) => ({ translate: `${x}px ${y}px` }));
+    const derrumbes = ['translate3d(-30px, -160px, -460px) rotateX(18deg) rotateZ(-3deg)', 'translate3d(34px, 200px, -460px) rotateX(-20deg) rotateZ(2.5deg)'];
+    partes.forEach((p, i) => {
+      animaciones.push(p.animate(temblor, { duration: 300, delay: 430 }));
+      animaciones.push(p.animate([{ transform: 'none', opacity: 1 }, { transform: derrumbes[i], opacity: 0 }], { duration: 900, delay: 760, easing: 'cubic-bezier(.5, 0, .75, .35)', fill: 'forwards' }));
+    });
+    alTerminar(animaciones, () => { c.remove(); soltar(prev); });
+    return 900;
+  },
+  // Cae la tarde: el cielo oscuro baja desde arriba, el sol se pone delante y la diapositiva saliente se entibia.
+  ocaso(prev, next) {
+    const D = 1900, curva = 'cubic-bezier(.5, 0, .3, 1)';
+    const estrellas = [...Array(18)].map((_, i) => `<i class="estrella" style="left:${(azar(i, 3) * 1240 + 20).toFixed(0)}px;top:${(azar(i, 8) * 300 + 10).toFixed(0)}px"></i>`).join('');
+    const c = capa('ocaso', `<i class="franja"></i><i class="sol"></i>${estrellas}`);
+    next.style.zIndex = 3;
+    const animaciones = [next.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: D, easing: curva, fill: 'backwards' })];
+    animaciones.push(c.querySelector('.franja').animate([{ translate: '0 -260px', opacity: 1 }, { offset: .85, opacity: 1 }, { translate: '0 460px', opacity: 0 }], { duration: D, easing: curva, fill: 'both' }));
+    animaciones.push(c.querySelector('.sol').animate([{ translate: '0 -60px', opacity: 0 }, { offset: .12, opacity: 1 }, { translate: '0 760px', opacity: 0 }], { duration: D, easing: curva, fill: 'both' }));
+    animaciones.push(prev.animate([{ filter: 'sepia(0) saturate(1) brightness(1)' }, { filter: 'sepia(.5) saturate(1.6) brightness(.7)' }], { duration: D, fill: 'forwards' }));
+    c.querySelectorAll('.estrella').forEach((e, i) => animaciones.push(e.animate([{ opacity: 0, scale: .4 }, { offset: .3, opacity: 1, scale: 1 }, { offset: .6, opacity: .5 }, { opacity: 0 }], { duration: 1400, delay: 350 + parseFloat(e.style.top) * 2 + i * 20, fill: 'backwards' })));
+    alTerminar(animaciones, () => { c.remove(); next.style.zIndex = ''; soltar(prev); });
+    return 650;
+  },
+  // La diapositiva cae hacia el fondo y deja el espacio para el collage.
+  hundir(prev, next) {
+    prev.style.zIndex = 3;
+    const animaciones = conRelieve(prev).map((el) => el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate3d(0, 200px, -1600px) rotateX(42deg)', opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.55, 0, .75, .3)', fill: 'forwards' }));
+    alTerminar(animaciones, () => soltar(prev));
+    return 560;
+  },
+  // Al retroceder, la película se rebobina: la diapositiva anterior vuelve desde la izquierda.
+  rebobinar(prev, next) {
+    if (next.dataset.vista) asomarLienzo();
+    const o = { duration: 640, easing: 'cubic-bezier(.65, 0, .35, 1)' };
+    const animaciones = [
+      ...conRelieve(prev).map((el) => el.animate([{ translate: '0 0', opacity: 1 }, { translate: '1280px 0', opacity: .3 }], { ...o, fill: 'forwards' })),
+      ...conRelieve(next).map((el) => el.animate([{ translate: '-1280px 0' }, { translate: '0 0' }], o)),
+    ];
+    alTerminar(animaciones, () => soltar(prev));
+    return 240;
+  },
+};
+
+// ---------- Navegación ----------
+let cur = -1, paso = 0;
+// Muestra el paso p de una diapositiva con data-pasos: la foto del punto entra y la anterior sale por la derecha.
+function recorrer(s, p) {
+  const fotos = [...s.querySelectorAll('.foto-punto')], antes = fotos[paso - 1], ahora = fotos[p - 1];
+  paso = p;
+  if (antes) {
+    antes.classList.remove('visible');
+    if (!quieto) antes.animate([{ opacity: 1, translate: '0 0', rotate: '0deg' }, { opacity: 0, translate: '90px 180px', rotate: '10deg' }], { duration: 520, easing: 'cubic-bezier(.55, 0, .8, .45)' });
+  }
+  if (ahora) { ahora.classList.add('visible'); if (!quieto) posarFoto(ahora, antes ? 260 : 120); }
+  s.querySelectorAll('.tag').forEach((t, i) => t.classList.toggle('atenuada', p > 0 && i !== p - 1));
+  escena?.ir(p ? CERCA[p - 1] : VISTAS[s.dataset.vista], quieto ? 0 : 2200, { arco: .12 });
+}
+// Vuelve las diapositivas con pasos a su vista inicial, sin fotos ni etiquetas atenuadas.
+function reiniciarPasos(zona) {
+  paso = 0;
+  zona.querySelectorAll('.foto-punto.visible, .tag.atenuada').forEach((el) => el.classList.remove('visible', 'atenuada'));
+}
+// Avanza un paso dentro de la diapositiva si le quedan; si no, cambia de diapositiva.
+function avanzar(d) {
+  const s = slides[cur], total = +(s.dataset.pasos ?? 0);
+  if (total && (d > 0 ? paso < total : paso > 0)) recorrer(s, paso + d);
+  else show(cur + d);
+}
+// Termina las animaciones finitas de una diapositiva; las infinitas (respiración de la portada) se cancelan.
+// Al cortar una infinita se fija su valor actual para que la foto no salte.
+const terminar = (a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) return a.finish(); a.commitStyles(); a.cancel(); };
+function show(n) {
+  n = Math.max(0, Math.min(N - 1, n));
+  if (n === cur) return;
+  cerrarVuelo();
+  const prev = slides[cur], next = slides[n], dir = n > cur ? 1 : -1;
+  cur = n;
+  history.replaceState(null, '', '#' + (n + 1));
+  for (const a of next.getAnimations({ subtree: true })) a.cancel();
+  reiniciarPasos(next);
+  next.classList.add('on');
+  const tipo = !prev || quieto ? null : prev.dataset.vista && next.dataset.vista ? 'relieve' : dir > 0 ? next.dataset.entra ?? 'rebobinar' : 'rebobinar';
+  relieve(next, dir, tipo === 'buceo' && escena ? BUCEO : 0);
+  if (!prev || quieto) {
+    if (prev) soltar(prev);
+    if (next.dataset.vista) asomarLienzo(150, quieto ? 0 : 900); else apagarRelieve();
+    if (!quieto) entrada(next, 150);
+    return;
+  }
+  prev.getAnimations({ subtree: true }).forEach(terminar);
+  entrada(next, TRANSICIONES[tipo](prev, next, dir));
+}
+
+// ---------- Vista general ----------
+let general = false;
+function vistaGeneral(abrir, destino) {
+  general = abrir;
+  const cols = 4, esc = .215, gx = 36, gy = 34;
+  const ox = (1280 - (cols * 1280 * esc + (cols - 1) * gx)) / 2, oy = (720 - (Math.ceil(N / cols) * 720 * esc + (Math.ceil(N / cols) - 1) * gy)) / 2;
+  const celda = (i) => `translate(${ox + (i % cols) * (1280 * esc + gx)}px, ${oy + Math.floor(i / cols) * (720 * esc + gy)}px) scale(${esc})`;
+  if (abrir) {
+    cerrarVuelo();
+    document.getAnimations().forEach(terminar);
+    document.documentElement.classList.add('general');
+    reiniciarPasos(deck);
+    escena?.activar(false);
+    slides.forEach((s, i) => {
+      s.style.transform = celda(i);
+      s.animate([{ transform: i === cur ? 'none' : `${celda(i)} translateZ(-600px)`, opacity: i === cur ? 1 : 0 }, { transform: celda(i), opacity: 1 }], { duration: quieto ? 0 : 700, delay: i === cur ? 0 : 120 + Math.abs(i - cur) * 25, easing: SALIDA, fill: 'backwards' });
+    });
+    return;
+  }
+  const d = destino ?? cur;
+  document.documentElement.classList.remove('general');
+  slides.forEach((s) => { s.style.transform = ''; s.classList.remove('on'); });
+  cur = -1; vistaActual = null;
+  lienzo.getAnimations().forEach((a) => a.cancel());
+  show(d);
+  if (!quieto) slides[d].animate([{ transform: celda(d) }, { transform: 'none' }], { duration: 700, easing: SALIDA });
+}
+
+const inicio = parseInt(location.hash.slice(1), 10);
+show(Number.isFinite(inicio) ? inicio - 1 : 0);
 addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (Number.isFinite(h) && h - 1 !== cur) show(h - 1); });
 addEventListener('keydown', (e) => {
-  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
-  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'o' || e.key === 'Escape') { e.preventDefault(); vistaGeneral(!general); return; }
+  if (general) { if (e.key === 'Enter') vistaGeneral(false); return; }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); avanzar(1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); avanzar(-1); }
   else if (e.key === 'Home') show(0);
   else if (e.key === 'End') show(N - 1);
   else if (e.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
 });
-// Clic en el cuarto izquierdo retrocede; en el resto, avanza.
-addEventListener('click', (e) => { show(cur + (e.clientX < innerWidth * .25 ? -1 : 1)); });
+// Clic en el cuarto izquierdo retrocede; en el resto, avanza. En la vista general, el clic entra a la diapositiva.
+addEventListener('click', (e) => {
+  if (general) { const s = e.target.closest('.slide'); if (s) vistaGeneral(false, slides.indexOf(s)); return; }
+  avanzar(e.clientX < innerWidth * .25 ? -1 : 1);
+});
+let toque = null;
+addEventListener('touchstart', (e) => { toque = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', (e) => { if (toque === null) return; const d = e.changedTouches[0].clientX - toque; toque = null; if (Math.abs(d) > 50) { e.preventDefault(); avanzar(d < 0 ? 1 : -1); } });
+// El puntero inclina levemente la cámara del relieve.
+addEventListener('pointermove', (e) => escena?.mirar(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
 </script>
 </body>
 </html>
