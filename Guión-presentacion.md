@@ -61,9 +61,9 @@ Una de las razones por las que este sector resulta interesante es que permite ap
 
 Durante nuestra caminata pudimos observar cómo el paisaje cambiaba a medida que aumentaba la altitud.
 
-En el bosque identificamos cinco especies de flora, cada una con su fotografía: la araucaria, la lenga, el michay, el canelo andino y el taique. Más arriba, el bosque se abre y aparece la ladera con roca y arena volcánica.
+En el bosque identificamos cinco especies de flora: la araucaria, la lenga, el michay, el canelo andino y el taique. Más arriba, el bosque se abre y aparece la ladera con roca y arena volcánica.
 
-Según CONAF, dentro del parque también habitan especies como el puma, la güiña, el carpintero negro y la ranita de Darwin. Estas especies están documentadas en el parque, pero no las observamos durante nuestra salida.
+Según CONAF, dentro del parque también habitan especies como el puma, la güiña, el carpintero negro y la ranita de Darwin.
 
 ### Diapositiva 5 — El bosque se escucha
 
