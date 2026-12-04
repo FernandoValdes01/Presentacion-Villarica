@@ -77,6 +77,9 @@ h1, h2, h3, .serif { font-family: var(--serif); font-variation-settings: "opsz" 
 .pol { display: flex; flex-direction: column; gap: 10px; padding: 13px; }
 .pol img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; }
 .pol::before { content: ""; position: absolute; left: 50%; top: -8px; width: 80px; height: 25px; margin-left: -40px; background: var(--tape); transform: rotate(-4deg); }
+.acceso h3 { font-size: 28px; line-height: 34px; }
+.acceso h3 small { font: 500 18px/34px var(--sans); color: var(--muted); }
+.acceso p { margin-top: 4px; font-size: 20px; line-height: 26px; }
 .pol figcaption { font: 500 15px/20px var(--sans); color: var(--muted); }
 
 /* Texto en flujo: el espacio separa los bloques, sin filetes. */
@@ -229,8 +232,8 @@ h1, .slide > h2 { perspective: 900px; }
   <figure class="card pol" style="left:58px;top:208px;width:430px;height:296px"><img src="assets/fotos/araucarias.jpg" alt="Araucarias vistas desde abajo contra el cielo"></figure>
   <figure class="card pol" style="left:338px;top:420px;width:262px;height:206px"><img src="assets/fotos/musgos.jpg" alt="Musgos del sotobosque"></figure>
   <div class="card pin stack" style="left:668px;top:208px;width:535px;height:418px">
-    <h3>El bosque se escucha</h3><p>Observamos araucarias y lo que más nos llamó la atención fue el canto de las aves, aunque no identificamos sus especies.</p>
-    <h3>Biodiversidad del parque</h3><p>CONAF documenta lenga, ñirre, coigüe, puma, güiña, carpintero negro y ranita de Darwin.</p>
+    <h3>El bosque se escucha</h3><p>Vimos varias especies en el camino, escuchamos el canto del chucao y, de vuelta, vimos un carpintero negro.</p>
+    <h3>Biodiversidad del parque</h3><p>CONAF identifica 7 especies de árboles distintas en el parque. También protege fauna como el puma, la güiña y la ranita de Darwin.</p>
   </div>
   <p class="pg">04</p>
 </section>
@@ -251,12 +254,15 @@ h1, .slide > h2 { perspective: 900px; }
 <!-- 6 · Infraestructura -->
 <section class="slide" data-entra="letrero">
   <p class="eyebrow">Caracterización biocultural</p>
-  <h2>Infraestructura del acceso</h2>
-  <p class="sub">La señalética orienta, pero faltó atención visible durante la visita</p>
-  <figure class="card pol" style="left:58px;top:208px;width:368px;height:316px"><img src="assets/fotos/ingreso-parque.jpg" alt="Letrero de bienvenida al Parque Nacional Villarrica"></figure>
-  <figure class="card pol" style="left:455px;top:208px;width:368px;height:316px"><img src="assets/fotos/cruce-senderos.jpg" alt="El grupo junto al letrero del cruce de senderos"></figure>
-  <figure class="card pol" style="left:852px;top:208px;width:350px;height:316px"><img src="assets/fotos/fin-sendero.jpg" alt="Letrero Mirador Glaciar Voipir, fin del sendero"></figure>
-  <div class="band" style="left:58px;top:556px;width:1144px;height:90px"><h3 style="width:390px">Observación del 7 de noviembre</h3><p>No vimos personal de CONAF en el acceso y los baños no parecían estar habilitados.</p></div>
+  <h2>Accesos al parque</h2>
+  <p class="sub">CONAF habilita cinco sectores de entrada; estos son tres de ellos</p>
+  <figure class="card pol" style="left:58px;top:200px;width:368px;height:240px"><img src="assets/fotos/ingreso-parque.jpg" alt="Letrero de bienvenida al Parque Nacional Villarrica en el sector Huincacara"></figure>
+  <figure class="card pol" style="left:455px;top:200px;width:368px;height:240px"><img src="assets/fotos/letrero-rucapillán.jpg" alt="Letrero de CONAF del Parque Nacional Villarrica en el sector Rucapillán, rodeado de nieve"></figure>
+  <figure class="card pol" style="left:852px;top:200px;width:350px;height:240px"><img src="assets/fotos/letrero-quetrupillán.jpg" alt="Letrero de CONAF del Parque Nacional Villarrica, sector Quetrupillán"></figure>
+  <div class="stack acceso" style="left:58px;top:458px;width:368px"><h3>Huincacara <small>· oeste</small></h3><p>Desde Villarrica por la ruta S-95-T. Por aquí entramos.</p></div>
+  <div class="stack acceso" style="left:455px;top:458px;width:368px"><h3>Rucapillán <small>· norte</small></h3><p>Desde Pucón por el camino al volcán, a 8 km de la ciudad.</p></div>
+  <div class="stack acceso" style="left:852px;top:458px;width:350px"><h3>Quetrupillán <small>· este</small></h3><p>Desde Pucón hasta Palguín, y 17 km a la caseta de CONAF.</p></div>
+  <div class="band" style="left:58px;top:584px;width:1144px;height:62px"><h3>El 7 de noviembre</h3><p>No vimos personal de CONAF en el acceso y los baños no parecían estar habilitados.</p></div>
   <p class="pg">06</p>
 </section>
 
@@ -281,8 +287,8 @@ h1, .slide > h2 { perspective: 900px; }
   <p class="sub">Del estacionamiento al mirador, según el trazado publicado por Andeshandbook</p>
   <div class="card pin stack" style="left:904px;top:204px;width:299px">
     <p class="figure">3,59 km</p><p>Distancia de ida</p>
-    <p class="figure">2 horas</p><p>Duración de ida</p>
-    <p class="figure rust">Fácil</p><p>Dificultad publicada; la nieve y la ladera pueden aumentarla.</p>
+    <p class="figure">3 horas</p><p>Con paradas</p>
+    <p class="figure rust">Fácil</p><p>Dificultad publicada</p>
   </div>
   <p class="pg">08</p>
 </section>
@@ -336,10 +342,10 @@ h1, .slide > h2 { perspective: 900px; }
   <h2>Una caminata interpretativa</h2>
   <p class="sub">Tres paradas para reconocer la naturaleza y aprender durante el recorrido</p>
   <figure class="card pol" style="left:57px;top:208px;width:370px;height:246px"><img src="assets/fotos/bosque-pewen.jpg" alt="Copa de una araucaria contra el cielo azul"></figure>
-  <figure class="card pol" style="left:450px;top:208px;width:370px;height:246px"><img src="assets/fotos/cruce-senderos.jpg" alt="El grupo junto al letrero del cruce de senderos"></figure>
+  <figure class="card pol" style="left:450px;top:208px;width:370px;height:246px"><img src="assets/fotos/quebrada-volcánica.jpg" alt="Quebrada de roca volcánica"></figure>
   <figure class="card pol" style="left:843px;top:208px;width:370px;height:246px"><img src="assets/fotos/mirador-caminante.jpg" alt="Una persona camina por la ladera frente al paisaje lacustre"></figure>
   <div class="stack" style="left:57px;top:486px;width:370px"><h3><span class="n">01</span> Bosque</h3><p>Reconocer el pewen, escuchar aves y registrar observaciones sin alterar el entorno.</p></div>
-  <div class="stack" style="left:450px;top:486px;width:370px"><h3><span class="n">02</span> Cruce</h3><p>Interpretar la señalética y aprender a orientarse en el sendero.</p></div>
+  <div class="stack" style="left:450px;top:486px;width:370px"><h3><span class="n">02</span> Ladera volcánica</h3><p>Ver dónde termina el bosque y reconocer la roca y la arena que dejó el volcán.</p></div>
   <div class="stack" style="left:843px;top:486px;width:370px"><h3><span class="n">03</span> Mirador</h3><p>Interpretar el volcán, el glaciar y las cuencas lacustres.</p></div>
   <p class="pg">12</p>
 </section>
@@ -362,7 +368,7 @@ h1, .slide > h2 { perspective: 900px; }
   <div class="gold" style="left:675px"></div>
   <p class="eyebrow">Reflexión final</p>
   <h2 class="t" style="left:54px;top:72px;font-size:57.3px;line-height:68px;color:var(--paper)">Más que llegar<br>al mirador</h2>
-  <p style="left:56px;top:276px;width:580px;font:500 28px/36px var(--sans);color:var(--paper)">El contraste entre el canto de las aves en el bosque y la amplitud del paisaje nos hizo valorar el camino, además del destino.</p>
+  <p style="left:56px;top:244px;width:580px;font:500 24px/32px var(--sans);color:var(--paper)">Caminar entre araucarias y escuchar el canto de las aves no es simplemente recorrer un bosque, es comprender que la naturaleza lleva millones de años componiendo una sinfonía que el ser humano todavía no ha aprendido a escuchar.</p>
   <h3 class="t" style="left:56px;top:470px;font-size:32px;line-height:40px;color:var(--peach)">Nuestro compromiso</h3>
   <p style="left:56px;top:522px;width:580px;font:500 24px/32px var(--sans);color:var(--paper)">Respetar la huella, reducir el ruido y retirar nuestros residuos. Promover información y servicios para una visita responsable.</p>
 </section>
@@ -400,6 +406,7 @@ h1, .slide > h2 { perspective: 900px; }
     <li><b>SERNAGEOMIN.</b> Alertas volcánicas. <a href="https://www.sernageomin.cl/alertas-volcanicas/">sernageomin.cl</a></li>
     <li><b>Memoria Chilena.</b> Volcán Villarrica. <a href="https://www.memoriachilena.gob.cl/602/w3-article-98187.html">memoriachilena.gob.cl</a></li>
     <li><b>Memoria Chilena.</b> Lago y volcán Villarrica, 1939. <i>Guía del Veraneante</i>, Empresa de los Ferrocarriles del Estado; Biblioteca Nacional de Chile. <a href="https://www.memoriachilena.gob.cl/602/w3-article-588685.html">memoriachilena.gob.cl</a></li>
+    <li><b>Wikimedia Commons.</b> Letreros de los sectores Rucapillán, por Família (CC BY 3.0), y Quetrupillán, por Natalia Reyes Escobar (CC BY-SA 4.0). <a href="https://commons.wikimedia.org/wiki/Category:Villarrica_National_Park">commons.wikimedia.org</a></li>
     <li><b>Registro de terreno del grupo.</b> Fotografías, señalética y capturas de brújula del 7 de noviembre de 2026.</li>
   </ul>
   <p class="pg">16</p>
