@@ -3,28 +3,27 @@
 **Asignatura:** Trekking y Conciencia Ambiental (DDO1126)  
 **Salida a terreno:** 7 de noviembre de 2026  
 **Duración objetivo:** 12 minutos y 30 segundos (máximo 15 minutos)  
-**Participantes:** 5 integrantes
+**Expositores:** 7
 
 ## Distribución de la exposición
 
-Cada integrante puede escoger libremente uno de los siguientes bloques.
+| Expositor     | Tema                                    | Diapositivas        | Tiempo estimado |
+| ------------- | --------------------------------------- | ------------------- | --------------- |
+| Juanfra       | Presentación                            | 1–2                 | 1:15 min        |
+| Gordo y Tetón | Ubicación, flora y fauna                | 3–5                 | 2:30 min        |
+| Colombiano    | Patrimonio natural y cultural           | 6                   | 1:00 min        |
+| Skipper       | Accesos, paisaje y ruta                 | 7–9                 | 2:15 min        |
+| Colombianoklo | Registros en terreno                    | 10–11               | 1:30 min        |
+| Quintero      | Rutas, propuesta, conservación y cierre | 12–17               | 4:00 min        |
+| **Total**     |                                         | **17 diapositivas** | **12:30 min**   |
 
-| Integrante   | Tema                           | Diapositivas        | Tiempo estimado |
-| ------------ | ------------------------------ | ------------------- | --------------- |
-| Integrante 1 | Introducción y ubicación       | 1–3                 | 2:15 min        |
-| Integrante 2 | Caracterización biocultural    | 4–7                 | 3:00 min        |
-| Integrante 3 | Rasgos icónicos y recorrido    | 8–11                | 2:45 min        |
-| Integrante 4 | Rutas y potencial ecoturístico | 12–13               | 2:00 min        |
-| Integrante 5 | Conservación y reflexión final | 14–17               | 2:30 min        |
-| **Total**    |                                | **17 diapositivas** | **12:30 min**   |
-
-Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapas y realizar las transiciones.
+Gordo y Tetón se reparten entre ellos las diapositivas 3 a 5. Los tiempos son orientativos y contemplan pausas para mostrar fotografías, mapas y videos, y para las transiciones.
 
 ---
 
-## Integrante 1 — Introducción y ubicación
+## Juanfra — Presentación
 
-**Diapositivas 1 a 3 — 2 minutos y 15 segundos**
+**Diapositivas 1 y 2 — 1 minuto y 15 segundos**
 
 ### Diapositiva 1 — Portada
 
@@ -40,6 +39,14 @@ Para desarrollar este trabajo utilizamos fotografías tomadas durante la salida,
 
 Posteriormente, complementamos esta información con distintas fuentes bibliográficas para identificar los atractivos del sector, sus posibles amenazas y proponer medidas de conservación.
 
+**Transición:** Para situarnos, mis compañeros mostrarán dónde está el sector y qué encontramos en el bosque.
+
+---
+
+## Gordo y Tetón — Ubicación, flora y fauna
+
+**Diapositivas 3 a 5 — 2 minutos y 30 segundos**
+
 ### Diapositiva 3 — ¿Dónde estamos?
 
 El Parque Nacional Villarrica se encuentra ubicado en la cordillera de los Andes, entre las regiones de La Araucanía y Los Ríos.
@@ -49,14 +56,6 @@ Fue creado el 28 de noviembre de 1940 y cuenta con una superficie oficial de 53.
 Nuestra salida se realizó específicamente en Huincacara, ubicado en los faldeos occidentales del volcán Villarrica, también conocido como Rukapillán.
 
 Una de las razones por las que este sector resulta interesante es que permite apreciar diferentes ambientes naturales dentro de un mismo recorrido, comenzando por un bosque nativo hasta llegar a una zona montañosa con presencia de nieve y material volcánico.
-
-**Transición:** Para comprender mejor las características del lugar, mi compañero explicará su patrimonio natural y cultural.
-
----
-
-## Integrante 2 — Caracterización biocultural
-
-**Diapositivas 4 a 7 — 3 minutos**
 
 ### Diapositiva 4 — Del bosque a la ladera volcánica
 
@@ -74,6 +73,14 @@ Además registramos un carpintero dentro del bosque, un tiuque al borde del bosq
 
 Cuando no pudimos confirmar la especie, lo indicamos solo a nivel de familia o de género.
 
+**Transición:** Además de su naturaleza, este territorio tiene una historia y una cultura que mi compañero explicará a continuación.
+
+---
+
+## Colombiano — Patrimonio natural y cultural
+
+**Diapositiva 6 — 1 minuto**
+
 ### Diapositiva 6 — Patrimonio natural y cultural
 
 Además de su riqueza natural, este territorio posee una importante dimensión cultural relacionada con el pueblo mapuche.
@@ -82,6 +89,14 @@ Un ejemplo es la araucaria, conocida como pewen, que además de cumplir una func
 
 Por otro lado, la actividad volcánica también forma parte de la historia del territorio. Las erupciones del volcán Villarrica, como las ocurridas en 1949, 1971 y 2015, permiten comprender parte de las características del paisaje actual y la presencia de material volcánico en sus alrededores.
 
+**Transición:** Ahora veremos por dónde se entra al parque y cómo es el paisaje que lo identifica.
+
+---
+
+## Skipper — Accesos, paisaje y ruta
+
+**Diapositivas 7 a 9 — 2 minutos y 15 segundos**
+
 ### Diapositiva 7 — Accesos al parque
 
 CONAF habilita cinco sectores de entrada al parque; aquí mostramos tres de ellos.
@@ -89,14 +104,6 @@ CONAF habilita cinco sectores de entrada al parque; aquí mostramos tres de ello
 Nosotros entramos por Huincacara, el acceso occidental, desde Villarrica. Por el norte, el sector Rucapillán se alcanza desde Pucón por el camino al volcán, a 8 kilómetros de la ciudad. Por el este, al sector Quetrupillán se llega desde Pucón hasta Palguín, y desde allí son 17 kilómetros hasta la caseta de CONAF.
 
 El día de nuestra visita no vimos personal de CONAF en el acceso y los baños no parecían estar habilitados. Consideramos que estos servicios son importantes para orientar a los visitantes y mejorar tanto su experiencia como su seguridad.
-
-**Transición:** A continuación, mi compañero explicará los principales atractivos naturales y las características técnicas del sendero.
-
----
-
-## Integrante 3 — Rasgos icónicos y recorrido
-
-**Diapositivas 8 a 11 — 2 minutos y 45 segundos**
 
 ### Diapositiva 8 — Un paisaje que identifica al parque
 
@@ -113,6 +120,14 @@ Nuestro recorrido comenzó en el estacionamiento de Huincacara. Desde allí atra
 Según Andeshandbook, este sendero tiene una distancia aproximada de 3,59 kilómetros de ida, una duración estimada de dos horas y una dificultad clasificada como fácil.
 
 Sin embargo, durante nuestra experiencia encontramos sectores con nieve y terrenos irregulares que pueden aumentar la dificultad de la caminata.
+
+**Transición:** A continuación, mi compañero mostrará lo que registramos durante el recorrido.
+
+---
+
+## Colombianoklo — Registros en terreno
+
+**Diapositivas 10 y 11 — 1 minuto y 30 segundos**
 
 ### Diapositiva 10 — Tres puntos registrados en terreno
 
@@ -134,13 +149,13 @@ También incluimos fotografías de las quebradas y fragmentos de roca volcánica
 
 Estas evidencias nos permitieron complementar la investigación con información obtenida directamente en terreno.
 
-**Transición:** Además del recorrido que realizamos, el sector cuenta con otras alternativas y oportunidades ecoturísticas.
+**Transición:** Para terminar, mi compañero presentará otras rutas del sector, nuestra propuesta y la reflexión del grupo.
 
 ---
 
-## Integrante 4 — Rutas y potencial ecoturístico
+## Quintero — Rutas, propuesta, conservación y cierre
 
-**Diapositivas 12 y 13 — 2 minutos**
+**Diapositivas 12 a 17 — 4 minutos**
 
 ### Diapositiva 12 — Otras rutas del sector
 
@@ -167,14 +182,6 @@ La segunda estaría en la ladera volcánica, para ver dónde termina el bosque y
 Finalmente, la tercera parada sería en el mirador, donde se explicarían las características del volcán, el glaciar y el paisaje que lo rodea.
 
 Asimismo, el sector ofrece oportunidades para la fotografía de naturaleza y el turismo de bajo impacto, promoviendo una relación responsable entre los visitantes y el entorno natural.
-
-**Transición:** Para finalizar, mi compañero abordará las principales amenazas del sector y nuestra reflexión como grupo.
-
----
-
-## Integrante 5 — Conservación y reflexión final
-
-**Diapositivas 14 a 17 — 2 minutos y 30 segundos**
 
 ### Diapositiva 14 — Conservar el sendero y mejorar la visita
 
