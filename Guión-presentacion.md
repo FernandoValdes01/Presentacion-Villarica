@@ -103,6 +103,8 @@ CONAF habilita cinco sectores de entrada al parque; aquí mostramos tres de ello
 
 Nosotros entramos por Huincacara, el acceso occidental, desde Villarrica. Por el norte, el sector Rucapillán se alcanza desde Pucón por el camino al volcán, a 8 kilómetros de la ciudad. Por el este, al sector Quetrupillán se llega desde Pucón hasta Palguín, y desde allí son 17 kilómetros hasta la caseta de CONAF.
 
+Además de estos tres, CONAF habilita el sector Puesco, hacia el paso fronterizo Mamuil Malal, y el sector Los Cajones, desde Coñaripe, en la Región de Los Ríos.
+
 El día de nuestra visita no vimos personal de CONAF en el acceso y los baños no parecían estar habilitados. Consideramos que estos servicios son importantes para orientar a los visitantes y mejorar tanto su experiencia como su seguridad.
 
 ### Diapositiva 8 — Un paisaje que identifica al parque
